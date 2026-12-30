@@ -1,140 +1,137 @@
-# Chat IA
+# AI chat
 
-Un panneau de discussion avec un agent IA, ouvert depuis l'en-tête. Il est désactivé par défaut.
+English | [Français](AICHAT.fr.md)
 
----
+A discussion panel with an AI agent, opened from the header. It is disabled by default.
 
-## Sommaire
+## Contents
 
-1. [Pourquoi ce découpage](#1-pourquoi-ce-découpage)
-2. [Activer le chat](#2-activer-le-chat)
-3. [Configurer Lumi](#3-configurer-lumi)
-4. [Ce que voit l'utilisateur](#4-ce-que-voit-lutilisateur)
-5. [Session et conversation](#5-session-et-conversation)
-6. [Jauge de consommation](#6-jauge-de-consommation)
-7. [Modifier l'interface](#7-modifier-linterface)
-8. [Utiliser un autre agent que Lumi](#8-utiliser-un-autre-agent-que-lumi)
-9. [En cas de problème](#9-en-cas-de-problème)
+1. [Why this split](#1-why-this-split)
+2. [Enabling the chat](#2-enabling-the-chat)
+3. [Configuring Lumi](#3-configuring-lumi)
+4. [What the user sees](#4-what-the-user-sees)
+5. [Session and conversation](#5-session-and-conversation)
+6. [Usage gauge](#6-usage-gauge)
+7. [Changing the interface](#7-changing-the-interface)
+8. [Using another agent than Lumi](#8-using-another-agent-than-lumi)
+9. [Troubleshooting](#9-troubleshooting)
 
----
+## 1. Why this split
 
-## 1. Pourquoi ce découpage
-
-| Élément | Rôle |
+| Element | Purpose |
 |---|---|
-| [Lumi](https://github.com/gerard-loic/lumi) | Serveur de l'agent : appelle le modèle, les outils et la base documentaire |
-| `packages/parley` | Logique du chat : connexion à l'agent et état de la conversation, sans interface |
-| `components/ai/AIChat.vue` | Panneau : saisie, pièces jointes, jauge, erreurs de connexion |
-| `components/ai/AIChatMessage.vue` | Une question ou une réponse |
+| [Lumi](https://github.com/gerard-loic/lumi) | Server of the agent: calls the model, the tools and the document base |
+| `packages/parley` | Logic of the chat: connection to the agent and state of the conversation, without interface |
+| `components/ai/AIChat.vue` | Panel: input, attachments, gauge, connection errors |
+| `components/ai/AIChatMessage.vue` | A question or an answer |
 
-- **Le navigateur ne parle jamais directement au modèle.** La clé du fournisseur serait lisible par tous : elle reste sur
-  le serveur de l'agent.
-- **La logique est séparée de l'interface.** Le chat garde les composants du starter, et la logique se teste sans
-  navigateur.
-- **Le lien avec Lumi tient dans un connecteur.** Changer d'agent ne touche ni l'interface, ni l'état.
+- **The browser never talks directly to the model.** The key of the provider would be readable by everyone: it stays on the
+  server of the agent.
+- **The logic is separate from the interface.** The chat keeps the components of the starter, and the logic is tested
+  without a browser.
+- **The link with Lumi is a single connector.** Changing the agent affects neither the interface nor the state.
 
-`package.json` déclare Parley avec `file:packages/parley`, comme Hoist et Sieve. Une fois le package publié :
-`npm install @up2dev/parley@latest`, puis supprimer `packages/parley`.
+`package.json` declares Parley with `file:packages/parley`, like Hoist and Sieve. Once the package is published:
+`npm install @up2dev/parley@latest`, then delete `packages/parley`.
 
-## 2. Activer le chat
+## 2. Enabling the chat
 
 ```bash
 VITE_AGENT_ENABLED=true
-VITE_AGENT_URL='https://agent.exemple.fr/'
+VITE_AGENT_URL='https://agent.example.com/'
 VITE_AGENT_SERVICE='stronghold'
 VITE_AGENT_PROFILE='default'
 ```
 
-| Variable | Contenu |
+| Variable | Content |
 |---|---|
-| `VITE_AGENT_ENABLED` | `true` affiche le bouton de l'en-tête pour tout utilisateur connecté |
-| `VITE_AGENT_URL` | Adresse de l'agent. Le WebSocket s'en déduit (`https` donne `wss`) |
-| `VITE_AGENT_SERVICE` | Nom du service d'authentification dans la configuration de Lumi |
-| `VITE_AGENT_PROFILE` | Profil de Lumi : modèle, outils, documents, pièces jointes |
+| `VITE_AGENT_ENABLED` | `true` displays the button of the header for any logged-in user |
+| `VITE_AGENT_URL` | Address of the agent. The WebSocket is deduced from it (`https` gives `wss`) |
+| `VITE_AGENT_SERVICE` | Name of the authentication service in the configuration of Lumi |
+| `VITE_AGENT_PROFILE` | Profile of Lumi: model, tools, documents, attachments |
 
-## 3. Configurer Lumi
+## 3. Configuring Lumi
 
-Lumi 1.6 ou plus récent. Dans son `config/config.json`, le service principal vérifie le jeton de l'utilisateur auprès de l'API :
+Lumi 1.6 or later. In its `config/config.json`, the main service checks the token of the user with the API:
 
 ```json
 {
-  "app": { "url": "https://agent.exemple.fr", "allowed_cors_ips": ["https://app.exemple.fr"] },
+  "app": { "url": "https://agent.example.com", "allowed_cors_ips": ["https://app.example.com"] },
   "authentication": { "service": "stronghold", "session_duration": 28800 },
   "services": {
-    "stronghold": { "handler": "LumePackAPI", "url": "https://api.exemple.fr" }
+    "stronghold": { "handler": "LumePackAPI", "url": "https://api.example.com" }
   },
   "usage": { "max_tokens_month": 5000000, "max_requests_month": -1 }
 }
 ```
 
-Seules les clés utiles au chat sont montrées, le reste est décrit dans le README de Lumi.
+Only the keys useful to the chat are shown, the rest is described in the README of Lumi.
 
-- Le nom `stronghold` doit être le même dans `authentication.service`, `services` et `VITE_AGENT_SERVICE`.
-- Le handler `LumePackAPI` appelle `GET {url}/api/auth` avec le jeton de l'utilisateur et accepte la session si la réponse
-  est un succès. Si l'API n'a pas cette route, écrire un service dans `config/services` de Lumi.
-- `app.url` est l'adresse publique de Lumi : sans elle, les sources des réponses ne sont pas cliquables.
-- Avec Lumi 1.5, l'autorisation attendue est `{ token }`, sans nom de service : adapter `authorization` dans `AIChat.vue`.
-- Les outils de l'agent utilisent ce même jeton : l'API applique les droits de l'utilisateur.
+- The name `stronghold` must be the same in `authentication.service`, `services` and `VITE_AGENT_SERVICE`. It designates
+  the API that checks the token, not the front.
+- The `LumePackAPI` handler calls `GET {url}/api/auth` with the token of the user and accepts the session if the response is
+  a success. If the API does not have this route, write a service in `config/services` of Lumi.
+- `app.url` is the public address of Lumi: without it, the sources of the answers are not clickable.
+- With Lumi 1.5, the expected authorization is `{ token }`, without a service name: adapt `authorization` in `AIChat.vue`.
+- The tools of the agent use this same token: the API applies the access rights of the user.
 
-## 4. Ce que voit l'utilisateur
+## 4. What the user sees
 
-| Événement de Lumi | Affichage |
+| Lumi event | Display |
 |---|---|
-| `token` | Réponse au fil de l'eau, en Markdown nettoyé par Etch |
-| `thinking`, `tool_call` | « Réflexion en cours », puis un tag par outil : en cours, terminé ou en erreur |
-| `confirmation` | Question et boutons : l'agent attend la réponse |
-| `file` | Bouton de téléchargement |
-| `url` | Bouton vers la page, si l'adresse est en `http(s)` |
-| `rag` | Sources de la réponse, avec les pages |
-| `followup` | Questions proposées sous la réponse |
-| `error` | Alerte et message de l'agent |
+| `token` | Answer as it is written, in Markdown cleaned by Etch |
+| `thinking`, `tool_call` | "Thinking", then a tag per tool: running, done or failed |
+| `confirmation` | Question and buttons: the agent waits for the answer |
+| `file` | Download button |
+| `url` | Button to the page, if the address is in `http(s)` |
+| `rag` | Sources of the answer, with the pages |
+| `followup` | Questions suggested under the answer |
+| `error` | Alert and message of the agent |
 
-Entrée envoie le message, Maj+Entrée passe à la ligne.
+Enter sends the message, Shift+Enter adds a line.
 
-Une pièce jointe est envoyée à l'ajout et vaut pour toute la conversation : Lumi ne permet pas de la retirer. Les formats,
-la taille et le nombre viennent du profil (`attachments`). Le trombone est masqué si le profil les refuse.
+An attachment is sent when added and applies to the whole conversation: Lumi does not allow removing it. The formats, the
+size and the number come from the profile (`attachments`). The paperclip is hidden if the profile refuses them.
 
-## 5. Session et conversation
+## 5. Session and conversation
 
-1. À la première ouverture du panneau, le jeton de l'application est rafraîchi puis envoyé à Lumi, qui ouvre une session.
-2. Sans activité, Lumi coupe la connexion (5 minutes par défaut). Le message suivant la rétablit, l'agent se souvient des
-   derniers messages (`memory_messages` du profil).
-3. Au rechargement de la page, la conversation est réaffichée et la session reprise.
-4. Quand la session a expiré (`session_duration`), la conversation reste lisible et une nouvelle est proposée.
+1. When the panel is first opened, the token of the application is refreshed then sent to Lumi, which opens a session.
+2. Without activity, Lumi closes the connection (5 minutes by default). The next message restores it, and the agent
+   remembers the last messages (`memory_messages` of the profile).
+3. When the page is reloaded, the conversation is displayed again and the session resumed.
+4. When the session has expired (`session_duration`), the conversation stays readable and a new one is offered.
 
-La conversation est gardée dans le `sessionStorage`, donc par onglet et jusqu'à sa fermeture : sur un poste partagé, rien ne
-reste sur la machine. Le store `auth` l'efface à la connexion et à la déconnexion. Il n'y a pas d'historique des anciennes
-conversations.
+The conversation is kept in the `sessionStorage`, so per tab and until it is closed: on a shared computer, nothing remains
+on the machine. The `auth` store clears it at login and logout. There is no history of the previous conversations.
 
-## 6. Jauge de consommation
+## 6. Usage gauge
 
-La part du quota mensuel déjà utilisée, lue à la connexion puis après chaque réponse. Si `max_tokens_month` et
-`max_requests_month` sont définis, la jauge suit le plus avancé des deux. Sans quota, elle est masquée.
+The share of the monthly quota already used, read at connection then after each answer. If `max_tokens_month` and
+`max_requests_month` are set, the gauge follows the most advanced of the two. Without a quota, it is hidden.
 
-Le quota est celui du serveur Lumi, tous utilisateurs et profils confondus. Pour une jauge par société, prévoir un Lumi par
-société.
+The quota is that of the Lumi server, all users and profiles together. For a gauge per company, plan one Lumi per company.
 
-## 7. Modifier l'interface
+## 7. Changing the interface
 
-Tout l'état vient de `useParley` et s'utilise comme n'importe quel `ref` :
+All the state comes from `useParley` and is used like any `ref`:
 
 ```js
 const { messages, status, usage, isBusy } = chat
 
-await chat.send("Bonjour") // false si le message n'est pas parti
-await chat.reset() // nouvelle conversation
+await chat.send("Hello") // false if the message was not sent
+await chat.reset() // new conversation
 ```
 
-La liste complète est dans le [README de Parley](../packages/parley/README.md). Les textes sont dans la clé `aiChat` de
+The complete list is in the [README of Parley](../packages/parley/README.md). The texts are under the `aiChat` key of
 `i18n/locales/components`.
 
-Le contenu d'une réponse n'est pas sûr, il peut reprendre un document. Garder `renderMarkdown` (Etch) pour le texte et
-`safeUrl` (Parley) pour les liens.
+The content of an answer is not safe, it may repeat a document. Keep `renderMarkdown` (Etch) for the text and `safeUrl`
+(Parley) for the links.
 
-## 8. Utiliser un autre agent que Lumi
+## 8. Using another agent than Lumi
 
-Il suffit d'un connecteur : un objet qui envoie les messages et transmet les réponses. Exemple avec une route de l'API qui
-appelle un modèle et renvoie sa réponse en texte, au fil de l'eau :
+A connector is enough: an object that sends the messages and passes on the answers. Example with a route of the API that
+calls a model and returns its answer as text, as it is written:
 
 ```js
 // helpers/agent.helper.js
@@ -147,7 +144,7 @@ export function createApiAgent({ url, getToken }) {
 
     async open(handlers) {
       onEvent = handlers.onEvent
-      this.session ??= crypto.randomUUID() // Identifiant de la conversation, pour l'API
+      this.session ??= crypto.randomUUID() // Identifier of the conversation, for the API
       return { attachments: null }
     },
 
@@ -186,16 +183,16 @@ export function createApiAgent({ url, getToken }) {
 }
 ```
 
-Dans `AIChat.vue`, remplacer `createLumi({ ... })` par `createApiAgent({ ... })`. `confirm`, `upload` et `download` ne sont
-à écrire que si l'agent demande des confirmations, accepte des pièces jointes ou produit des fichiers.
+In `AIChat.vue`, replace `createLumi({ ... })` with `createApiAgent({ ... })`. `confirm`, `upload` and `download` are only
+needed if the agent asks for confirmations, accepts attachments or produces files.
 
-## 9. En cas de problème
+## 9. Troubleshooting
 
-| Symptôme | Cause probable |
+| Symptom | Likely cause |
 |---|---|
-| Pas de bouton dans l'en-tête | `VITE_AGENT_ENABLED` ne vaut pas `true`, ou build à refaire |
-| « L'assistant est indisponible », `Failed to fetch` | Lumi arrêté, mauvaise `VITE_AGENT_URL`, ou origine absente de `allowed_cors_ips` |
-| « L'assistant est indisponible » après un refus `403` | `VITE_AGENT_SERVICE` différent de `authentication.service`, jeton refusé par l'API, ou Lumi antérieur à 1.6 |
-| `WebSocket connection refused` | Proxy qui ne laisse pas passer les WebSockets, ou même conversation ouverte dans un onglet dupliqué |
-| « La session a expiré » trop tôt | `session_duration` trop court, ou Lumi redémarré |
-| Pas de jauge | Aucun quota mensuel dans `usage` |
+| No button in the header | `VITE_AGENT_ENABLED` is not `true`, or the build must be redone |
+| "The assistant is unavailable", `Failed to fetch` | Lumi stopped, wrong `VITE_AGENT_URL`, or origin missing from `allowed_cors_ips` |
+| "The assistant is unavailable" after a `403` | `VITE_AGENT_SERVICE` different from `authentication.service`, token refused by the API, or Lumi before 1.6 |
+| `WebSocket connection refused` | Proxy that blocks WebSockets, or same conversation open in a duplicated tab |
+| "The session has expired" too early | `session_duration` too short, or Lumi restarted |
+| No gauge | No monthly quota in `usage` |

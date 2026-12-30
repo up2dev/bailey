@@ -1,54 +1,92 @@
 # Front
 
-## Droits et menus
+English | [Français](FRONT.fr.md)
 
-Le front masque ce à quoi l'utilisateur n'a pas accès. Le calcul est fait par `helpers/structure.helper.js`, à partir
-de `config/structure.json` et des permissions renvoyées à la connexion.
+- [Organization](#organization)
+- [Access and menus](#access-and-menus)
+- [Layout](#layout)
+- [Colors](#colors)
+- [Icons and logos](#icons-and-logos)
+- [Accessibility](#accessibility)
+- [Two-factor authentication](#two-factor-authentication)
 
-- Un nœud de `structure.json` associe une route du front à des permissions de l'API (`uri:METHOD`, `XGET` pour liste
-  et détail, `DUMMY_X:PERMISSION` pour une permission sans route).
-- `DUMMY_ADMINISTRATION`, `DUMMY_TOOLS` et `DUMMY_STYLEGUIDE` pilotent les sections Administration, Outils et
-  Styleguide. Elles sont à déclarer dans `config/permissions.php` de l'API, puis `make seed`.
-- `authStore.hasAccess("route", "read")` teste un droit dans une vue ou un menu. Il renvoie toujours `true` si
-  `VITE_USE_STRUCTURE_CONFIG` ne vaut pas `true`.
-- `VITE_USE_STRUCTURE_AUTOMENU_ENABLED=true` ajoute un menu construit depuis `structure.json`.
+## Organization
 
-Un utilisateur doit se reconnecter après un changement de ses droits.
+| Folder of `src` | Content |
+|---|---|
+| `views` | Pages, in one subfolder per resource. `views/starter`: the ones provided |
+| `router` | Routes, split the same way |
+| `components` | `base`, `form`, `layout`, `list`, `menu`, `user`, `ai`, and their `useXxx.js` functions |
+| `helpers` | `xxx.helper.js`. The main ones come from `inject("helpers")`: `fetch`, `emitter`, `tools`, `yup`, `useForm`, `useList` |
+| `stores` | Pinia stores, including `auth` and `dictionaries` |
+| `i18n/locales` | Texts, one folder per domain, with `fr.json` and `en.json` |
+| `assets/scss` | Colors (`_themes.scss`), sizes (`_variables.scss`) and shared styles |
 
-## Mise en page
+A component is written with `<script setup>`, then the template, then the style. Its name is in `PascalCase`, the name of a
+variable in `camelCase`. `make lint` checks the rest.
 
-`App.vue` assemble `PageHeader`, `PageAside` et `PageContent` (`components/layout`) selon `meta.layout` de la route :
-`page` et `content` acceptent une valeur ou une liste (`only-content`, `no-aside`, `only-body`, `no-footer`…). L'état
-(menu mobile, loader, défilement) est dans `usePageState.js`, les styles dans `assets/scss/lib/layout`.
+`Btn`, `BtnBack`, `Container`, `Section`, `Loader` and `SvgIcon` are available everywhere, without import.
 
-Une vue remplit l'en-tête et le pied de page avec `<teleport defer to="#teleport-content-header-title-text">`.
+## Access and menus
 
-## Couleurs
+The front hides what the user has no access to. `helpers/structure.helper.js` computes it from `config/structure.json` and
+the permissions received at login.
 
-Les couleurs sont dans `assets/scss/_themes.scss`, une fois pour le thème clair et une fois pour le sombre : `primary`,
-`secondary` et `accent`, de `darkest` à `lightest`. La page Colors du styleguide les affiche toutes.
+- A node of `structure.json` links a route of the front to permissions of the API (`uri:METHOD`, `XGET` for list and
+  detail, `DUMMY_X:PERMISSION` for a permission without a route).
+- `DUMMY_ADMINISTRATION`, `DUMMY_TOOLS` and `DUMMY_STYLEGUIDE` control the Administration, Tools and Styleguide sections.
+  Declare them in `config/permissions.php` of the API, then run `make seed`.
+- `authStore.hasAccess("route", "read")` checks an access in a view or a menu. It always returns `true` when
+  `VITE_USE_STRUCTURE_CONFIG` is not `true`.
+- `VITE_USE_STRUCTURE_AUTOMENU_ENABLED=true` adds a menu built from `structure.json`.
 
-Une nuance pas encore choisie se déclare avec `var(--color-undefined)`. Elle s'affiche alors en `chartreuse`, un vert fluo,
-pour qu'un oubli se voie tout de suite.
+Users must log in again after a change of their access.
 
-## Accessibilité
+## Layout
 
-- Un texte a un contraste d'au moins 4,5 avec son fond, une icône ou une bordure de champ d'au moins 3 (WCAG AA), dans les
-  deux thèmes. Pour un texte de statut, utiliser `error-dark` et `success-darker` plutôt que `error` et `success`.
-- Un bouton qui n'a qu'une icône porte un `aria-label`, même s'il a déjà un `v-tooltip`.
-- Une case ou une barre de progression sans texte visible reçoit un `label` ou un `aria-label`.
+`App.vue` assembles `PageHeader`, `PageAside` and `PageContent` (`components/layout`) according to `meta.layout` of the
+route: `page` and `content` accept a value or a list (`only-content`, `no-aside`, `only-body`, `no-footer`…). The state
+(mobile menu, loader, scrolling) is in `usePageState.js`, the styles in `assets/scss/lib/layout`.
 
-## Double authentification
+A view fills the header and the footer with `<teleport defer to="#teleport-content-header-title-text">`.
 
-| Étape | Appel | Vue |
+## Colors
+
+The colors are in `assets/scss/_themes.scss`, once for the light theme and once for the dark one: `primary`, `secondary`
+and `accent`, from `darkest` to `lightest`. The Colors page of the styleguide shows them all.
+
+A shade not chosen yet is declared with `var(--color-undefined)`. It is then displayed in `chartreuse`, a fluorescent
+green, so that an omission is seen at once.
+
+## Icons and logos
+
+`<SvgIcon name="delete" />` displays `src/assets/img/sprites/icon-delete.svg`. The Icons page of the styleguide shows them
+all. To add one:
+
+- name it after the action, in English: `icon-delete.svg` rather than `icon-trash.svg`;
+- draw it on 24 × 24, with `currentColor` to follow the color of the text.
+
+The logos are in the same folder, in a light and a dark version: `logo-mobile-*.svg`, `logo-tablet-*.svg` and
+`logo-desktop-*.svg`. Their size is set in `components/base/Logo.vue`, with the same proportions as the file.
+
+## Accessibility
+
+- A text has a contrast of at least 4.5 with its background, an icon or a field border at least 3 (WCAG AA), in both
+  themes. For a status text, use `error-dark` and `success-darker` rather than `error` and `success`.
+- A button with only an icon has an `aria-label`, even if it already has a `v-tooltip`.
+- A checkbox or a progress bar without visible text receives a `label` or an `aria-label`.
+
+## Two-factor authentication
+
+| Step | Call | View |
 |---|---|---|
-| Vérifier un code ou un code de secours | `POST auth/2fa/verify` | `TotpVerifyView` |
-| Renvoyer un code | `POST auth/2fa/{méthode}/challenge` | `TotpVerifyView` |
-| Activer une méthode | `POST auth/2fa/{méthode}/setup`, puis `confirm` | `TotpEnrollView`, `MyProfile2FAView` |
+| Verify a code or a recovery code | `POST auth/2fa/verify` | `TotpVerifyView` |
+| Send a code again | `POST auth/2fa/{method}/challenge` | `TotpVerifyView` |
+| Enable a method | `POST auth/2fa/{method}/setup`, then `confirm` | `TotpEnrollView`, `MyProfile2FAView` |
 
-Les textes de chaque méthode sont dans `i18n/locales/starter/totp`, sous `totp.methods.<méthode>`. Une méthode à code
-ajoutée dans Rivet s'affiche donc sans nouveau composant, une fois ses textes écrits.
+The texts of each method are in `i18n/locales/starter/totp`, under `totp.methods.<method>`. A code method added in Rivet is
+therefore displayed without a new component, once its texts are written.
 
-L'API ne renvoie les codes de secours qu'une fois : `RecoveryCodes` demande de confirmer qu'ils sont conservés.
+The API returns the recovery codes only once: `RecoveryCodes` asks to confirm that they are kept.
 
-`VITE_IS_2FA_ENABLED=false` masque l'écran Sécurité du profil.
+`VITE_IS_2FA_ENABLED=false` hides the Security screen of the profile.

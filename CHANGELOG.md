@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## 0.2.1
+
+### New features
+
+* [Logo] Logo de Bailey, favicon et icônes de l'application
+* [Doc] Guides revus, en français et en anglais
+
+### Bug fixes
+
+* [List] Un filtre texte (`ILK`) actif affichait un tag par lettre
+* [AIChat] `VITE_AGENT_SERVICE` remis à `stronghold`, le nom attendu par la configuration de Lumi
+
 ## 0.2.0
 
 ### New features
@@ -8,7 +20,7 @@
 * [PerPage], [ListTabs], [ProgressBar] Nouveaux composants
 * [InputUpload] Envoi de fichiers basé sur Hoist (`packages/hoist`), remplace `InputFile`
 * [DataImport] Import CSV et XLSX basé sur Sieve (`packages/sieve`)
-* [AIChat] Chat IA réécrit sur Parley (`packages/parley`, agent Lumi) avec les composants du starter, jauge mise à jour après chaque réponse, conversation reprise au rechargement ([doc](doc/AICHAT.md)). `VITE_AGENT_SERVICE` et `VITE_AGENT_PROFILE` remplacent `VITE_AGENT_CHAT` et `VITE_AGENT_AUTH`
+* [AIChat] Chat IA réécrit sur Parley (`packages/parley`, agent Lumi) avec les composants du starter, jauge mise à jour après chaque réponse, conversation reprise au rechargement ([doc](doc/AICHAT.fr.md)). `VITE_AGENT_SERVICE` et `VITE_AGENT_PROFILE` remplacent `VITE_AGENT_CHAT` et `VITE_AGENT_AUTH`
 * [fetch.helper] `signal` sur `get` et `post` pour annuler une requête
 * [NotificationsMenu] Branché sur `auth/notification` : compteur des non lues, actualisé chaque minute, lecture à l'ouverture, suppression
 * [Web Push] Notifications sur l'appareil et pastille sur l'icône, même application fermée ([README](README.fr.md#notifications-sur-les-appareils))

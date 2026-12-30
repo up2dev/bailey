@@ -5,11 +5,11 @@ const logoSizes = {
     height: "36",
   },
   tablet: {
-    width: "236",
+    width: "144",
     height: "36",
   },
   desktop: {
-    width: "236",
+    width: "144",
     height: "36",
   },
   auth: {

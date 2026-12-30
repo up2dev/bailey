@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="doc/assets/logo-wordmark-dark.svg">
+    <img src="doc/assets/logo-wordmark.svg" alt="Bailey" width="240">
+  </picture>
+</p>
+
 # Bailey
 
 [English](README.md) | Français
@@ -184,9 +191,8 @@ Clés, test en local et production :
 
 | Guide | Sujet |
 |---|---|
-| [Front](doc/FRONT.md) | Droits, mise en page, couleurs, accessibilité, double authentification |
-| [Listes](doc/LIST.md), [actions](doc/LISTACTIONS.md) | Composant `List` et actions groupées |
-| [Formulaires](doc/FORMS.md) | Champs, validation, envoi |
-| [Chat IA](doc/AICHAT.md) | Activation, configuration de Lumi, autre agent |
-| [Vue.js](doc/GUIDELINES.md), [design](doc/GUIDELINES_DESIGN.md) | Conventions |
+| [Front](doc/FRONT.fr.md) | Organisation, droits, mise en page, couleurs, icônes, accessibilité, double authentification |
+| [Listes](doc/LIST.fr.md) | Colonnes, tri, recherche, filtres, actions |
+| [Formulaires](doc/FORMS.fr.md) | Champs, validation, envoi, fichiers, import |
+| [Chat IA](doc/AICHAT.fr.md) | Activation, configuration de Lumi, autre agent |
 | [Changelog](CHANGELOG.md) | Historique des versions |

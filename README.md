@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="doc/assets/logo-wordmark-dark.svg">
+    <img src="doc/assets/logo-wordmark.svg" alt="Bailey" width="240">
+  </picture>
+</p>
+
 # Bailey
 
 English | [Français](README.fr.md)
@@ -181,13 +188,10 @@ Keys, local testing and production:
 
 ## Documentation
 
-These guides are in French.
-
 | Guide | Subject |
 |---|---|
-| [Front](doc/FRONT.md) | Access, layout, colors, accessibility, two-factor authentication |
-| [Lists](doc/LIST.md), [actions](doc/LISTACTIONS.md) | `List` component and bulk actions |
-| [Forms](doc/FORMS.md) | Fields, validation, submission |
+| [Front](doc/FRONT.md) | Organization, access, layout, colors, icons, accessibility, two-factor authentication |
+| [Lists](doc/LIST.md) | Columns, sorting, search, filters, actions |
+| [Forms](doc/FORMS.md) | Fields, validation, submission, files, import |
 | [AI chat](doc/AICHAT.md) | Activation, configuration of Lumi, other agent |
-| [Vue.js](doc/GUIDELINES.md), [design](doc/GUIDELINES_DESIGN.md) | Conventions |
-| [Changelog](CHANGELOG.md) | History of the versions |
+| [Changelog](CHANGELOG.md) | History of the versions, in French |

@@ -240,9 +240,9 @@ function dragEnd(evt) {
                   />
                 </template>
 
-                <!-- Cas GTE / LTE — valeur simple -->
+                <!-- Cas GTE / LTE / ILK — valeur simple -->
                 <template
-                  v-else-if="headers[index].filterData?.operator === 'GTE' || headers[index].filterData?.operator === 'LTE'">
+                  v-else-if="['GTE', 'LTE', 'ILK'].includes(headers[index].filterData?.operator)">
                   <Tag v-if="filter !== null && filter !== undefined && filter !== ''"
                     :text="props.headers[index]?.label + '&nbsp: ' + filter"
                     icon="close"

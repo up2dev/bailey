@@ -1,653 +1,269 @@
-# Listes — Documentation complète
+# Lists
 
-Le système de listes repose sur trois éléments : le composant `List.vue`, le helper `useList` (qui instancie `listHelper`), et le composant `ListActions.vue` pour les actions par ligne.
+English | [Français](LIST.fr.md)
 
----
+`List.vue` displays the table, `useList` loads the data and handles sorting, search, filters and pagination. Their state is
+in the URL: a filtered list can be shared and survives a reload.
 
-## Sommaire
+Full example: `src/views/user/UserListView.vue`.
 
-1. [Liste simple](#1-liste-simple)
-2. [Headers — configuration des colonnes](#2-headers--configuration-des-colonnes)
-3. [Tri](#3-tri)
-4. [Recherche](#4-recherche)
-5. [Filtres](#5-filtres)
-6. [Filtres actifs](#6-filtres-actifs)
-7. [Actions par ligne — ListActions](#7-actions-par-ligne--listactions)
-8. [Liste arborescente](#8-liste-arborescente)
-9. [Liste sans pagination](#9-liste-sans-pagination)
-10. [Drag and drop](#10-drag-and-drop)
-11. [Rechargement manuel](#11-rechargement-manuel)
-12. [Référence complète — Props de List.vue](#12-référence-complète--props-de-listvue)
+- [Example](#example)
+- [Columns](#columns)
+- [Sorting and search](#sorting-and-search)
+- [Filters](#filters)
+- [Row actions](#row-actions)
+- [Selection and bulk actions](#selection-and-bulk-actions)
+- [Reordering by drag and drop](#reordering-by-drag-and-drop)
+- [Reloading the list](#reloading-the-list)
+- [Reference](#reference)
 
----
+## Example
 
-## 1. Liste simple
-
-Cas minimal — une liste paginée avec tri et recherche.
 ```vue
 <script setup>
 import List from "@/components/list/List.vue"
 import ListActions from "@/components/list/ListActions.vue"
 import DeleteModal from "@/components/layout/DeleteModal.vue"
-import { ref, inject } from "vue"
+import { inject, ref } from "vue"
 import { useI18n } from "vue-i18n"
 
-const { useList, emitter } = inject("helpers")
+const { useList } = inject("helpers")
 const { t } = useI18n()
-
-emitter.emit("loader-global", { status: "loading" })
 
 const deleteModalData = ref({ state: false, items: [] })
 
 const headers = {
-  id: {
-    label: t("data.ID"),
-    size: "shrink",
-    hidden: "sm",
-    align: "right",
-    sortable: true,
-  },
-  name: {
-    label: t("data.name"),
-    sortable: true,
-    searchable: true,
-  },
-  actions: {
-    label: t("data.actions"),
-    size: "shrink",
-  },
+  id: { label: t("data.ID"), size: "shrink", align: "right", hidden: "sm", sortable: true },
+  title: { label: t("article.data.title"), sortable: true, searchable: true },
+  actions: { label: t("data.actions"), size: "shrink" },
 }
 
 const list = useList(headers)
-await list.apiWrapper("my_endpoint")
-
-emitter.emit("loader-global", { status: "loaded" })
+await list.apiWrapper("article", { with: ["category"] })
 </script>
 
 <template>
-  <teleport to="#teleport-content-header-title-text">
-    Mon titre <span class="title-counter">{{ list.meta?.value.count_over }}</span>
-  </teleport>
-  <teleport to="#teleport-content-header-actions">
-    <Btn text="Ajouter" :to="{ name: 'my_create' }" icon="plus" action="main" />
+  <teleport defer to="#teleport-content-header-title-text">
+    {{ $t("article.router.list.title") }} <span class="title-counter">{{ list.meta?.value.count_over }}</span>
   </teleport>
 
   <List
+    v-model="list.items.value"
     :headers="headers"
     :listHelper="list"
-    v-model="list.items.value"
     :meta="list.meta.value"
     :isLoading="list.isLoading.value"
   >
     <template #slot-row-actions="{ item }">
       <ListActions
-        accessKey="my_resource"
-        :routeView="{ name: 'my_id', params: { my_id: item.id } }"
-        :routeEdit="{ name: 'my_edit', params: { my_id: item.id } }"
+        accessKey="article"
+        :routeEdit="{ name: 'article_edit', params: { article_id: item.id } }"
         :onDelete="() => { deleteModalData.state = true; deleteModalData.items = [item] }"
       />
     </template>
   </List>
 
-  <DeleteModal
-    endpoint="my_endpoint"
-    :data="deleteModalData"
-    :to="{ name: 'my_list' }"
-    :textItem="{
-      title: 'my.modals.delete.title',
-      alert: 'my.views.deleted',
-    }"
-  >
-    <template v-slot:slot-body="{ data }">
-      <template v-if="data.length > 0">
-        <p v-if="data.length === 1" v-html="$t('my.modals.delete.confirm')" />
-        <p v-else v-html="$t('my.modals.delete.confirm', data.length)" />
-        <p>{{ $t("global.message.irreversibleAction") }}</p>
-      </template>
-    </template>
-  </DeleteModal>
+  <DeleteModal endpoint="article" :data="deleteModalData" :to="{ name: 'article_list' }" />
 </template>
 ```
 
----
+`DeleteModal` deletes, shows the alert and reloads the list. Its texts are changed with `textItem` (`title`, `body`,
+`alert`).
 
-## 2. Headers — configuration des colonnes
+## Columns
 
-Chaque clé du header correspond à un champ de la réponse API (ou un nom logique pour les colonnes custom).
-```js
-const headers = {
-  my_field: {
-    // AFFICHAGE
-    label: t("data.myField"),       // Libellé de la colonne (obligatoire)
-    source: "other_field",          // Si le champ API diffère de la clé (optionnel)
+Each key of `headers` is a field of the response of the API, or a free name for a column built with a slot.
 
-    // TAILLE
-    size: "shrink",                 // "shrink" (largeur minimale) ou "grow" (prend tout l'espace)
-    width: "24",                    // Largeur min en rem : "16", "24", "32", "48", "64"
+| Property | Purpose |
+|---|---|
+| `label` | Title of the column |
+| `source` | Field of the API, if it differs from the key |
+| `size` | `shrink`: minimal width. `grow`: all the remaining space |
+| `width` | Minimal width in rem: `16`, `24`, `32`, `48` or `64` |
+| `align` | `left`, `center` or `right` |
+| `hidden` | Hidden below this width: `xs` (576 px), `sm` (768), `md` (992), `lg` (1200), `xl` (1400) |
+| `hidden: "always"` | Never displayed, but can be used to filter |
+| `sortable`, `sortableFields` | Sorting, and fields to sort if they differ from the key |
+| `searchable`, `searchableFields` | Search, and fields searched if they differ from the key |
+| `filterable`, `filterData` | See [Filters](#filters) |
 
-    // VISIBILITÉ RESPONSIVE
-    hidden: "sm",                   // Masqué sous ce breakpoint : "xxs", "xs", "sm", "md", "lg", "xl"
+Custom content of a cell:
 
-    // MASQUAGE TOTAL DE LA COLONNE
-    hidden: "allways",               // Masque la colonne tout en gardant la possibilité de filtrer dessus
-
-    // ALIGNEMENT
-    align: "right",                 // "left", "center", "right"
-
-    // TRI
-    sortable: true,                 // Active le tri sur cette colonne
-    sortableFields: ["rel.field"],  // Si le tri doit se faire sur un champ de relation
-
-    // RECHERCHE
-    searchable: true,               // Inclus dans la recherche globale
-    searchableFields: ["rel.name"], // Si la recherche doit porter sur un champ de relation
-
-    // FILTRE
-    filterable: true,               // Active le filtre sur cette colonne
-    filterData: { ... },            // Configuration du filtre (voir section Filtres)
-  },
-}
-```
-
-### Colonnes avec slot custom
-
-Si la clé du header ne correspond pas directement à un champ API, utiliser un slot :
 ```vue
-<template #slot-row-my_field="{ item }">
-  {{ item.relation?.name }}
-</template>
+<template #slot-row-category="{ item }">{{ item.category?.name }}</template>
 ```
 
----
+## Sorting and search
 
-## 3. Tri
+The default sorting is `id.DESC`. To sort or search in a relation:
 
-Le tri est géré automatiquement par `listHelper` via les boutons dans les headers de colonne. Il suffit de marquer les colonnes comme `sortable: true`.
-
-### Tri par défaut
-
-Par défaut le tri est `id.DESC`. Pour le changer à l'initialisation du `useList` :
-```js
-const list = useList(headers, { defaultSorting: "name.ASC" })
-
-// Désactiver le tri par défaut
-const list = useList(headers, { defaultSorting: null })
-```
-
-### Tri sur un champ de relation
-```js
-grape_variety: {
-  sortable: true,
-  sortableFields: ["grape_variety.name"], // tri sur la relation
-},
-```
-
----
-
-## 4. Recherche
-
-La recherche globale est activée par défaut (`hasSearch: true`). Elle porte sur toutes les colonnes marquées `searchable: true`.
 ```js
 const headers = {
-  name: {
-    searchable: true,                        // recherche sur "name"
-  },
-  station: {
+  category: {
+    label: t("article.data.category"),
+    sortable: true,
+    sortableFields: ["category.name"],
     searchable: true,
-    searchableFields: ["station.name"],      // recherche sur la relation
+    searchableFields: ["category.name"],
   },
 }
+
+const list = useList(headers, { defaultSorting: "title.ASC" }) // null: no default sorting
 ```
 
-Pour désactiver la recherche :
-```vue
-<List :hasSearch="false" ... />
-```
+`:hasSearch="false"` removes the search bar.
 
----
+## Filters
 
-## 5. Filtres
+Three things to do: `hasFilters` on `List`, `filterData` on the column, and the field in `slot-filters`.
 
-Activer les filtres sur la liste :
-```vue
-<List :hasFilters="true" ... />
-```
-
-Puis déclarer un slot `slot-filters` avec les composants de filtre :
-```vue
-<template v-slot:slot-filters="{ localFilters }">
-  <div class="grid">
-    <div class="col">
-      <Select name="my_field" :options="myOptions" label="Mon filtre" v-model="localFilters.my_field" />
-    </div>
-  </div>
-</template>
-```
-
-### Types de filtres disponibles
-
-#### IN — filtre multi-valeurs (le plus courant)
-
-Filtre sur une liste de valeurs, typiquement une relation.
 ```js
-grape_variety: {
+category: {
+  label: t("article.data.category"),
   filterable: true,
-  filterData: {
-    operator: "IN",
-    valueField: "uid",          // champ utilisé pour filtrer côté API
-    displayField: "name",       // champ affiché dans le tag de filtre actif
-    relation: "grape_variety",  // relation API (optionnel, si différent de la clé)
-  },
-},
-```
-```vue
-<Select
-  name="grape_variety"
-  :options="dictionariesStore.get('grape_variety')"
-  :label="t('data.grapeVariety')"
-  multiple
-  v-model="localFilters.grape_variety"
-/>
-```
-
-#### ILK — filtre texte (LIKE)
-```js
-name: {
-  filterable: true,
-  filterData: {
-    operator: "ILK",
-    valueField: "name",
-    displayField: "name",
-  },
+  filterData: { operator: "IN", valueField: "id", displayField: "name", relation: "category" },
 },
 ```
 
-#### ISBOOL — filtre booléen
-```js
-is_active: {
-  filterable: true,
-  filterData: {
-    operator: "ISBOOL",
-    valueField: "value",
-    displayField: "name",
-  },
-},
-```
 ```vue
-<Select name="is_active" :options="getStates($t)" label="Actif" v-model="localFilters.is_active" />
+<List hasFilters ...>
+  <template #slot-filters="{ localFilters }">
+    <Select
+      name="category"
+      :label="$t('article.data.category')"
+      :options="dictionariesStore.get('category')"
+      multiple
+      v-model="localFilters.category"
+    />
+  </template>
+</List>
 ```
 
-#### RANGE — filtre plage de dates
-```js
-noted_at: {
-  filterable: true,
-  filterData: {
-    operator: "RANGE",
-    valueField: "noted_at",
-    isDate: true,
-    deleteAll: true,           // supprime tout le filtre d'un coup (obligatoire pour RANGE)
-  },
-},
-```
-```vue
-<DatePicker name="noted_at" :label="t('data.period')" v-model="localFilters.noted_at" range :required="false" />
-```
+The name used in `localFilters` is the key of the column. Do not set `exitObject` on the `Select` of a filter.
 
-#### YEAR — filtre par année
+| Operator | Filter | Field | `filterData` |
+|---|---|---|---|
+| `IN` | One or several values | `Select` | `valueField`, `displayField`, `relation` if it is one |
+| `ILK` | Contains the text | `Input` | |
+| `ISBOOL` | Yes or no | `Select` with `getStates($t)`, or `Checkbox` | `valueField: "value"`, `displayField: "name"` |
+| `RANGE` | Between two dates | `DatePicker` | `isDate: true` |
+| `YEAR` | A year | `Select` | `valueField` (the year), `displayField`, `fieldName` (field of the API) |
+| `GTE`, `LTE` | At least, at most | `Input type="number"` | |
 
-Filtre sur une année entière, génère deux filtres `gte` et `lte` côté API.
-```js
-sampled_at: {
-  filterable: true,
-  filterData: {
-    operator: "YEAR",
-    valueField: "id",               // champ de l'objet year dans le select
-    displayField: "name",
-    fieldName: "sample.sampled_at", // champ réel dans l'API (avec relation si besoin)
-    deleteAll: true,
-  },
-},
-```
-```vue
-<Select name="sampled_at" :options="years" :label="t('data.year')" v-model="localFilters.sampled_at" />
-```
+The active filters are displayed under the search, each with its cross.
 
-#### GTE & LTE — filtre plus petit ou plus grand que
+**Forced filter**, invisible to the user, to set before loading:
 
 ```js
-  bandwidth_min: {
-    filterable: true,
-    filterData: {
-      operator: "GTE",
-      valueField: "value",
-      displayField: "value",
-    },
-  },
-  bandwidth_max: {
-    filterable: true,
-    filterData: {
-      operator: "LTE",
-      valueField: "value",
-      displayField: "value",
-    },
-  },
-```
-```vue
-  <Input name="bandwidth_min" :label="$t('price.data.bandwidthMin')" type="number"
-    v-model="localFilters.bandwidth_min" />
-
-  <Input name="bandwidth_max" :label="$t('price.data.bandwidthMax')" type="number"
-    v-model="localFilters.bandwidth_max" />
-```
-
-### Filtres forcés
-
-Pour forcer un filtre côté API indépendamment des filtres utilisateur (ex: filtrer par tenant, par statut) :
-```js
-const list = useList(headers)
-
-// Avant apiWrapper
 list.setForcedFilters(["is_active:ist()"])
-
-await list.apiWrapper("my_endpoint")
+await list.apiWrapper("article")
 ```
 
----
+This is not a security: the API must apply the access rights itself.
 
-## 6. Filtres actifs
+## Row actions
 
-Les filtres actifs sont affichés automatiquement sous la barre de recherche sous forme de tags cliquables. Ils sont gérés automatiquement par `List.vue` pour les opérateurs standards.
+`ListActions` displays buttons on a large screen and a menu on a small one. An action the user is not allowed to do is
+hidden.
 
-Le tag RANGE affiche les deux dates avec une flèche :
-```
-Période : 01/03/26 → 17/03/26  ✕
-```
+To view, edit and delete, the shortcuts are enough: `accessKey`, `routeView`, `routeEdit`, `onDelete`. For the rest, pass an
+array:
 
----
-
-## 7. Actions par ligne — ListActions
-
-Voir la documentation dédiée `ListActions.md`.
-
-### Mode simple
-```vue
-<template #slot-row-actions="{ item }">
-  <ListActions
-    accessKey="my_resource"
-    :routeView="{ name: 'my_id', params: { my_id: item.id } }"
-    :routeEdit="{ name: 'my_edit', params: { my_id: item.id } }"
-    :onDelete="() => { deleteModalData.state = true; deleteModalData.items = [item] }"
-  />
-</template>
-```
-
-### Mode avancé
 ```js
 function getActions(item) {
   return [
+    { type: "view", access: "article", route: { name: "article_id", params: { article_id: item.id } } },
     {
-      type: 'view',
-      access: 'my_resource',
-      route: { name: 'my_id', params: { my_id: item.id } },
+      type: "custom",
+      icon: "copy",
+      label: t("article.views.duplicate"),
+      access: "article",
+      method: "create",
+      onClick: () => duplicate(item),
     },
     {
-      type: 'edit',
-      access: 'my_resource',
-      route: { name: 'my_edit', params: { my_id: item.id } },
-    },
-    {
-      type: 'custom',
-      icon: 'plus',
-      label: t('my.addChild'),
-      access: 'my_resource',
-      method: 'create',
-      route: { name: 'my_create', query: { parent_id: item.id } },
-      hidden: item._level >= 3,
-    },
-    {
-      type: 'delete',
-      access: 'my_resource',
-      disabled: !!item._children?.length,
-      disabledTooltip: t('my.deleteDisabled'),
+      type: "delete",
+      access: "article",
+      disabled: item.is_published,
+      disabledTooltip: t("article.views.deleteDisabled"),
       onClick: () => { deleteModalData.value.state = true; deleteModalData.value.items = [item] },
     },
   ]
 }
 ```
+
 ```vue
-<template #slot-row-actions="{ item }">
-  <ListActions :actions="getActions(item)" />
-</template>
+<ListActions :actions="getActions(item)" />
 ```
 
----
+| Property | Purpose |
+|---|---|
+| `type` | `view`, `edit` and `delete` fill `icon`, `label` and `method`. `custom`: to fill in |
+| `access`, `method` | Access needed: `read`, `create`, `update` or `delete`. Without `access`, always visible |
+| `route` or `onClick` | Link, or function |
+| `hidden` | Removes the action |
+| `disabled`, `disabledTooltip` | Disables the action, and says why |
+| `tooltip` | Tooltip, `label` by default |
 
-## 8. Liste arborescente
+Beyond three actions (`maxInline`), the last ones go into a menu.
 
-Pour une liste avec hiérarchie (arbre), on n'utilise pas `useList` mais un fetch direct avec reconstruction de l'arbre côté client.
-```js
-const rawItems = ref([])
+## Selection and bulk actions
 
-function buildTree(items, parentId = null) {
-  return items
-    .filter(item => (item.type?.id ?? null) === parentId)
-    .sort((a, b) => a.order - b.order)
-    .map(item => ({
-      ...item,
-      _children: buildTree(items, item.id),
-    }))
-}
-
-function flattenTree(nodes, level = 0) {
-  const result = []
-  for (const node of nodes) {
-    result.push({ ...node, _level: level })
-    if (node._children?.length) {
-      result.push(...flattenTree(node._children, level + 1))
-    }
-  }
-  return result
-}
-
-const flatItems = computed(() => flattenTree(buildTree(rawItems.value)))
-
-async function loadData() {
-  emitter.emit("loader-global", { status: "loading" })
-  const response = await fetch.get("my_endpoint", {
-    with: ["type:relation"],
-    limit: 0,
-  })
-  rawItems.value = response.data
-  emitter.emit("loader-global", { status: "loaded" })
-}
-
-await loadData()
-
-// Recharger après suppression
-emitter.on("list-refresh", loadData)
-```
-
-Le composant `List` accepte `flatItems` directement en `v-model` :
 ```vue
-<List :headers="headers" v-model="flatItems" :hasSearch="false" :hasPagination="false" :isLoading="false">
-  <template #slot-row-name="{ item }">
-    <div class="tree-cell" :style="{ paddingLeft: `${item._level * 2.4}rem` }">
-      {{ item.name }}
-    </div>
+<List hasGroupedActions highlightSelection v-model:selection="selection" ...>
+  <template #slot-header-actions="{ items, clear }">
+    <Btn :text="$t('actions.delete')" icon="delete" @click="removeAll(items).then(clear)" />
   </template>
 </List>
 ```
-```scss
-.tree-cell {
-  display: flex;
-  align-items: center;
-  gap: $gutter-quarter;
-}
-```
 
-### Relations dans l'arbre
+The selection is kept from one page to another, and emptied when the search or the filters change.
 
-La reconstruction de l'arbre se base sur `item.type?.id` (relation parent). Adapter selon la structure de l'API :
+## Reordering by drag and drop
+
 ```js
-// Si la relation parent s'appelle "parent" et non "type"
-.filter(item => (item.parent?.id ?? null) === parentId)
+const { fetch, emitter } = inject("helpers")
+
+const saveOrder = ({ element, newIndex }) => fetch.put(`article/${element.id}`, { order: newIndex })
+
+emitter.on("list-dragend", saveOrder)
+onBeforeUnmount(() => emitter.off("list-dragend", saveOrder))
 ```
 
-### Descendants pour la validation
+With `hasDrag` on `List`. `newIndex` is the position in the displayed page: load the whole list with
+`apiWrapper("article", { limit: 0 })` and `:hasPagination="false"`.
 
-Pour empêcher de sélectionner un descendant comme parent (dans un formulaire) :
+## Reloading the list
+
 ```js
-function getDescendantIds(itemId, allItems) {
-  const children = allItems.filter(item => item.type?.id === itemId)
-  const ids = children.map(c => c.id)
-  for (const child of children) {
-    ids.push(...getDescendantIds(child.id, allItems))
-  }
-  return ids
-}
+emitter.emit("list-refresh", route.query)
 ```
 
----
+Passing `route.query` keeps the page, the sorting and the filters.
 
-## 9. Liste sans pagination
+## Reference
 
-Pour charger tous les items d'un coup (arbres, listes de référence) :
-```js
-// Avec useList
-const list = useList(headers)
-await list.apiWrapper("my_endpoint", { limit: 0 })
+| Prop of `List` | Default | Purpose |
+|---|---|---|
+| `v-model` | | Rows to display |
+| `headers` | `{}` | Columns |
+| `listHelper` | | Object returned by `useList` |
+| `meta` | `{}` | Pagination returned by the API |
+| `isLoading` | `false` | Shows the loading |
+| `hasSearch`, `searchPlaceholder` | `true` | Search bar |
+| `hasFilters` | `false` | Filters button |
+| `hasPagination` | `true` | Pagination |
+| `hasPerPage` | `false` | Choice of the number of rows per page |
+| `hasGroupedActions` | `false` | Checkboxes |
+| `v-model:selection` | `[]` | Checked rows |
+| `highlightSelection` | `false` | Colors the checked rows |
+| `hasClickOnRow` | `false` | Emits `rowClick` when a row is clicked |
+| `rowsClickExcluded` | `[]` | Columns without click, besides `actions` |
+| `hasDrag` | `false` | Drag and drop |
 
-// Avec fetch direct
-const response = await fetch.get("my_endpoint", { limit: 0 })
-```
-
-Désactiver la pagination dans le composant :
-```vue
-<List :hasPagination="false" ... />
-```
-
----
-
-## 10. Drag and drop
-
-Activer le drag and drop pour réordonner les lignes :
-```vue
-<List :hasDrag="true" ... />
-```
-
-Écouter l'événement de fin de drag pour sauvegarder l'ordre :
-```js
-emitter.on("list-dragend", async (moved) => {
-  if (!moved) return
-  // moved.element = item déplacé
-  // moved.oldIndex = ancienne position
-  // moved.newIndex = nouvelle position
-  await fetch.put("my_endpoint/" + moved.element.id, { order: moved.newIndex })
-})
-```
-
-### Champ order inline
-
-Pour permettre la modification de l'ordre directement dans la liste via un input :
-```js
-const savingOrder = ref(null)
-
-async function updateOrder(item, newOrder) {
-  const parsed = parseInt(newOrder)
-  if (isNaN(parsed) || parsed === item.order) return
-
-  savingOrder.value = item.id
-  try {
-    await fetch.put("my_endpoint/" + item.id, { order: parsed })
-    await loadData()
-  } finally {
-    savingOrder.value = null
-  }
-}
-```
-```vue
-<template #slot-row-order="{ item }">
-  <Input
-    :name="`order-${item.id}`"
-    type="number"
-    :label="null"
-    :required="false"
-    :disabled="savingOrder === item.id"
-    :model-value="item.order"
-    @change="updateOrder(item, $event.target.value)"
-  />
-</template>
-```
-```scss
-:deep(.input-block--type-number) {
-  width: 8rem;
-  margin-bottom: 0;
-
-  .input input {
-    text-align: center;
-  }
-}
-```
-
----
-
-## 11. Rechargement manuel
-
-Pour recharger la liste depuis n'importe où (après une action, une suppression, une modification) :
-```js
-// Depuis n'importe quel composant
-emitter.emit("list-refresh")
-```
-
-La `DeleteModal` émet automatiquement `list-refresh` après une suppression réussie.
-
-Pour les listes arborescentes (sans `useList`), s'abonner manuellement :
-```js
-emitter.on("list-refresh", loadData)
-```
-
----
-
-## 12. Référence complète — Props de List.vue
-
-| Prop | Type | Défaut | Description |
-|------|------|--------|-------------|
-| `headers` | `Object` | `{}` | Configuration des colonnes (obligatoire) |
-| `listHelper` | `Object` | — | Instance retournée par `useList` (nécessaire pour tri/recherche/filtres) |
-| `v-model` | `Array` | — | Tableau des items à afficher |
-| `meta` | `Object` | `{}` | Métadonnées de pagination (`list.meta.value`) |
-| `isLoading` | `Boolean` | `false` | Affiche le loader |
-| `hasSearch` | `Boolean` | `true` | Affiche la barre de recherche |
-| `hasFilters` | `Boolean` | `false` | Affiche le bouton de filtres |
-| `hasPagination` | `Boolean` | `true` | Affiche la pagination |
-| `hasDrag` | `Boolean` | `false` | Active le drag and drop |
-| `hasPerPage` | `Boolean` | `false` | Affiche le choix du nombre de lignes par page (`?limit=`) |
-| `hasGroupedActions` | `Boolean` | `false` | Affiche les checkboxes de sélection multiple |
-| `v-model:selection` | `Array` | `[]` | Lignes cochées, conservées d'une page à l'autre, vidées si la recherche ou les filtres changent |
-| `highlightSelection` | `Boolean` | `false` | Colore les lignes sélectionnées |
-| `mainActionRoute` | `Object` | — | Route du bouton d'action principal |
-
----
-
-## Slots de List.vue
-
-| Slot | Description |
-|------|-------------|
-| `slot-row-{key}` | Contenu custom d'une cellule. `{ item, index }` disponibles. |
-| `slot-filters` | Contenu du panneau de filtres. `{ localFilters }` disponible. |
-| `slot-active-filters` | Override des tags de filtres actifs |
-| `slot-remove-filters` | Override du bouton "tout supprimer" |
-| `slot-header-actions` | Actions groupées (visible si `hasGroupedActions`). `{ items, clear }` disponibles. |
-
----
-
-## Breakpoints disponibles pour `hidden`
-
-| Valeur | Taille |
-|--------|--------|
-| `xxs` | < 320px |
-| `xs` | < 576px |
-| `sm` | < 768px |
-| `md` | < 992px |
-| `lg` | < 1200px |
-| `xl` | < 1600px |
+| Slot | Content |
+|---|---|
+| `slot-row-<key>` | Cell. Receives `item` and `index` |
+| `slot-filters` | Fields of the filters. Receives `localFilters` |
+| `slot-header-actions` | Bulk actions. Receives `items` and `clear` |
+| `slot-active-filters`, `slot-remove-filters` | Replace the active filters, and their clear button |
