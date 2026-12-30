@@ -1,0 +1,16 @@
+@use "/src/assets/scss/variables" as *;
+@use "/src/assets/scss/lib/base/unit-tools";
+
+/*******************************************************************************
+ * CAPPED WIDTH
+ * Path: lib/layout/_capped-width.scss
+ ******************************************************************************/
+
+////////////////////////////////////////////////////////////////////////////////
+// CLASSES
+
+@each $breakpoint-name, $breakpoint-width in $breakpoints {
+  .max-width-#{$breakpoint-name} {
+    max-width: unit-tools.em2rem($breakpoint-width);
+  }
+}

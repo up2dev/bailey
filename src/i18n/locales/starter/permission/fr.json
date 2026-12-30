@@ -1,0 +1,22 @@
+{
+  "permission": {
+    "router": {
+      "show": {
+        "path": "permissions",
+        "title": "Liste des permissions",
+        "menu": "Permissions"
+      },
+      "edit": {
+        "path": "permissions/editer",
+        "title": "Modifier les permissions",
+      }
+    },
+    "views": {
+      "see":"Voir les permissions"
+    }
+  },
+  "permissions": {
+    "canBypassTwoFactor": "Peut se connecter sans double authentification",
+    "canResetTwoFactor": "Peut réinitialiser la double authentification d'un utilisateur"
+  }
+}

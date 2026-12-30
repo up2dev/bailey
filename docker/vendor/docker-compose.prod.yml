@@ -1,0 +1,11 @@
+services:
+  nginxserver:
+    container_name: ${COMPOSE_PROJECT_NAME}-prod
+    build:
+      context: ../
+      dockerfile: vendor/nginx.dockerfile
+    volumes:
+      - ../../dist:/usr/share/nginx/html:ro
+    restart: ${COMPOSE_RESTART_POLICY}
+    labels:
+      - "traefik.http.routers.${COMPOSE_PROJECT_NAME}.rule=Host(`${COMPOSE_PROJECT_HOST}`)"

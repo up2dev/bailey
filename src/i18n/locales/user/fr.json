@@ -1,0 +1,48 @@
+{
+  "user": {
+    "router": {
+      "list": {
+        "path": "utilisateurs",
+        "title": "Liste des utilisateurs",
+        "menu": "Utilisateurs"
+      },
+      "show": {
+        "path": "utilisateurs/:user_id",
+        "title": "Détail d'un utilisateur"
+      },
+      "edit": {
+        "path": "utilisateurs/:user_id/editer",
+        "title": "Modifier un utilisateur"
+      },
+      "create": {
+        "path": "utilisateurs/ajouter",
+        "title": "Ajouter un utilisateur"
+      }
+    },
+    "views": {
+      "create": "Créer un utilisateur",
+      "edit": "Modifier l'utilisateur",
+      "save": "Enregistrer l'utilisateur",
+      "delete": "Supprimer cet utilisateur | Supprimer ces {n} utilisateurs",
+      "deleteAll": "Supprimer tous les {n} utilisateurs",
+      "created": "L'utilisateur a été créé avec succès.",
+      "updated": "L'utilisateur a été modifié avec succès.",
+      "deleted": "L'utilisateur a été supprimé avec succès. | Les utilisateurs ont été supprimés avec succès.",
+      "pwdRenew": "Demande de renouvellement de mot de passe envoyée",
+      "twoFactorReset": "Double authentification réinitialisée",
+      "twoFactorResetAction": "Réinitialiser la double authentification",
+    },
+    "modals": {
+      "delete": {
+        "title": "Suppression d'un utilisateur | Suppression de multiples utilisateurs",
+        "confirm": "Voulez-vous vraiment supprimer l'utilisateur <strong>{firstName} {lastName}</strong> ? | Voulez-vous vraiment supprimer ces <strong>{n} utilisateurs</strong> ?"
+      },
+      "resetPassword": {
+        "confirm": "Voulez-vous vraiment envoyer une demande ré-initialisation de mot de passe à <strong>{email}</strong> ?"
+      },
+      "twoFactorReset": {
+        "confirm": "Voulez-vous vraiment supprimer toutes les méthodes de double authentification de <strong>{email}</strong> ? L'utilisateur devra en configurer de nouvelles à sa prochaine connexion."
+      }
+    }
+  }
+}

@@ -1,0 +1,47 @@
+@use "sass:map";
+
+@use "/src/assets/scss/variables" as *;
+
+/*******************************************************************************
+ * BREAKPOINTS
+ * Path: lib/layout/_breakpoints.scss
+ ******************************************************************************/
+
+////////////////////////////////////////////////////////////////////////////////
+// FUNCTIONS
+
+// BP
+// Returns a breakpoint size
+@function bp($breakpoint) {
+  @if map.has-key($breakpoints, $breakpoint) {
+    @return map.get($breakpoints, $breakpoint);
+  }
+
+  @else {
+    @error 'ERROR in function bp(): unknown breakpoint #{$breakpoint}';
+  }
+}
+
+////////////////////////////////////////////////////////////////////////////////
+// MIXINS
+
+// BP
+@mixin bp($point: 'sm', $max-width: false) {
+  @if map.has-key($breakpoints, $point) {
+    @if $max-width {
+      @media (max-width: bp($point)) {
+        @content;
+      }
+    }
+
+    @else {
+      @media (min-width: bp($point)) {
+        @content;
+      }
+    }
+  }
+
+  @else {
+    @warn 'ERROR in mixin bp(): unknown breakpoint #{$point}';
+  }
+}

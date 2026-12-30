@@ -1,0 +1,78 @@
+@use "/src/assets/scss/variables" as *;
+@use "/src/assets/scss/lib/layout/breakpoints" as *;
+@use "/src/assets/scss/lib/base/tools";
+@use "/src/assets/scss/lib/layout/scrollbars";
+
+/*******************************************************************************
+ * SITE
+ * Path: lib/layout/_site.scss
+ ******************************************************************************/
+
+// SITE WRAPPER
+
+.page-wrapper {
+  min-height: 100dvh;
+  position: relative;
+  transition: all 0.25s;
+
+  .page-layout--default & {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    grid-template-columns: minmax(0, 1fr); // See: https://css-tricks.com/preventing-a-grid-blowout/
+    grid-template-areas:
+      "header"
+      "body"
+      // "aside"
+      "footer";
+
+    @include bp($bp-desktop-menu) {
+      grid-template-rows: auto 1fr auto;
+      grid-template-columns: $aside-width-desktop minmax(0, 1fr);
+      grid-template-areas:
+        "aside header"
+        "aside body"
+        "aside footer";
+    }
+  }
+
+  .page-layout--only-content & {
+    .page-body,
+    .page-content {
+      min-height: 100dvh;
+    }
+  }
+
+  .page-layout--no-aside & {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    grid-template-columns: minmax(0, 1fr); // See: https://css-tricks.com/preventing-a-grid-blowout/
+    grid-template-areas:
+      "header"
+      "body"
+      "footer";
+  }
+}
+
+// BODY
+
+.page-body {
+  grid-area: body;
+  max-width: 100vw; // Prevents grid overflow
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-body-surface-bg);
+}
+
+// SCROLLBARS
+
+body {
+  // Hide body scrollbar when needed
+  &:has(.has-loader, .has-overlay, .modal-container--active, .is-panel-menu-open) {
+    overflow: hidden;
+  }
+
+  // Custom scrollbars everywhere but body and full-screen modal
+  *:not(.modal-container--no-scroll) {
+    @include scrollbars.custom-scrollbar();
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "starter": {
+    "views": {
+      "home": {
+        "componentsTitle": "Composants",
+        "componentsText": "Listes, formulaires, modales, menus, éditeur Markdown : tous les composants, avec leurs exemples de code.",
+        "componentsLink": "Voir le styleguide",
+        "apiTitle": "API",
+        "apiText": "Ce front fonctionne avec Stronghold, le starter d'API Laravel basé sur Rivet.",
+        "apiLink": "Voir Stronghold"
+      }
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "name": "@up2dev/hoist",
+  "version": "0.1.0",
+  "description": "File upload component for Vue 3: drag and drop, paste, validation, image resizing, compression and cropping in the browser, delegated upload",
+  "keywords": [
+    "vue",
+    "vue3",
+    "vue-component",
+    "upload",
+    "file-upload",
+    "dropzone",
+    "drag-and-drop",
+    "image-compression",
+    "image-resize",
+    "crop",
+    "webp"
+  ],
+  "license": "MIT",
+  "author": "up2dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/up2dev/hoist.git"
+  },
+  "homepage": "https://up2dev.github.io/hoist/",
+  "bugs": {
+    "url": "https://github.com/up2dev/hoist/issues"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./src/index.js",
+    "./style.scss": "./src/styles/hoist.scss",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "GUIDE.md",
+    "CHANGELOG.md"
+  ],
+  "peerDependencies": {
+    "vue": "^3.5.0"
+  }
+}

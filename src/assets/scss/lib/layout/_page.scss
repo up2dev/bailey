@@ -1,0 +1,158 @@
+@use "/src/assets/scss/variables" as *;
+@use "/src/assets/scss/lib/layout/breakpoints" as *;
+@use "/src/assets/scss/lib/base/tools";
+
+/*******************************************************************************
+ * PAGE
+ * Path: lib/layout/_page.scss
+ ******************************************************************************/
+
+////////////////////////////////////////////////////////////////////////////////
+// CLASSES
+
+// CONTENT
+
+.page-content {
+  background-color: var(--color-body-base-bg);
+  border: 1px solid var(--color-outline-light);
+
+  @include bp($bp-tablet) {
+    @include tools.h-margin($gutter-half);
+    border-radius: $border-radius-xl;
+  }
+
+  .content-layout--no-background & {
+    background-color: transparent;
+    border: none;
+
+    @include bp($bp-tablet) {
+      @include tools.h-margin(0);
+      border-radius: 0;
+    }
+  }
+}
+
+// CONTENT ZONES
+
+.page-content-header,
+.page-content-body,
+.page-content-footer {
+  @include tools.v-padding($gutter);
+}
+
+// CONTENT LAYOUTS
+
+// Site specific content layouts
+
+// CONTENT HEADER
+
+.page-content-header {
+  padding-bottom: $gutter;
+  border-bottom: 1px solid var(--color-outline);
+}
+
+.page-content-header-top,
+.page-content-header-middle,
+.page-content-header-bottom,
+.page-content-footer {
+  display: flex;
+  flex-direction: column;
+  gap: $gutter-half;
+
+  @include bp('sm') {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: $gutter;
+  }
+
+  // > * {
+  //   outline: 2px dashed limegreen;
+  // }
+}
+
+
+// Content H1 title
+
+.page-content-header-title-zone {
+  display: flex;
+  align-items: center;
+}
+
+.page-content-header-back-button {
+  &:not(:empty) {
+    margin-right: $gutter-half;
+
+    .btn {
+      .icon {
+        @include tools.size(2.4rem);
+      }
+    }
+  }
+}
+
+.page-content-header-title {
+  @include tools.v-margin(0);
+}
+
+.page-content-header-title-text {
+  > span {
+    font-weight: $font-weight-base;
+  }
+}
+
+.page-content-header-title-mode {
+  display: inline-block;
+  // text-transform: uppercase;
+
+  &:not(:empty) {
+    margin-right: $gutter-quarter;
+  }
+}
+
+.title-counter {
+  display: inline-block;
+  margin-left: $gutter-quarter;
+  background-color: var(--color-primary-surface-bg);
+  border-radius: $border-radius-base;
+  font-size: $font-size-large;
+  font-weight: $font-weight-fattest;
+  @include tools.h-padding($gutter-quarter);
+
+  h2 &,
+  .h2 & {
+    font-size: $font-size-big;
+    vertical-align: middle;
+  }
+}
+
+.page-content-header-bottom-left,
+.page-content-header-bottom-right {
+  &:not(:empty) {
+    @include bp('sm') {
+      margin-top: $gutter-half;
+    }
+  }
+}
+
+.page-content-header-top-left,
+.page-content-header-top-right {
+  &:not(:empty) {
+    @include bp('sm') {
+      margin-bottom: $gutter-half;
+    }
+  }
+}
+
+// CONTENT FOOTER
+
+.page-content-footer {
+  padding-top: 0;
+}
+
+.page-content-footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $gutter-half;
+  justify-content: center;
+}
+

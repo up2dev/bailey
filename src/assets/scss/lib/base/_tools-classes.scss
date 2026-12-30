@@ -1,0 +1,144 @@
+@use "sass:math";
+
+@use "/src/assets/scss/variables" as *;
+@use "/src/assets/scss/lib/base/tools" as *;
+
+/*******************************************************************************
+ * TOOLS-classes
+ * Path: lib/base/_tools-classes.scss
+ ******************************************************************************/
+
+// PADDING HELPER
+
+.no-padding { padding: 0; }
+.padding { padding: $gutter; }
+.padding-double { padding: $gutter-double; }
+.padding-triple { padding: $gutter-triple; }
+.padding-quad { padding: $gutter-quad; }
+.padding-half { padding: $gutter-half; }
+.padding-quarter { padding: $gutter-quarter; }
+.padding-eighth { padding: $gutter-eighth; }
+
+.no-v-padding { @include v-padding(0); }
+.v-padding { @include v-padding($gutter); }
+.v-padding-double { @include v-padding($gutter-double); }
+.v-padding-triple { @include v-padding($gutter-triple); }
+.v-padding-quad { @include v-padding($gutter-quad); }
+.v-padding-half { @include v-padding($gutter-half); }
+.v-padding-quarter { @include v-padding($gutter-quarter); }
+.v-padding-eighth { @include v-padding($gutter-eighth); }
+
+.no-h-padding { @include h-padding(0); }
+.h-padding { @include h-padding($gutter); }
+.h-padding-double { @include h-padding($gutter-double); }
+.h-padding-triple { @include h-padding($gutter-triple); }
+.h-padding-quad { @include h-padding($gutter-quad); }
+.h-padding-half { @include h-padding($gutter-half); }
+.h-padding-quarter { @include h-padding($gutter-quarter); }
+.h-padding-eighth { @include h-padding($gutter-eighth); }
+
+// MARGIN HELPER
+
+.no-margin { margin: 0; }
+.margin { margin: $gutter; }
+.margin-double { margin: $gutter-double; }
+.margin-triple { margin: $gutter-triple; }
+.margin-quad { margin: $gutter-quad; }
+.margin-half { margin: $gutter-half; }
+.margin-quarter { margin: $gutter-quarter; }
+.margin-eighth { margin: $gutter-eighth; }
+
+.no-v-margin { @include v-margin(0); }
+.v-margin { @include v-margin($gutter); }
+.v-margin-double { @include v-margin($gutter-double); }
+.v-margin-triple { @include v-margin($gutter-triple); }
+.v-margin-quad { @include v-margin($gutter-quad); }
+.v-margin-half { @include v-margin($gutter-half); }
+.v-margin-quarter { @include v-margin($gutter-quarter); }
+.v-margin-eighth { @include v-margin($gutter-eighth); }
+
+.no-h-margin { @include h-margin(0); }
+.h-margin { @include h-margin($gutter); }
+.h-margin-double { @include h-margin($gutter-double); }
+.h-margin-triple { @include h-margin($gutter-triple); }
+.h-margin-quad { @include h-margin($gutter-quad); }
+.h-margin-half { @include h-margin($gutter-half); }
+.h-margin-quarter { @include h-margin($gutter-quarter); }
+.h-margin-eighth { @include h-margin($gutter-eighth); }
+
+.no-margin-bottom { margin-bottom: 0; }
+.margin-bottom { margin-bottom: $gutter; }
+.margin-bottom-half { margin-bottom: $gutter-half; }
+.margin-bottom-double { margin-bottom: $gutter-double; }
+.margin-bottom-quarter { margin-bottom: $gutter-quarter; }
+
+.margin-auto { @include h-margin(auto); }
+
+// TEXT HELPERS
+
+// TEXT SIZE
+
+.font-size-smaller { font-size: $font-size-smaller; }
+.font-size-small { font-size: $font-size-small; }
+.font-size-base { font-size: $font-size-base; }
+.font-size-big { font-size: $font-size-big; }
+.font-size-bigger { font-size: $font-size-bigger; }
+.font-size-biggest { font-size: $font-size-biggest; }
+.font-size-large { font-size: $font-size-large; }
+.font-size-larger { font-size: $font-size-larger; }
+.font-size-largest { font-size: $font-size-largest; }
+.font-size-display { font-size: $font-size-display; }
+
+// TEXT WEIGHT
+
+.font-weight-slim { font-weight: $font-weight-slim; }
+.font-weight-base { font-weight: $font-weight-base; }
+.font-weight-fatty { font-weight: $font-weight-fatty; }
+.font-weight-fat { font-weight: $font-weight-fat; }
+.font-weight-fatter { font-weight: $font-weight-fatter; }
+.font-weight-fattest { font-weight: $font-weight-fattest; }
+
+// TEXT ALIGNEMENT
+
+.text-align-center { text-align: center !important; }
+.text-align-left { text-align: left !important; }
+.text-align-right { text-align: right !important; }
+
+// TEXT TRANSFORM
+
+.text-transform-none { text-transform: none; }
+.text-transform-uppercase { text-transform: uppercase; }
+.text-transform-lowercase { text-transform: lowercase; }
+.text-transform-capitalize { text-transform: capitalize; }
+
+// FONT FAMILY
+
+.font-family-main { font-family: $font-family-main; }
+.font-family-alt { font-family: $font-family-alt; }
+.font-family-monospace { font-family: $font-family-monospace; }
+
+// FLEX HELPERS
+
+.flex-push-right { margin-left: auto; }
+.flex-push-left { margin-right: auto; }
+.flex-grow { flex-grow: 1; }
+
+// OVERFLOW
+
+.overflow-hidden {
+  overflow: hidden;
+}
+
+// BACKGROUND HELPERS
+
+.background-cover {
+  @include bg-cover();
+}
+
+// MISC
+
+// Visible only for Screen readers
+
+.sr-only {
+  @include sr-only();
+}

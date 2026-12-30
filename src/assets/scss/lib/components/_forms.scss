@@ -1,0 +1,875 @@
+@use "sass:math";
+@use "sass:color";
+
+@use "/src/assets/scss/variables" as *;
+@use "/src/assets/scss/lib/layout/breakpoints" as *;
+@use "/src/assets/scss/lib/base/tools";
+@use "/src/assets/scss/lib/components/headings";
+
+/*******************************************************************************
+ * FORMS
+ * Path: lib/components/_forms.scss
+ ******************************************************************************/
+
+input,
+textarea,
+select,
+.select-main,
+input[type="checkbox"]+label::before,
+input[type="radio"]+label::before {
+  transition: all 0.25s;
+}
+
+// HOVER AND FOCUS
+
+input,
+textarea,
+select,
+.select-main {
+  @include tools.hocus {
+    border-color: var(--color-input-border-focus) !important;
+  }
+
+  .input-block--disabled & {
+    @include tools.hocus {
+      border-color: var(--color-input-border) !important;
+    }
+  }
+}
+
+input[type="checkbox"]+label::before,
+input[type="radio"]+label::before {
+  outline: $input-focus-outline-width solid transparent;
+  outline-offset: $input-focus-outline-offset;
+}
+
+input[type="checkbox"]:focus-visible+label::before,
+input[type="radio"]:focus-visible+label::before {
+  outline-color: var(--color-input-focus);
+}
+
+input[type="search"] {
+  outline-offset: $input-focus-outline-offset; // Override normalize styles
+}
+
+// button:focus {
+//     outline: none;
+// }
+
+// BASE INPUTS
+
+input[type="text"],
+input[type="number"],
+input[type="email"],
+input[type="password"],
+input[type="tel"],
+input[type="url"],
+input[type="date"],
+input[type="time"],
+input[type="search"],
+input[type="fieldset"],
+input[type="file"],
+select,
+.select-main,
+textarea {
+  display: block;
+  width: 100%;
+  background-color: var(--color-input-bg);
+  color: var(--color-input);
+  font-size: $font-size-big;
+  font-weight: $font-weight-fatty;
+
+  &:hover {
+    color: var(--color-input-border-focus);
+  }
+
+  .input-block--success & {
+    border-color: var(--color-success);
+
+    &:hover {
+      border-color: var(--color-success-dark) !important;
+    }
+  }
+
+  .input-block--error & {
+    border-color: var(--color-error);
+
+    &:hover {
+      border-color: var(--color-error-dark) !important;
+    }
+  }
+}
+
+// Same height inputs
+input[type="text"],
+input[type="number"],
+input[type="email"],
+input[type="password"],
+input[type="tel"],
+input[type="url"],
+input[type="date"],
+input[type="time"],
+input[type="search"],
+input[type="file"],
+select,
+.select-main,
+.select-option-inner,
+option,
+.input-before,
+.input-after {
+  padding: 1.2rem; // Unified padding, like buttons
+  height: $input-height-base; // Uniformize height. Must match the button / icon height
+  // line-height: 1.4; // Magic value - optical fine-tuning
+}
+
+// Border
+input[type="text"],
+input[type="number"],
+input[type="email"],
+input[type="password"],
+input[type="tel"],
+input[type="url"],
+input[type="date"],
+input[type="time"],
+input[type="search"],
+input[type="file"],
+select,
+.select-main,
+textarea {
+  border: none;
+  border-color: var(--color-input-border);
+  border-style: solid;
+  border-width: 0;
+
+  border-top-width: 1px;
+  border-bottom-width: 1px;
+
+  &:first-child {
+    border-left-width: 1px;
+  }
+
+  &:last-child,
+  &:has(+ .v-popper__popper) {
+    border-right-width: 1px;
+  }
+}
+
+// Border radius
+input[type="text"],
+input[type="number"],
+input[type="email"],
+input[type="password"],
+input[type="tel"],
+input[type="url"],
+input[type="date"],
+input[type="time"],
+input[type="search"],
+input[type="file"],
+select,
+.select-main,
+textarea,
+.input-before,
+.input-after {
+  border-radius: 0;
+
+  &:first-child {
+    border-top-left-radius: $input-border-radius;
+    border-bottom-left-radius: $input-border-radius;
+  }
+
+  &:last-child,
+  &:has(+ .v-popper__popper) {
+    border-top-right-radius: $input-border-radius;
+    border-bottom-right-radius: $input-border-radius;
+  }
+}
+
+// Specific inputs
+
+input[type="number"] {
+  text-align: right;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+
+  body[data-theme="dark"] & {
+    filter: invert(100%);
+  }
+}
+
+.input-block--type-password {
+  .input {
+    position: relative;
+
+    input {
+      border-right-width: 1px;
+      border-top-right-radius: $input-border-radius;
+      border-bottom-right-radius: $input-border-radius;
+      padding-right: $input-height-base;
+    }
+  }
+
+  .input-password-btn {
+    position: absolute;
+    right: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: +1;
+
+    :deep(.btn) {
+      padding: 0.9rem !important;
+    }
+  }
+}
+
+textarea {
+  padding: 1.2rem; // Unified padding, like buttons
+  line-height: $line-height-base;
+  resize: vertical;
+}
+
+input[type="file"] {
+  display: none;
+
+  &::file-selector-button {
+    display: none;
+  }
+}
+
+// LABEL
+
+label,
+.label {
+  display: block;
+  margin-bottom: $gutter-eighth;
+  line-height: $line-height-small; // Compact for multiline
+  user-select: none; // Prevents label text selection on click
+
+  // Pseudo-labels are ONLY used for radio and checbox, with larger space in-between
+  &.label {
+    margin-bottom: $gutter-eighth * 3;
+  }
+
+  .input-block>& {
+    font-weight: $font-weight-fat;
+  }
+
+  .input-block.input-block--error>& {
+    color: var(--color-error-dark);
+  }
+
+  .input-block.input-block--required>& {
+    &::after {
+      display: inline-block;
+      margin-left: $gutter-eighth * 0.5;
+      content: "*";
+      color: var(--color-error-dark);
+      transform: translateY(-($gutter-eighth));
+    }
+  }
+}
+
+// FIELDSET AND LEGEND
+/* From http://thatemil.com/blog/2015/01/03/reset-your-fieldset/ by Emil Björklund */
+
+legend {
+  display: table;
+  padding: 0;
+}
+
+fieldset {
+  border: 0;
+  margin: 0;
+  min-width: 0;
+  // padding: 0.01em 0 0 0;
+  padding: $gutter-half;
+  @include tools.h-margin(- $gutter-half);
+}
+
+body:not(:-moz-handler-blocked) fieldset {
+  display: table-cell;
+}
+
+fieldset {
+  border: 1px solid var(--color-outline-light);
+}
+
+legend {
+  @include headings.h(4);
+  margin-bottom: 0;
+  position: relative;
+  z-index: +1;
+
+  &::before {
+    content: "";
+    display: block;
+    position: absolute;
+    top: 0;
+    left: - $gutter-quarter;
+    width: calc(100% + #{$gutter-half});
+    height: 100%;
+    background-color: var(--color-body-base-bg);
+    z-index: -1;
+  }
+}
+
+// PLACEHOLDER
+// See: https://css-tricks.com/almanac/selectors/p/placeholder/
+
+@mixin placeholder() {
+  ::-webkit-input-placeholder {
+    /* Chrome/Opera/Safari */
+    @content;
+  }
+
+  ::-moz-placeholder {
+    /* Firefox 19+ */
+    @content;
+  }
+
+  :-ms-input-placeholder {
+    /* IE 10+ */
+    @content;
+  }
+
+  :-moz-placeholder {
+    /* Firefox 18- */
+    @content;
+  }
+}
+
+@mixin placeholder-styles() {
+  font-style: italic;
+  color: var(--color-input-placeholder);
+  transition: all 0.25s;
+}
+
+@include placeholder() {
+  @include placeholder-styles();
+}
+
+.placeholder-text {
+  @include placeholder-styles();
+}
+
+input:hover::placeholder,
+input:hover .placeholder-text {
+  color: var(--color-input-border-focus);
+}
+
+
+// LAYOUT
+
+// Block layout
+
+.input-block {
+  &:not(:last-child) {
+    margin-bottom: $gutter-eighth * 3;
+
+    @include bp('xl') {
+      margin-bottom: $gutter-and-half * 0.5;
+    }
+  }
+
+  >input[type="submit"],
+  >button[type="submit"] {
+    flex-basis: auto;
+  }
+
+  &.input-block--inline {
+
+    @include bp('sm') {
+      // Not on mobile
+      // flex-wrap: nowrap; // Breaks input info text
+      display: flex;
+
+      >label,
+      >.label {
+        flex-basis: calc(50% - #{$input-width-gutter-label-inline});
+        margin-right: $input-width-gutter-label-inline;
+        align-self: center;
+        margin-bottom: 0;
+      }
+
+      >.input {
+        flex-basis: 50%;
+        align-self: center;
+      }
+    }
+  }
+
+  // &.input-block--error {}
+  // &.input-block--success {}
+  // &.input-block--required {}
+  &.input-block--disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+
+    input {
+      cursor: not-allowed;
+    }
+  }
+}
+
+// Input wrapper
+
+.input {
+  display: flex;
+
+  // &.input--inline {}
+
+  &.input--block {
+    display: block;
+  }
+
+  // Capped width inputs
+
+  .input-block--capped-width-xs & {
+    max-width: $input-width-capped-xs;
+  }
+
+  .input-block--capped-width-sm & {
+    max-width: $input-width-capped-sm;
+  }
+
+  .input-block--capped-width-md & {
+    max-width: $input-width-capped-md;
+  }
+
+  .input-block--capped-width-lg & {
+    max-width: $input-width-capped-lg;
+  }
+}
+
+// RADIO AND CHECKBOX
+
+.checkbox,
+.radio {
+  position: relative;
+
+  // Block radiobox
+  display: flex;
+  align-items: flex-start;
+
+  *:not(.input--inline) > &:not(.radio--tristate) + & {
+    margin-top: $gutter-quarter;
+  }
+
+  input[type="checkbox"],
+  input[type="radio"] {
+    margin-right: $input-width-gutter-label-radiobox;
+
+    // Visually hide
+    position: absolute;
+    opacity: 0;
+    width: $input-size-radiobox;
+    height: $input-size-radiobox;
+    left: 0;
+  }
+
+  label,
+  .label {
+    margin-bottom: 0;
+    position: relative;
+    min-height: $input-size-radiobox;
+    padding-left: ($input-size-radiobox + $input-width-gutter-label-radiobox);
+
+    &::before,
+    &::after {
+      content: "";
+      display: block;
+      position: absolute;
+      transform-origin: 50% 50%;
+      transition: all 0.125s;
+    }
+
+    // Outer
+    &::before {
+      @include tools.size($input-size-radiobox);
+      top: 50%;
+      left: 0;
+      transform: translateY(-50%);
+      border: $input-border-width-radiobox solid var(--color-input-radiobox-border);
+      border-radius: $border-radius-base;
+    }
+
+    // Inner
+    &::after {
+      @include tools.size($input-size-radiobox-inner);
+      top: 50%;
+      left: (($input-size-radiobox - $input-size-radiobox-inner) * 0.5);
+      color: var(--color-input-radiobox-inner);
+      background-color: currentColor;
+      transform: translateY(-50%) scale(0);
+    }
+
+    &:hover {
+      &::before {
+        border-color: var(--color-input-border-focus);
+      }
+      &::after,
+      .radiobox-inner {
+        color: var(--color-input-border-focus);
+        background-color: currentColor;
+      }
+    }
+
+    > span {
+      // Visual adjustment: vertical align
+      position: relative;
+      top: 0.3rem; // Magic value!!!
+    }
+  }
+
+  input:checked {
+
+    & + label,
+    & + .label {
+
+      // Inner
+      &::after,
+      .radiobox-inner {
+        transform: translateY(-50%) scale(1);
+      }
+    }
+  }
+
+  // Inline radiobox
+  .input--inline & {
+    align-items: center;
+    margin-bottom: 0;
+
+    &:not(:last-child) {
+      margin-right: $input-width-gutter-label-inline;
+    }
+  }
+}
+
+.checkbox--sm,
+.radio--sm {
+  input[type="checkbox"],
+  input[type="radio"] {
+    @include tools.size($input-size-radiobox-sm);
+  }
+
+  label,
+  .label {
+    min-height: $input-size-radiobox-sm;
+    padding-left: ($input-size-radiobox-sm + $input-width-gutter-label-radiobox);
+
+    // Outer
+    &::before {
+      @include tools.size($input-size-radiobox-sm);
+    }
+
+    // Inner
+    &::after {
+      @include tools.size($input-size-radiobox-inner-sm);
+      left: (($input-size-radiobox-sm - $input-size-radiobox-inner-sm) * 0.5);
+    }
+
+    > span {
+      // Visual adjustment: vertical align
+      top: 0.1rem; // Magic value!!!
+    }
+  }
+}
+
+.checkbox--xs,
+.radio--xs {
+  input[type="checkbox"],
+  input[type="radio"] {
+    @include tools.size($input-size-radiobox-xs);
+  }
+
+  label,
+  .label {
+    min-height: $input-size-radiobox-xs;
+    padding-left: ($input-size-radiobox-xs + $input-width-gutter-label-radiobox);
+
+    // Outer
+    &::before {
+      @include tools.size($input-size-radiobox-xs);
+      // border-radius: $border-radius-sm;
+    }
+
+    // Inner
+    &::after {
+      @include tools.size($input-size-radiobox-inner-xs);
+      left: (($input-size-radiobox-xs - $input-size-radiobox-inner-xs) * 0.5);
+    }
+
+    > span {
+      // Visual adjustment: vertical align
+      top: -0.0rem; // Magic value!!!
+    }
+  }
+}
+
+.radio {
+  label,
+  .label {
+    &::before,
+    &::after {
+      border-radius: 50%;
+    }
+  }
+}
+
+// SVG check
+.checkbox:not(.checkbox--toggle),
+.radio--tristate {
+  label,
+  .label {
+    &::after {
+      display: none;
+    }
+
+    .radiobox-inner {
+      position: absolute;
+      transform-origin: 50% 50%;
+      top: 50%;
+      left: 0;
+      @include tools.size($input-size-radiobox);
+      background-color: transparent;
+      transition: all 0.125s;
+      transform: translateY(-50%) scale(0);
+
+      > .icon {
+        width: 100%;
+        height: 100%;
+      }
+    }
+  }
+
+  input:checked {
+
+    & + label,
+    & + .label {
+      .radiobox-inner {
+        transform: translateY(-50%) scale(1);
+      }
+    }
+  }
+}
+
+.checkbox.checkbox--sm:not(.checkbox--toggle) {
+  label,
+  .label {
+    .radiobox-inner {
+      @include tools.size($input-size-radiobox-sm);
+    }
+  }
+}
+
+.checkbox.checkbox--xs:not(.checkbox--toggle) {
+  label,
+  .label {
+    .radiobox-inner {
+      @include tools.size($input-size-radiobox-xs);
+    }
+  }
+}
+
+// Toggle style
+.checkbox--toggle {
+  label,
+  .label {
+    padding-left: $input-width-radiobox-toggle + $input-width-gutter-label-radiobox;
+
+    &::before {
+      width: $input-width-radiobox-toggle;
+      border-radius: math.div($input-size-radiobox, 2);
+      background-color: var(--color-input-radiobox-border);
+    }
+
+    &::after {
+      width: $input-size-radiobox-toggle-inner;
+      height: $input-size-radiobox-toggle-inner;
+      left: (($input-size-radiobox - $input-size-radiobox-toggle-inner) * 0.5);
+      transform: scale(1) translateY(-50%);
+      border-radius: 50%;
+      background-color: var(--color-body-base-bg);
+    }
+
+    .radiobox-inner {
+      display: none;
+    }
+
+    &:hover {
+      &::before {
+        border-color: var(--color-input-border-focus);
+        background-color: var(--color-input-border-focus);
+      }
+
+      &::after {
+        background-color: var(--color-body-base-bg);
+      }
+    }
+  }
+
+  input:checked {
+    &+label,
+    &+.label {
+      &::before {
+        background-color: var(--color-input-radiobox-inner);
+        border: none;
+      }
+
+      // Inner
+      &::after {
+        transform: scale(1) translateY(-50%) translateX($input-width-radiobox-toggle - $input-size-radiobox);
+      }
+
+      &:hover {
+        &::before {
+          border-color: var(--color-input-border-focus);
+          background-color: var(--color-input-border-focus);
+        }
+
+        &::after {
+          background-color: var(--color-body-base-bg);
+        }
+      }
+    }
+  }
+}
+
+.checkbox--toggle.checkbox--sm {
+  label,
+  .label {
+    padding-left: $input-width-radiobox-toggle-sm + $input-width-gutter-label-radiobox;
+
+    &::before {
+      width: $input-width-radiobox-toggle-sm;
+      border-radius: math.div($input-size-radiobox-sm, 2);
+    }
+
+    &::after {
+      @include tools.size($input-size-radiobox-toggle-inner-sm);
+      left: (($input-size-radiobox-sm - $input-size-radiobox-toggle-inner-sm) * 0.5);
+    }
+  }
+
+  input:checked {
+    &+label,
+    &+.label {
+      // Inner
+      &::after {
+        transform: scale(1) translateY(-50%) translateX($input-width-radiobox-toggle-sm - $input-size-radiobox-sm);
+      }
+    }
+  }
+}
+
+.checkbox--toggle.checkbox--xs {
+  label,
+  .label {
+    padding-left: $input-width-radiobox-toggle-xs + $input-width-gutter-label-radiobox;
+
+    &::before {
+      width: $input-width-radiobox-toggle-xs;
+      border-radius: math.div($input-size-radiobox-xs, 2);
+    }
+
+    &::after {
+      @include tools.size($input-size-radiobox-toggle-inner-xs);
+      left: (($input-size-radiobox-xs - $input-size-radiobox-toggle-inner-xs) * 0.5);
+    }
+  }
+
+  input:checked {
+    &+label,
+    &+.label {
+      // Inner
+      &::after {
+        transform: scale(1) translateY(-50%) translateX($input-width-radiobox-toggle-xs - $input-size-radiobox-xs);
+      }
+    }
+  }
+}
+
+
+// RANGE (aka "slider")
+/* See: https://www.smashingmagazine.com/2021/12/create-custom-range-input-consistent-browsers/ */
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  width: 100%;
+  @include tools.v-padding($input-size-range-slider-thumb * 0.5 + $input-size-shadow-range-slider-thumb - $input-size-range-slider-track * 0.5);
+}
+
+@mixin input-range-track() {
+  border-radius: $input-size-range-slider-track * 0.5;
+  height: $input-size-range-slider-track;
+  background-color: var(--color-input-range-slider-track);
+}
+
+@mixin input-range-thumb() {
+  transform: translateY(calc(($input-size-range-slider-track * 0.5) - 50%));
+  background-color: var(--color-input-range-slider-thumb);
+  @include tools.size($input-size-range-slider-thumb);
+  border-radius: 50%;
+  box-shadow: 0 0 0 $input-size-shadow-range-slider-thumb var(--color-input-range-slider-thumb-shadow);
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  @include input-range-track();
+}
+
+input[type="range"]::-moz-range-track {
+  @include input-range-track();
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  /* Override default look */
+  appearance: none;
+  @include input-range-thumb();
+}
+
+input[type="range"]::-moz-range-thumb {
+  border: none;
+  /*Removes extra border that FF applies*/
+  @include input-range-thumb();
+}
+
+// PREFIX AND SUFFIX
+
+.input-before,
+.input-after {
+  flex-shrink: 0;
+  white-space: nowrap;
+  background-color: var(--color-input-prefix-suffix-bg);
+  display: flex;
+  align-items: center;
+  color: var(--color-input-prefix-suffix);
+  font-weight: $font-weight-fatty;
+}
+
+// INPUT TEXT (info and error)
+
+.input-text {
+  @include tools.v-padding($gutter-eighth);
+  text-align: right;
+  font-size: $font-size-small;
+  line-height: $line-height-small;
+  font-style: italic;
+
+  &.input-text--info {
+    color: var(--color-input-placeholder);
+  }
+
+  &.input-text--error {
+    color: var(--color-error-dark);
+  }
+
+  &.input-text--success {
+    color: var(--color-success-darker);
+  }
+}

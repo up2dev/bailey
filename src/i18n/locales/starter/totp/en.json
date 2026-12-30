@@ -1,0 +1,63 @@
+{
+  "totp": {
+    "methods": {
+      "totp": {
+        "label": "Authenticator app",
+        "choose": "Use an authenticator app",
+        "setup": "Scan this code with your app, then enter the code it displays.",
+        "intro": "Enter the code displayed by your authenticator app."
+      },
+      "email": {
+        "label": "Email code",
+        "choose": "Receive a code by email",
+        "setup": "A code has just been emailed to you. Enter it to confirm.",
+        "intro": "A code has just been emailed to you."
+      },
+      "recovery": {
+        "intro": "Enter one of your recovery codes. Each code works only once."
+      }
+    },
+    "views": {
+      "verify": {
+        "title": "Two-step verification",
+        "chooseMethod": "How would you like to confirm your identity?",
+        "codeLabel": "Verification code",
+        "recoveryLabel": "Recovery code",
+        "validate": "Validate",
+        "invalidCode": "Invalid or expired code",
+        "resendCode": "Resend the code",
+        "resendIn": "Resend the code in {seconds}s",
+        "changeMethod": "Choose another method",
+        "useRecovery": "Use a recovery code"
+      },
+      "enroll": {
+        "title": "Two-factor authentication",
+        "introText": "Your account requires a second verification method. Choose one to continue.",
+        "manualSecret": "Or enter this key by hand:"
+      },
+      "recovery": {
+        "title": "Recovery codes",
+        "intro": "Keep these codes in a safe place. They will let you log in if you lose access to your second factor.",
+        "once": "These codes will never be displayed again.",
+        "copied": "Codes copied",
+        "kept": "I have saved my codes",
+        "continue": "Continue",
+        "remaining": "Codes left",
+        "renew": "Generate new codes",
+        "renewInfo": "The previous codes will stop working. Confirm with your password."
+      },
+      "settings": {
+        "title": "Security",
+        "status": "Status",
+        "enabled": "Enabled",
+        "disabled": "Not enabled",
+        "activate": "Enable",
+        "deactivate": "Disable",
+        "methodActivated": "Method enabled",
+        "methodDeactivated": "Method disabled",
+        "confirmDeactivateTitle": "Disable this method?",
+        "confirmDeactivateText": "You will no longer be able to use it to confirm your identity when logging in."
+      }
+    }
+  }
+}

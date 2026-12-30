@@ -1,0 +1,91 @@
+{
+  "auth": {
+    "router": {
+      "login": {
+        "path": "login",
+        "title": "Log in"
+      },
+      "passwordForgotten": {
+        "path": "forgotten-password",
+        "title": "Forgotten password"
+      },
+      "passwordCreation": {
+        "path": "create-password",
+        "title": "Create your password"
+      },
+      "logout": {
+        "path": "logout",
+        "title": "Log out"
+      },
+      "404Anonymous": {
+        "path": "404-anonymous",
+        "title": "Page not founde (404 error)"
+      },
+      "forbidden": {
+        "path": "forbidden-access",
+        "title": "Forbidden access (403 error)"
+      },
+      "403Anonymous": {
+        "path": "403-anonymous"
+      },
+      "totpVerify": {
+        "path": "verification-code",
+        "title": "Verification"
+      },
+      "totpEnroll": {
+        "path": "two-factor-authentication-setup",
+        "title": "Two-factor authentication setup"
+      }
+    },
+    "views": {
+      "global": {
+        "login": "Email",
+        "loginPlaceholder": "Ex: john.doe{'@'}gmail.com",
+        "password": "Password",
+        "passwordPlaceholder": "Ex: superadmin1234",
+        "logIn": "Log in"
+      },
+      "login": {
+        "title": "Login",
+        "forgottenPassword": "Forgotten password?",
+        "loginInvalid": "Invalid email or password"
+      },
+      "forgottenPassword": {
+        "title": "Forgotten password?",
+        "introText": "Please enter your email, in order to generate a new password.",
+        "emailSent": "An email was sent to you, in order to choose a new password.",
+        "resetPassword": "Reset password"
+      },
+      "forgottenPassword2": {
+        "introText": "Please enter your new password twice, for security reasons.",
+        "passwordTextInfo": "Password must contain at least 8 characters.",
+        "confirmPassword": "Confirm password",
+        "modifyPassword": "Modify password",
+        "linkExpired": "Sorry, the password renewal link has expired.",
+        "resetPasswordAgain": "Send another link",
+        "emailSent": "An email was sent to you, in order to choose a new password.",
+        "passwordMustHaveNumber": "Password must contain at least a number",
+        "passwordMustHaveLowercase": "Password must contain at least a lowercase letter",
+        "passwordMustHaveUppercase": "Password must contain at least an uppercase letter",
+        "passwordMustHaveSpecialChar": "Password must contain at least a special character",
+        "passwordsMustMatch": "Both passwords must match",
+        "passwordHasBeenUpdated": "Your password has been successfully modified."
+      },
+      "passwordCreation": {
+        "title": "Create your password",
+        "creationPassword": "Create the password",
+        "passwordHasBeenCreated": "Your password has been successfully created."
+      },
+      "40x": {
+        "oops": "Oops,",
+        "problem": "we've got a problem…",
+        "oopsProblem": "Oops, we've got a problem…",
+        "404Message": "Sorry, this page doesn't exist, or has been deleted.",
+        "403Message": "You are not allowed to view this page.",
+        "403AnonymousMessage": "You must be logged in to view this page.",
+        "homepage": "Homepage",
+        "backToHomepage": "Go back to homepage"
+      }
+    }
+  }
+}

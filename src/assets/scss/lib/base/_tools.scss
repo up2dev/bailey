@@ -1,0 +1,170 @@
+@use "sass:math";
+
+@use "/src/assets/scss/variables" as *;
+
+/*******************************************************************************
+ * TOOLS
+ * Path: lib/base/_tools.scss
+ ******************************************************************************/
+
+// PADDING HELPER
+
+@mixin v-padding($top, $bottom: $top) {
+  padding-top: $top;
+  padding-bottom: $bottom;
+}
+
+@mixin h-padding($left, $right: $left) {
+  padding-left: $left;
+  padding-right: $right;
+}
+
+// MARGIN HELPER
+
+@mixin v-margin($top, $bottom: $top) {
+  margin-top: $top;
+  margin-bottom: $bottom;
+}
+
+@mixin h-margin($left, $right: $left) {
+  margin-left: $left;
+  margin-right: $right;
+}
+
+// SIZE HELPER
+
+@mixin size($width, $height: $width) {
+  width: $width;
+  height: $height;
+}
+
+// HOVER / FOCUS MIXIN
+
+@mixin hocus() {
+  & {
+    outline: $input-focus-outline-width solid transparent;
+    outline-offset: $input-focus-outline-offset;
+
+    &.btn,
+    &.tag--btn {
+      outline-offset: $btn-focus-outline-offset;
+    }
+  }
+
+  &:hover,
+  .styleguide-state-hover &,
+  &.styleguide-state-hover {
+    @content;
+  }
+
+  &:focus-visible,
+  .styleguide-state-focus &,
+  &.styleguide-state-focus {
+    @content;
+    outline-color: var(--color-input-focus);
+    z-index: +1;
+  }
+}
+
+// CSS TRIANGLES
+
+@mixin triangle($orientation, $color, $width, $height: $width * 0.5) {
+  display: block;
+  width: 0;
+  height: 0;
+  border-style: solid;
+
+  @if $orientation =="left" {
+    border-width: $width * 0.5 $height $width * 0.5 0;
+    border-color: transparent $color transparent transparent;
+  }
+
+  @else if $orientation =="right" {
+    border-width: $width * 0.5 0 $width * 0.5 $height;
+    border-color: transparent transparent transparent $color;
+  }
+
+  @else if $orientation =="top" {
+    border-width: 0 $width * 0.5 $height $width * 0.5;
+    border-color: transparent transparent $color transparent;
+  }
+
+  @else if $orientation =="bottom" {
+    border-width: $height $width * 0.5 0 $width * 0.5;
+    border-color: $color transparent transparent transparent;
+  }
+
+  @else if $orientation =="top-left" {
+    border-width: $height * 2 $width 0 0;
+    border-color: $color transparent transparent transparent;
+  }
+
+  @else if $orientation =="top-right" {
+    border-width: 0 $width $height * 2 0;
+    border-color: transparent $color transparent transparent;
+  }
+
+  @else if $orientation =="bottom-left" {
+    border-width: $height * 2 0 0 $width;
+    border-color: transparent transparent transparent $color;
+  }
+
+  @else if $orientation =="bottom-right" {
+    border-width: 0 0 $height * 2 $width;
+    border-color: transparent transparent $color transparent;
+  }
+
+  @else {
+    @error '@mixin triangle(): unknown $orientation `#{$orientation}`';
+  }
+}
+
+// BACKGROUND HELPERS
+
+@mixin bg-cover() {
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+@mixin absolute-full() {
+  display: block;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+
+@mixin absolute-center() {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+// MISC
+
+// Automatic truncate text
+
+@mixin text-truncate() {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+// Visible only for Screen readers
+
+@mixin sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important; // Fix for https://github.com/twbs/bootstrap/issues/25686
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}

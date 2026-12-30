@@ -1,0 +1,9 @@
+{
+  "administration": {
+    "router": {
+      "path": "administration",
+      "title": "Administration",
+      "menu": "Administration"
+    }
+  }
+}

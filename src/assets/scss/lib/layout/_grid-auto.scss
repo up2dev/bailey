@@ -1,0 +1,111 @@
+@use "/src/assets/scss/variables" as *;
+@use "/src/assets/scss/lib/layout/breakpoints" as *;
+
+/*******************************************************************************
+ * GRID AUTO
+ * Path: lib/layout/_grid-auto.scss
+ ******************************************************************************/
+
+// CSS GRID
+// See: https://css-tricks.com/auto-sizing-columns-css-grid-auto-fill-vs-auto-fit/
+
+
+// GRID CONTAINER
+
+.grid {
+  display: grid;
+  gap: $gutter;
+  grid-template-columns: repeat(auto-fill, minmax($grid-column-min-width, 1fr));
+  container-type: inline-size; // For container query, see below
+
+  @include bp('xs', true) {
+    grid-template-columns: auto;
+  }
+
+  > * {
+    min-width: 0; // Prevents overflow of child elements
+  }
+}
+
+.grid--gutter-half {
+  gap: $gutter-half;
+}
+
+.grid--compact {
+  grid-template-columns: repeat(auto-fill, minmax($grid-column-min-width-compact, 1fr));
+}
+
+.grid--dense {
+  grid-auto-flow: dense;
+}
+
+// Forms and View/AddEdit views have specific grids
+
+.grid--form {
+  row-gap: $gutter-eighth * 3;
+}
+
+.grid--gutter-form {
+  gap:
+    ($gutter-eighth * 3);
+}
+
+// Side column grids
+
+.grid--col-left {
+  @include bp('md') {
+    grid-template-columns: $grid-column-min-width 1fr;
+  }
+}
+
+.grid--col-right {
+  @include bp('md') {
+    grid-template-columns: 1fr $grid-column-min-width;
+  }
+}
+
+
+// COLUMNS MODIFIERS
+
+// Fullwidth column
+
+.col--fullwidth {
+  grid-column: 1 / -1;
+}
+
+// Columns spanning multiple cells
+// Note : only span if enough space (prevents extraneous column appearing)
+
+.col--span-2 {
+  @container (min-width: calc(2 * #{$grid-column-min-width} + 1 * #{$gutter})) {
+    grid-column-end: span 2;
+  }
+
+  .grid--compact & {
+    @container (min-width: calc(2 * #{$grid-column-min-width-compact} + 1 * #{$gutter})) {
+      grid-column-end: span 2;
+    }
+  }
+}
+
+.col--span-3 {
+  @container (min-width: calc(3 * #{$grid-column-min-width} + 2 * #{$gutter})) {
+    grid-column-end: span 3;
+  }
+
+  .grid--compact & {
+    @container (min-width: calc(3 * #{$grid-column-min-width-compact} + 2 * #{$gutter})) {
+      grid-column-end: span 3;
+    }
+  }
+}
+
+// Forcing column order
+
+.col-order-first {
+  order: -100;
+}
+
+.col-order-last {
+  order: 100;
+}

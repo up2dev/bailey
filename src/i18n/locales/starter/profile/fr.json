@@ -1,0 +1,37 @@
+{
+  "profile": {
+    "router": {
+      "about": {
+        "path": "a-propos",
+        "title": "À propos"
+      },
+      "show": {
+        "path": "mon-profil",
+        "title": "Mon profil"
+      },
+      "edit": {
+        "path": "modifier",
+        "title": "Modifier mon profil"
+      },
+      "password_edit": {
+        "path": "mot-de-passe",
+        "title": "Modifier le mot de passe"
+      },
+      "totp_edit": {
+        "path": "securite",
+        "title": "Sécurité"
+      }
+    },
+    "views": {
+      "edit": "Modifier mon profil",
+      "save": "Sauvegarder mon profil",
+      "profileUpdated": "Votre profil a été modifié avec succès.",
+      "passwordTitle": "mon mot de passe",
+      "passwordInfo": "Modifiez votre mot de passe actuel, ou ré-initialisez-le.",
+      "passwordCurrentPassword": "Mot de passe actuel",
+      "passwordNewPassword": "Nouveau mot de passe",
+      "passwordConfirmPassword": "Confirmer le nouveau mot de passe",
+      "tabsInformation": "Informations",
+    }
+  }
+}

@@ -1,0 +1,127 @@
+@use "/src/assets/scss/variables" as *;
+@use "/src/assets/scss/lib/layout/breakpoints" as *;
+@use "/src/assets/scss/lib/base/tools";
+
+/*******************************************************************************
+ * HEADER
+ * Path: lib/layout/_header.scss
+ ******************************************************************************/
+
+// HEADER
+
+@mixin sticky-header() {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  z-index: $z-index-sticky;
+}
+
+.page-header {
+  grid-area: header;
+  display: flex;
+  align-items: center;
+  gap: $gutter-quarter;
+  height: $header-height-mobile;
+  @include tools.h-padding($gutter-half);
+  background-color: var(--color-header-mobile-bg);
+  color: var(--color-header-mobile);
+
+  @include bp($bp-tablet) {
+    height: $header-height-tablet;
+  }
+
+  @include bp($bp-desktop) {
+    background-color: var(--color-header-desktop-bg);
+    color: var(--color-header-desktop);
+    height: $header-height-desktop;
+  }
+
+  @include bp($bp-container-double-gutter) {
+    @include tools.h-padding($gutter);
+  }
+
+  // Sticky header
+
+  @include bp($bp-desktop-menu, true) {
+    @include sticky-header();
+  }
+
+  /*body*/
+  .has-sticky-header & {
+    @include sticky-header();
+  }
+}
+
+.page-header-left {
+  flex-grow: 1;
+  display: flex;
+  gap: $gutter-half;
+}
+
+.page-header-right {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: $gutter-eighth;
+
+  @include bp($bp-tablet) {
+    gap: $gutter-quarter;
+  }
+}
+
+// HEADER CONTENT
+
+.header-logo {
+  @include bp($bp-desktop-menu) {
+    display: none;
+  }
+}
+
+.header-breadcrumbs {
+  display: none;
+
+  @include bp($bp-desktop-menu) {
+    display: initial;
+    padding: $gutter-half;
+  }
+}
+
+// Toggle buttons visibility
+
+.header-hamburger {
+  @include bp($bp-desktop-menu) {
+    display: none;
+  }
+}
+
+// Header menus (LanguageMenu, UserMenu, ThemeMenu, NotificationsMenu + ThemeSwitcher)
+
+.btn-lang-switcher,
+.btn-user-menu {
+  @include bp($bp-desktop-menu) {
+    min-width: $topbar-menus-width-min;
+    max-width: $topbar-menus-width-max;
+    justify-content: flex-start !important;
+  }
+}
+
+.btn-lang-switcher,
+.btn-user-menu,
+.btn-notifications-menu,
+.btn-theme-switcher {
+  @include bp($bp-tablet, true) {
+    padding-left: (calc(($btn-md-height - $icon-size-base) / 2 - $btn-border-size-hollow)) !important;
+    padding-right: (calc(($btn-md-height - $icon-size-base) / 2 - $btn-border-size-hollow)) !important;
+    min-width: 4rem;
+  }
+}
+
+// All header and aside poppers
+
+.header-lang-menu-popper {
+  z-index: $z-index-sticky + 1 !important;
+}
+
+.header-user-menu-popper {
+  z-index: $z-index-sticky + 1 !important;
+}

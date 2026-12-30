@@ -1,0 +1,48 @@
+{
+  "user": {
+    "router": {
+      "list": {
+        "path": "users",
+        "title": "Users list",
+        "menu": "Users"
+      },
+      "show": {
+        "path": "users/:user_id",
+        "title": "User details"
+      },
+      "edit": {
+        "path": "users/:user_id/edit",
+        "title": "Edit a user"
+      },
+      "create": {
+        "path": "users/create",
+        "title": "Add a user"
+      }
+    },
+    "views": {
+      "create": "Create user",
+      "edit": "Edit user",
+      "save": "Save user",
+      "delete": "Delete this user | Delete these {n} users",
+      "deleteAll": "Delete all the {n} users",
+      "created": "The user has been successfully created.",
+      "updated": "The user has been successfully updated.",
+      "deleted": "The user has been successfully deleted | The users have been successfully deleted",
+      "pwdRenew": "Password renewal request sent",
+      "twoFactorReset": "Two-factor authentication reset",
+      "twoFactorResetAction": "Reset two-factor authentication",
+    },
+    "modals": {
+      "delete": {
+        "title": "Delete a user | Delete multiple users",
+        "confirm": "Are you sure you want to delete the user <strong>{firstName} {lastName}</strong>? | Are you sure you want to delete these <strong>{n} users</strong>?"
+      },
+      "resetPassword": {
+        "confirm": "Are you sure you want to send a password reset email to<strong>{email}</strong>?"
+      },
+      "twoFactorReset": {
+        "confirm": "Are you sure you want to remove all two-factor authentication methods of <strong>{email}</strong>? The user will have to set up new ones at the next login."
+      }
+    }
+  }
+}

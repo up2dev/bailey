@@ -1,0 +1,26 @@
+{
+  "tools": {
+    "router": {
+      "list": {
+        "path": "tools",
+        "title": "Tools",
+        "menu": "Tools"
+      },
+      "api_permissions": {
+        "path": "api-permissions",
+        "title": "API permissions",
+        "menu": "API permissions"
+      },
+      "structure": {
+        "path": "structure",
+        "title": "Liaison structure / routes / permissions API",
+        "menu": "Liaison structure / routes / permissions API"
+      }
+    },
+    "views": {
+      "apiRouteExists":"Existe ?",
+      "permission":"Permission",
+      "permissionExists":"Existe ?"
+    }
+  }
+}

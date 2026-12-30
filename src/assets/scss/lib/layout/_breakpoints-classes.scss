@@ -1,0 +1,57 @@
+@use "sass:map";
+
+@use "/src/assets/scss/variables" as *;
+@use "/src/assets/scss/lib/layout/breakpoints" as *;
+
+/*******************************************************************************
+ * BREAKPOINTS-CLASSES
+ * Path: lib/layout/_breakpoints-classes.scss
+ ******************************************************************************/
+
+// VISIBILITY HELPERS
+
+@each $breakpoint-name, $breakpoint-width in $breakpoints {
+  .visible-#{$breakpoint-name} {
+    @include bp($breakpoint-name) {
+      display: initial;
+    }
+  }
+
+  .hidden-#{$breakpoint-name} {
+    @include bp($breakpoint-name) {
+      display: none;
+    }
+  }
+}
+
+.hidden {
+  display: none;
+}
+
+.visible {
+  display: initial;
+}
+
+.visible-collapsed {
+  @include bp($bp-desktop, true) {
+    display: initial;
+  }
+}
+
+.hidden-collapsed {
+  @include bp($bp-desktop, true) {
+    display: none !important;
+  }
+}
+
+.visible-expanded {
+  @include bp($bp-desktop) {
+    display: initial;
+  }
+}
+
+.hidden-expanded {
+  @include bp($bp-desktop) {
+    display: none !important;
+  }
+}

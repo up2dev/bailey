@@ -1,0 +1,26 @@
+.DS_Store
+node_modules
+dist
+dev-dist
+coverage
+.eslintcache
+
+*:Zone.Identifier
+*.Zone.Identifier
+
+# Env files : seuls les modèles, sans secret, sont suivis
+.env
+.env.*
+!.env.example
+!.env.production
+!docker/.env
+
+# Log files
+*.log*
+
+# Editor directories and files
+.idea
+.vscode
+*.suo
+*.sln
+*.sw?

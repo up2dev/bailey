@@ -1,0 +1,15 @@
+services:
+  nodeserver:
+    container_name: ${COMPOSE_PROJECT_NAME}
+    build:
+      context: ./vendor
+      args:
+        NODE_VERSION: ${DOCKER_NODE_VERSION}
+    init: true
+    ports:
+      - ${DOCKER_DEV_PORT}:5173
+      - ${DOCKER_PREVIEW_PORT}:4173
+    volumes:
+      - ../:${DOCKER_PROJECT_PATH}
+      - ${DOCKER_PROJECT_PATH}/node_modules
+    restart: ${COMPOSE_RESTART_POLICY}

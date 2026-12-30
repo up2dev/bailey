@@ -1,0 +1,269 @@
+@use "sass:math";
+@use "sass:map";
+
+@use "/src/assets/scss/variables" as *;
+@use "/src/assets/scss/lib/layout/breakpoints" as *;
+@use "/src/assets/scss/lib/base/tools";
+
+/*******************************************************************************
+ * TYPE
+ * Path: lib/components/_type.scss
+ ******************************************************************************/
+////////////////////////////////////////////////////////////////////////////////
+/* TYPE */
+
+// HTML & BODY BASE
+
+html {
+
+  // GLOBAL ZOOM
+  @if not $use-global-zoom {
+    // Define the root fontsize, aka "one rem"
+    // We set it to 10px by default (easy to compute from px values)
+    font-size: math.div(10, 16) * 100%; // target size (10) / browser default size (16) = 62.5%
+  }
+
+  @else {
+    // Use $breakpoints-pixels-per-rem map
+    // Alter px/rem ratio depending on breakpoint
+    @each $breakpoint-name, $breakpoint-width in $breakpoints {
+      @if map.has-key($breakpoints-pixels-per-rem, $breakpoint-name) {
+        @include bp($breakpoint-name) {
+          $pxPerRem: map.get($breakpoints-pixels-per-rem, $breakpoint-name);
+          font-size: math.div($pxPerRem, 16) * 100%; // target size / default size
+        }
+      }
+
+      @else {
+        @error 'Global zoom: no $pixels-per-rem value for breakpoint #{$breakpoint-name}!';
+      }
+    }
+  }
+}
+
+body {
+  font-family: $font-family-base;
+  font-size: $font-size-base;
+  line-height: $line-height-base;
+  text-wrap: pretty;
+
+  background-color: var(--color-body-base-bg);
+  color: var(--color-body-base);
+}
+
+@mixin reset-list() {
+  list-style-type: none;
+  padding-left: 0;
+  margin-bottom: 0;
+}
+
+@mixin reset-button() {
+  // Courtesy of Max Thirouin (see: https://gist.github.com/MoOx/9137295)
+  border: none;
+  margin: 0;
+  padding: 0;
+  width: auto;
+  overflow: visible;
+
+  background: transparent;
+
+  /* inherit font & color from ancestor */
+  color: inherit;
+  font: inherit;
+
+  /* Normalize `line-height`. Cannot be changed from `normal` in Firefox 4+. */
+  line-height: normal;
+
+  /* Corrects font smoothing for webkit */
+  -webkit-font-smoothing: inherit;
+  -moz-osx-font-smoothing: inherit;
+
+  /* Corrects inability to style clickable `input` types in iOS */
+  -webkit-appearance: none;
+}
+
+// DEFAULT TYPE
+
+// Margin bottom
+h1,
+.h1,
+h2,
+.h2,
+h3,
+.h3,
+h4,
+.h4,
+h5,
+.h5,
+h6,
+.h6,
+p,
+ul,
+blockquote,
+cite,
+pre {
+  margin-top: 0;
+  margin-bottom: $gutter-half;
+}
+
+// PARAGRAPHS
+
+p {
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+p:has(+ p) {
+  // P followed by another P
+  margin-bottom: $gutter-quarter;
+}
+
+hr {
+  margin-bottom: $gutter;
+}
+
+// LINKS
+
+a {
+  text-decoration: none;
+  transition: all 0.25s;
+
+  &.simple-link,
+  p &,
+  .etch-content &,
+  label &,
+  .label &,
+  .input-text--info &,
+  .auth-form-links &,
+  .image-block-text & {
+    text-decoration: underline;
+    color: var(--color-link);
+
+    @include tools.hocus() {
+      color: var(--color-link-active);
+    }
+  }
+
+  .alert & {
+    text-decoration: underline;
+    color: inherit;
+
+    @include tools.hocus() {
+      color: inherit;
+    }
+  }
+
+  &.no-decoration {
+    text-decoration: none !important;
+
+    @include tools.hocus() {
+      text-decoration: none !important;
+    }
+  }
+}
+
+// Liens de l'éditeur Markdown (Etch soulignant déjà)
+.etch .etch-link {
+  color: var(--color-link);
+}
+
+// Textes atténués par Etch avec une opacité, trop pâles sur le fond du starter
+.etch .cm-content .etch-syntax,
+.etch .cm-content .etch-codeblock-fence,
+.etch .cm-content .etch-task-done,
+.etch .cm-content .cm-placeholder {
+  color: var(--color-gray-darky);
+  opacity: 1;
+}
+
+// External links
+
+a[href^="http"]:not(.no-external-link-icon)::after,
+a[href^="https://"]:not(.no-external-link-icon)::after {
+  content: "";
+  width: 12px;
+  height: 12px;
+  margin-left: 4px;
+  background-color: currentColor; // Avec un masque, l'icône suit la couleur du texte
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='currentColor' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M8.636 3.5a.5.5 0 0 0-.5-.5H1.5A1.5 1.5 0 0 0 0 4.5v10A1.5 1.5 0 0 0 1.5 16h10a1.5 1.5 0 0 0 1.5-1.5V7.864a.5.5 0 0 0-1 0V14.5a.5.5 0 0 1-.5.5h-10a.5.5 0 0 1-.5-.5v-10a.5.5 0 0 1 .5-.5h6.636a.5.5 0 0 0 .5-.5z'/%3E%3Cpath fill-rule='evenodd' d='M16 .5a.5.5 0 0 0-.5-.5h-5a.5.5 0 0 0 0 1h3.793L6.146 9.146a.5.5 0 1 0 .708.708L15 1.707V5.5a.5.5 0 0 0 1 0v-5z'/%3E%3C/svg%3E") center / contain no-repeat;
+  display: inline-block;
+}
+
+// Dans un bouton : écart déjà donné par .btn, bas de l'icône posé sur la ligne du texte
+a.btn[href^="http"]:not(.no-external-link-icon)::after {
+  margin: 0 0 2px;
+}
+
+// BLOCKQUOTES
+
+blockquote {
+  margin-left: 0;
+  padding-left: $gutter-half;
+
+  > p {
+    font-family: $font-family-alt;
+    font-style: italic;
+    margin-bottom: $gutter-half;
+    text-indent: math.div(-($gutter), 3);
+
+    &::before {
+      content: "“";
+    }
+
+    &::after {
+      content: "”";
+    }
+  }
+
+  > cite {
+    display: block;
+    margin-bottom: $gutter;
+    font-size: $font-size-small;
+    font-style: normal;
+  }
+}
+
+// CODE
+
+// Monospace elements
+pre,
+code {
+  font-family: $font-family-monospace;
+  background-color: #222; // TODO Nico - better theming (always dark background)
+  border-radius: $code-border-radius;
+}
+
+code {
+  display: inline-block;
+  padding-left: $gutter-quarter;
+  padding-right: $gutter-quarter;
+  color: var(--color-always-white);
+}
+
+pre {
+  padding: $gutter-half;
+  overflow-x: auto;
+
+  > code {
+    padding: 0;
+  }
+}
+
+// Prism JS override
+
+pre[class*="language-"] .token:is(.property, .tag, .constant, .symbol, .deleted) {
+  color: #ff6188; // Le rose du thème Okaidia manque de contraste
+}
+
+div.code-toolbar > .toolbar {
+  opacity: 1 !important;
+
+  > .toolbar-item {
+    > span {
+      padding: $gutter-eighth $gutter-quarter !important;
+      background-color: var(--color-code-prism-toolbar-item-bg) !important;
+      color: var(--color-code-prism-toolbar-item) !important;
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "styleguide": {
+    "router": {
+      "home": {
+        "path": "styleguide",
+        "menu": "Styleguide"
+      },
+      "colors": {
+        "path": "styleguide/colors",
+        "menu": "Colors"
+      },
+      "typography": {
+        "path": "styleguide/typography",
+        "menu": "Typography"
+      },
+      "icons": {
+        "path": "styleguide/icons",
+        "menu": "Icons"
+      },
+      "buttons": {
+        "path": "styleguide/buttons",
+        "menu": "Buttons"
+      },
+      "lists": {
+        "path": "styleguide/lists",
+        "menu": "Lists"
+      },
+      "layout": {
+        "path": "styleguide/layout",
+        "menu": "Layout"
+      },
+      "tabs": {
+        "path": "styleguide/tabs",
+        "menu": "Tabs"
+      },
+      "forms": {
+        "path": "styleguide/forms",
+        "menu": "Forms"
+      },
+      "dataimport": {
+        "path": "styleguide/dataimport",
+        "menu": "Data import"
+      },
+      "tables": {
+        "path": "styleguide/tables",
+        "menu": "Tables"
+      },
+      "misc": {
+        "path": "styleguide/misc",
+        "menu": "Misc"
+      }
+    },
+    "views": {
+      "hello": "Bonjour, {0} {1}",
+      "hello-named": "Bonjour, {name} {lastname}",
+      "pluralization": "Il n'y a aucun élément  | Il y a un élément | Il y a des élements",
+      "banana": "no bananas | {n} banana | {n} bananas",
+      "items": {
+        "colors": "Colors",
+        "typography": "Typography",
+        "icons": "Icons",
+        "buttons": "Buttons",
+        "lists": "Lists",
+        "layout": "Layout",
+        "tabs": "Tabs",
+        "tab-child-1": "Tabs - child 1",
+        "tab-child-2": "Tabs - child 2",
+        "tab-child-3": "Tabs - child 3",
+        "tab-child-3-1": "Tabs - child 3 - child 1",
+        "tab-child-3-2": "Tabs - child 3 - child 2",
+        "forms": "Forms",
+        "tables": "Tables",
+        "misc": "Misc"
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "role": {
+    "router": {
+      "list": {
+        "path": "roles",
+        "title": "Liste des rôles",
+        "menu": "Rôles"
+      },
+      "show": {
+        "path": "roles/:role_id",
+        "title": "Détail d'un rôle"
+      },
+      "edit": {
+        "path": "roles/:role_id/editer",
+        "title": "Modifier un rôle"
+      },
+      "create": {
+        "path": "roles/ajouter",
+        "title": "Ajouter un rôle"
+      }
+    },
+    "views": {
+      "create": "Créer un rôle",
+      "edit": "Modifier le rôle",
+      "save": "Enregistrer le rôle",
+      "delete": "Supprimer ce rôle | Supprimer les {n} rôles sélectionnés",
+      "deleteAll": "Supprimer tous les {n} rôles",
+      "created": "Le rôle a été créé",
+      "updated": "Le rôle a été modifié",
+      "deleted": "Le rôle a été supprimé | Les rôles ont été supprimés"
+    },
+    "modal": {
+      "delete": {
+        "title": "Supprimer un rôle | Supprimer plusieurs rôles",
+        "confirm": "Etes-vous sûr de vouloir supprimer le rôle <strong>{name}</strong>? | Etes-vous sûr de vouloir supprimer tousces <strong>{n} rôles</strong>?"
+      }
+    }
+  }
+}

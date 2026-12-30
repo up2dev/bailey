@@ -1,0 +1,304 @@
+// Styles de base de Hoist.
+// Surcharge : variables SCSS (@use "@up2dev/hoist/style.scss" with (...)),
+// variables CSS (--hoist-*), ou sélecteurs de classe (spécificité volontairement faible).
+
+$radius: 4px !default;
+$gap: 8px !default;
+$preview-size: 48px !default;
+$accent: #2563eb !default;
+$error: #dc2626 !default;
+$dark-accent: #60a5fa !default;
+$dark-error: #f87171 !default;
+
+.hoist {
+  --hoist-radius: #{$radius};
+  --hoist-gap: #{$gap};
+  --hoist-preview-size: #{$preview-size};
+  --hoist-accent: #{$accent};
+  --hoist-error: #{$error};
+  --hoist-border: color-mix(in srgb, currentColor 25%, transparent);
+  --hoist-muted: color-mix(in srgb, currentColor 65%, transparent);
+}
+
+// Thème sombre : classe hoist-dark sur le composant ou un ancêtre (html, body...)
+.hoist-dark .hoist,
+.hoist.hoist-dark {
+  color-scheme: dark;
+  --hoist-accent: #{$dark-accent};
+  --hoist-error: #{$dark-error};
+}
+
+.hoist__dropzone {
+  padding: calc(var(--hoist-gap) * 2);
+  border: 2px dashed var(--hoist-border);
+  border-radius: var(--hoist-radius);
+  text-align: center;
+  cursor: pointer;
+
+  .hoist--dragover & {
+    border-color: var(--hoist-accent);
+    background: color-mix(in srgb, var(--hoist-accent) 8%, transparent);
+  }
+
+  .hoist--disabled & {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.hoist__icon {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  color: var(--hoist-muted);
+}
+
+.hoist__label,
+.hoist__hint {
+  margin: 4px 0 0;
+}
+
+.hoist__hint {
+  font-size: 0.875em;
+  color: var(--hoist-muted);
+}
+
+.hoist__browse {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--hoist-accent);
+  font: inherit;
+  text-decoration: underline;
+  cursor: inherit;
+}
+
+.hoist__errors {
+  margin: var(--hoist-gap) 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--hoist-error);
+  font-size: 0.875em;
+}
+
+.hoist__list {
+  display: grid;
+  gap: var(--hoist-gap);
+  margin: var(--hoist-gap) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hoist__button {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px;
+  border: 0;
+  border-radius: var(--hoist-radius);
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+
+  svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  &:hover:not(:disabled) {
+    background: color-mix(in srgb, currentColor 12%, transparent);
+  }
+
+  &:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+}
+
+.hoist__button--text {
+  padding: 5px 12px;
+  border: 1px solid var(--hoist-border);
+}
+
+.hoist__button--primary {
+  border-color: var(--hoist-accent);
+  background: var(--hoist-accent);
+  color: #fff;
+
+  &:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--hoist-accent) 85%, #000);
+  }
+}
+
+// Lu par les lecteurs d'écran, invisible à l'écran
+.hoist__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.hoist-item {
+  display: flex;
+  align-items: center;
+  gap: var(--hoist-gap);
+  padding: 6px;
+  border: 1px solid var(--hoist-border);
+  border-radius: var(--hoist-radius);
+}
+
+.hoist-item[draggable="true"] {
+  cursor: grab;
+}
+
+.hoist-item--dragging {
+  opacity: 0.5;
+}
+
+.hoist-item--error,
+.hoist-item--canceled {
+  border-color: var(--hoist-error);
+
+  .hoist-item__meta {
+    color: var(--hoist-error);
+  }
+}
+
+.hoist-item__preview {
+  flex: none;
+  width: var(--hoist-preview-size);
+  height: var(--hoist-preview-size);
+  border-radius: var(--hoist-radius);
+  object-fit: cover;
+}
+
+.hoist-item__preview--icon {
+  padding: calc(var(--hoist-preview-size) / 4);
+  box-sizing: border-box;
+  fill: none;
+  stroke: var(--hoist-muted);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hoist-item__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.hoist-item__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// Nom cliquable d'un fichier envoyé : téléchargement
+.hoist-item__link {
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--hoist-accent);
+  font: inherit;
+  text-align: left;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.hoist-item__meta {
+  font-size: 0.875em;
+  color: var(--hoist-muted);
+}
+
+.hoist-item__progress {
+  width: 100%;
+  accent-color: var(--hoist-accent);
+}
+
+.hoist-item__actions {
+  display: flex;
+  gap: 2px;
+}
+
+.hoist-crop {
+  max-width: min(90vw, 800px);
+  padding: calc(var(--hoist-gap) * 2);
+  border: 1px solid var(--hoist-border);
+  border-radius: var(--hoist-radius);
+  color: inherit;
+
+  &::backdrop {
+    background: rgb(0 0 0 / 50%);
+  }
+}
+
+.hoist-crop__title {
+  margin: 0 0 var(--hoist-gap);
+  font-weight: 600;
+}
+
+.hoist-crop__stage {
+  position: relative;
+  overflow: hidden;
+  width: fit-content;
+  margin: 0 auto;
+  touch-action: none;
+  user-select: none;
+}
+
+.hoist-crop__image {
+  display: block;
+  max-width: 100%;
+  max-height: 70vh;
+  pointer-events: none;
+}
+
+.hoist-crop__area {
+  position: absolute;
+  box-sizing: border-box;
+  border: 1px solid #fff;
+  box-shadow: 0 0 0 9999px rgb(0 0 0 / 50%);
+  cursor: move;
+
+  &:focus-visible {
+    // À l'intérieur : la scène masque ce qui dépasse de l'image
+    outline: 2px solid var(--hoist-accent);
+    outline-offset: -3px;
+  }
+}
+
+.hoist-crop__handle {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border: 1px solid #000;
+  background: #fff;
+}
+
+// Poignées à l'intérieur de la zone : visibles même quand elle couvre toute l'image
+.hoist-crop__handle--nw { top: 0; left: 0; cursor: nwse-resize; }
+.hoist-crop__handle--ne { top: 0; right: 0; cursor: nesw-resize; }
+.hoist-crop__handle--sw { bottom: 0; left: 0; cursor: nesw-resize; }
+.hoist-crop__handle--se { right: 0; bottom: 0; cursor: nwse-resize; }
+
+.hoist-crop__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--hoist-gap);
+  margin-top: var(--hoist-gap);
+}

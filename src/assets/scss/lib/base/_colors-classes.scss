@@ -1,0 +1,161 @@
+@use "sass:meta";
+@use "sass:list";
+
+@use "/src/assets/scss/variables" as *;
+
+/*******************************************************************************
+ * COLORS-CLASSES
+ * Path: lib/base/_colors-classes.scss
+ ******************************************************************************/
+
+.color-primary-darkest { color: var(--color-primary-darkest); }
+.color-primary-darker { color: var(--color-primary-darker); }
+.color-primary-dark { color: var(--color-primary-dark); }
+.color-primary-darky { color: var(--color-primary-darky); }
+.color-primary { color: var(--color-primary); }
+.color-primary-lighty { color: var(--color-primary-lighty); }
+.color-primary-light { color: var(--color-primary-light); }
+.color-primary-lighter { color: var(--color-primary-lighter); }
+.color-primary-lightest { color: var(--color-primary-lightest); }
+
+.color-secondary-darkest { color: var(--color-secondary-darkest); }
+.color-secondary-darker { color: var(--color-secondary-darker); }
+.color-secondary-dark { color: var(--color-secondary-dark); }
+.color-secondary-darky { color: var(--color-secondary-darky); }
+.color-secondary { color: var(--color-secondary); }
+.color-secondary-lighty { color: var(--color-secondary-lighty); }
+.color-secondary-light { color: var(--color-secondary-light); }
+.color-secondary-lighter { color: var(--color-secondary-lighter); }
+.color-secondary-lightest { color: var(--color-secondary-lightest); }
+
+.color-accent-darkest { color: var(--color-accent-darkest); }
+.color-accent-darker { color: var(--color-accent-darker); }
+.color-accent-dark { color: var(--color-accent-dark); }
+.color-accent-darky { color: var(--color-accent-darky); }
+.color-accent { color: var(--color-accent); }
+.color-accent-lighty { color: var(--color-accent-lighty); }
+.color-accent-light { color: var(--color-accent-light); }
+.color-accent-lighter { color: var(--color-accent-lighter); }
+.color-accent-lightest { color: var(--color-accent-lightest); }
+
+.color-gray-darkest { color: var(--color-gray-darkest); }
+.color-gray-darker { color: var(--color-gray-darker); }
+.color-gray-dark { color: var(--color-gray-dark); }
+.color-gray-darky { color: var(--color-gray-darky); }
+.color-gray { color: var(--color-gray); }
+.color-gray-lighty { color: var(--color-gray-lighty); }
+.color-gray-light { color: var(--color-gray-light); }
+.color-gray-lighter { color: var(--color-gray-lighter); }
+.color-gray-lightest { color: var(--color-gray-lightest); }
+
+.color-black { color: black; }
+.color-white { color: white; }
+
+.color-error { color: var(--color-error); }
+.color-warning { color: var(--color-warning); }
+.color-info { color: var(--color-info); }
+.color-success { color: var(--color-success); }
+
+// BACKGROUND COLOR CLASSES
+
+.bg-primary-darkest { background-color: var(--color-primary-darkest); color: white; color: contrast-color(var(--color-primary-darkest)); }
+.bg-primary-darker { background-color: var(--color-primary-darker); color: white; color: contrast-color(var(--color-primary-darker)); }
+.bg-primary-dark { background-color: var(--color-primary-dark); color: white; color: contrast-color(var(--color-primary-dark)); }
+.bg-primary-darky { background-color: var(--color-primary-darky); color: white; color: contrast-color(var(--color-primary-darky)); }
+.bg-primary { background-color: var(--color-primary); color: white; color: contrast-color(var(--color-primary)); }
+.bg-primary-lighty { background-color: var(--color-primary-lighty); color: black; color: contrast-color(var(--color-primary-lighty)); }
+.bg-primary-light { background-color: var(--color-primary-light); color: black; color: contrast-color(var(--color-primary-light)); }
+.bg-primary-lighter { background-color: var(--color-primary-lighter); color: black; color: contrast-color(var(--color-primary-lighter)); }
+.bg-primary-lightest { background-color: var(--color-primary-lightest); color: black; color: contrast-color(var(--color-primary-lightest)); }
+
+.bg-secondary-darkest { background-color: var(--color-secondary-darkest); color: black; color: contrast-color(var(--color-secondary-darkest)); }
+.bg-secondary-darker { background-color: var(--color-secondary-darker); color: black; color: contrast-color(var(--color-secondary-darker)); }
+.bg-secondary-dark { background-color: var(--color-secondary-dark); color: black; color: contrast-color(var(--color-secondary-dark)); }
+.bg-secondary-darky { background-color: var(--color-secondary-darky); color: black; color: contrast-color(var(--color-secondary-darky)); }
+.bg-secondary { background-color: var(--color-secondary); color: black; color: contrast-color(var(--color-secondary)); }
+.bg-secondary-lighty { background-color: var(--color-secondary-lighty); color: black; color: contrast-color(var(--color-secondary-lighty)); }
+.bg-secondary-light { background-color: var(--color-secondary-light); color: black; color: contrast-color(var(--color-secondary-light)); }
+.bg-secondary-lighter { background-color: var(--color-secondary-lighter); color: black; color: contrast-color(var(--color-secondary-lighter)); }
+.bg-secondary-lightest { background-color: var(--color-secondary-lightest); color: black; color: contrast-color(var(--color-secondary-lightest)); }
+
+.bg-accent-darkest { background-color: var(--color-accent-darkest); color: black; color: contrast-color(var(--color-accent-darkest)); }
+.bg-accent-darker { background-color: var(--color-accent-darker); color: black; color: contrast-color(var(--color-accent-darker)); }
+.bg-accent-dark { background-color: var(--color-accent-dark); color: black; color: contrast-color(var(--color-accent-dark)); }
+.bg-accent-darky { background-color: var(--color-accent-darky); color: black; color: contrast-color(var(--color-accent-darky)); }
+.bg-accent { background-color: var(--color-accent); color: white; }
+.bg-accent-lighty { background-color: var(--color-accent-lighty); color: black; color: contrast-color(var(--color-accent-lighty)); }
+.bg-accent-light { background-color: var(--color-accent-light); color: black; color: contrast-color(var(--color-accent-light)); }
+.bg-accent-lighter { background-color: var(--color-accent-lighter); color: black; color: contrast-color(var(--color-accent-lighter)); }
+.bg-accent-lightest { background-color: var(--color-accent-lightest); color: black; color: contrast-color(var(--color-accent-lightest)); }
+
+.bg-gray-darkest { background-color: var(--color-gray-darkest); color: white; color: contrast-color(var(--color-gray-darkest)); }
+.bg-gray-darker { background-color: var(--color-gray-darker); color: white; color: contrast-color(var(--color-gray-darker)); }
+.bg-gray-dark { background-color: var(--color-gray-dark); color: white; color: contrast-color(var(--color-gray-dark)); }
+.bg-gray-darky { background-color: var(--color-gray-darky); color: black; color: contrast-color(var(--color-gray-darky)); }
+.bg-gray { background-color: var(--color-gray); color: black; color: contrast-color(var(--color-gray)); }
+.bg-gray-lighty { background-color: var(--color-gray-lighty); color: black; color: contrast-color(var(--color-gray-lighty)); }
+.bg-gray-light { background-color: var(--color-gray-light); color: black; color: contrast-color(var(--color-gray-light)); }
+.bg-gray-lighter { background-color: var(--color-gray-lighter); color: black; color: contrast-color(var(--color-gray-lighter)); }
+.bg-gray-lightest { background-color: var(--color-gray-lightest); color: black; color: contrast-color(var(--color-gray-lightest)); }
+
+.bg-black { background-color: black; }
+.bg-white { background-color: white; }
+
+.bg-error-darker { background-color: var(--color-error-darker); color: white; color: contrast-color(var(--color-error-darker)); }
+.bg-error-dark { background-color: var(--color-error-dark); color: white; color: contrast-color(var(--color-error-dark)); }
+.bg-error { background-color: var(--color-error); color: black; color: contrast-color(var(--color-error)); }
+.bg-error-light { background-color: var(--color-error-light); color: black; color: contrast-color(var(--color-error-light)); }
+.bg-error-lighter { background-color: var(--color-error-lighter); color: black; color: contrast-color(var(--color-error-lighter)); }
+
+.bg-warning-darker { background-color: var(--color-warning-darker); color: white; color: contrast-color(var(--color-warning-darker)); }
+.bg-warning-dark { background-color: var(--color-warning-dark); color: white; color: contrast-color(var(--color-warning-dark)); }
+.bg-warning { background-color: var(--color-warning); color: black; color: contrast-color(var(--color-warning)); }
+.bg-warning-light { background-color: var(--color-warning-light); color: black; color: contrast-color(var(--color-warning-light)); }
+.bg-warning-lighter { background-color: var(--color-warning-lighter); color: black; color: contrast-color(var(--color-warning-lighter)); }
+
+.bg-info-darker { background-color: var(--color-info-darker); color: white; color: contrast-color(var(--color-info-darker)); }
+.bg-info-dark { background-color: var(--color-info-dark); color: white; color: contrast-color(var(--color-info-dark)); }
+.bg-info { background-color: var(--color-info); color: black; color: contrast-color(var(--color-info)); }
+.bg-info-light { background-color: var(--color-info-light); color: black; color: contrast-color(var(--color-info-light)); }
+.bg-info-lighter { background-color: var(--color-info-lighter); color: black; color: contrast-color(var(--color-info-lighter)); }
+
+.bg-success-darker { background-color: var(--color-success-darker); color: white; color: contrast-color(var(--color-success-darker)); }
+.bg-success-dark { background-color: var(--color-success-dark); color: white; color: contrast-color(var(--color-success-dark)); }
+.bg-success { background-color: var(--color-success); color: black; color: contrast-color(var(--color-success)); }
+.bg-success-light { background-color: var(--color-success-light); color: black; color: contrast-color(var(--color-success-light)); }
+.bg-success-lighter { background-color: var(--color-success-lighter); color: black; color: contrast-color(var(--color-success-lighter)); }
+
+.bg-custom-gray-lightest { background-color: var(--color-custom-gray-lightest); color: black; color: contrast-color(var(--color-custom-gray-lightest)); }
+.bg-custom-gray-lighter { background-color: var(--color-custom-gray-lighter); color: black; color: contrast-color(var(--color-custom-gray-lighter)); }
+.bg-custom-gray-darker { background-color: var(--color-custom-gray-darker); color: white; color: contrast-color(var(--color-custom-gray-darker)); }
+.bg-custom-gray-darkest { background-color: var(--color-custom-gray-darkest); color: white; color: contrast-color(var(--color-custom-gray-darkest)); }
+
+.bg-custom-color-1 { background-color: var(--color-custom-color-1); color: black; color: contrast-color(var(--color-custom-color-1)); }
+.bg-custom-color-2 { background-color: var(--color-custom-color-2); color: black; color: contrast-color(var(--color-custom-color-2)); }
+.bg-custom-color-3 { background-color: var(--color-custom-color-3); color: black; color: contrast-color(var(--color-custom-color-3)); }
+
+
+// COLOR PALETTES
+
+@each $palette-name, $palette-colors in $colors-palettes {
+  @if meta.type-of($palette-colors) == 'map' {
+    @each $color-name, $color in $palette-colors {
+
+      .bg-#{$palette-name}-#{$color-name} {
+        background-color: $color;
+        color: black;
+        color: contrast-color($color);
+      }
+    }
+  } @else {
+    @each $color in $palette-colors {
+      $index: list.index($palette-colors, $color);
+
+      .bg-#{$palette-name}-#{$index} {
+        background-color: $color;
+        color: black;
+        color: contrast-color($color);
+      }
+    }
+  }
+}

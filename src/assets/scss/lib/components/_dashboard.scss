@@ -1,0 +1,104 @@
+@use "/src/assets/scss/variables" as *;
+@use "/src/assets/scss/lib/layout/breakpoints" as *;
+@use "/src/assets/scss/lib/base/tools";
+@use "/src/assets/scss/lib/base/shadows";
+
+.dashboard {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: $gutter-half;
+  @include tools.v-margin(- $gutter);
+  margin-bottom: (- $gutter + $gutter-quarter); // Room for the card shadow
+  padding-top: 0;
+
+  @include bp($bp-container-double-gutter) {
+    @include tools.h-margin(- $gutter-half); // Cancels the container double padding
+  }
+}
+
+.dashboard-card {
+  flex-basis: 100%;
+  background-color: var(--color-body-base-bg);
+  border-radius: $border-radius-xl;
+  @include shadows.shadow(1);
+  display: flex;
+  flex-direction: column;
+
+  @include bp('sm') {
+    flex-basis: calc(50% - #{$gutter-quarter});
+  }
+
+  @include bp('xl') {
+    flex-basis: calc(33% - #{$gutter-quarter});
+  }
+}
+
+.dashboard-card-header,
+.dashboard-card-body,
+.dashboard-card-footer {
+  padding: $gutter-half;
+}
+
+.dashboard-card-body {
+  flex-grow: 1;
+}
+
+.dashboard-card-header {
+  border-bottom: 1px solid var(--color-outline-light);
+
+  h3,
+  h2 {
+    margin-bottom: 0;
+  }
+}
+
+.dashboard-card-footer {
+  display: flex;
+  // border-top: 1px solid var(--color-outline-light);
+  justify-content: center;
+  padding-top: 0;
+  padding-bottom: $gutter;
+}
+
+.image-block {
+  display: flex;
+  gap: $gutter;
+  flex-wrap: wrap;
+  // justify-content: center;
+  // height: 100%;
+
+  // @include bp('xs') {
+  //   flex-wrap: nowrap;
+  // }
+
+  // @include bp('md') {
+  //   flex-wrap: wrap;
+  // }
+
+  // @include bp('lg') {
+  //   flex-wrap: nowrap;
+  //   align-items: center;
+  // }
+}
+
+.image-block-img {
+  flex-basis: 12rem;
+  height: 12rem;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  @include tools.h-margin(auto);
+
+  > img {
+    width: 100%;
+  }
+}
+
+.image-block-text {
+  ul {
+    padding-left: $gutter-half;
+    list-style-type: circle;
+  }
+}

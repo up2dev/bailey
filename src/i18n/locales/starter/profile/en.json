@@ -1,0 +1,39 @@
+{
+  "profile": {
+    "router": {
+      "about": {
+        "path": "about",
+        "title": "About"
+      },
+      "show": {
+        "path": "profile",
+        "title": "My profile"
+      },
+      "edit": {
+        "path": "edit",
+        "title": "Edit my profile"
+      },
+      "password_edit": {
+        "path": "password",
+        "title": "Modify my password"
+      },
+      "totp_edit": {
+        "path": "security",
+        "title": "Security"
+      }
+    },
+    "views": {
+      "viewTitle": "My profile",
+      "editTitle": "my profile",
+      "edit": "Edit my profile",
+      "save": "Save my profile",
+      "profileUpdated": "Your profile has been successfully updated.",
+      "passwordTitle": "my password",
+      "passwordInfo": "Change your password, or reset it.",
+      "passwordCurrentPassword": "Current password",
+      "passwordNewPassword": "New password",
+      "passwordConfirmPassword": "Confirm new password",
+      "tabsInformation": "Informations",
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "auth": {
+    "router": {
+      "login": {
+        "path": "connexion",
+        "title": "connexion"
+      },
+      "passwordForgotten": {
+        "path": "mot-de-passe-oublie",
+        "title": "Mot de passe oublié"
+      },
+      "passwordCreation": {
+        "path": "creer-mot-de-passe",
+        "title": "Créez votre mot de passe"
+      },
+      "logout": {
+        "path": "deconnexion",
+        "title": "Déconnexion"
+      },
+      "404Anonymous": {
+        "path": "404-anonymous",
+        "title": "Page non trouvée (erreur 404)"
+      },
+      "forbidden": {
+        "path": "acces-interdit",
+        "title": "Accès interdit (erreur 403)"
+      },
+      "403Anonymous": {
+        "path": "403-anonymous"
+      },
+      "totpVerify": {
+        "path": "verification-code",
+        "title": "Vérification"
+      },
+      "totpEnroll": {
+        "path": "activation-double-authentification",
+        "title": "Activation de la double authentification"
+      }
+    },
+    "views": {
+      "global": {
+        "login": "Identifiant",
+        "loginPlaceholder": "Ex. : jean.delatour{'@'}gmail.com",
+        "password": "Mot de passe",
+        "passwordPlaceholder": "Ex. : superadmin1234",
+        "logIn": "Se connecter"
+      },
+      "login": {
+        "title": "Connexion",
+        "forgottenPassword": "Mot de passe oublié ?",
+        "loginInvalid": "Identifiant ou mot de passe invalide"
+      },
+      "forgottenPassword": {
+        "title": "Mot de passe oublié ?",
+        "introText": "Veuillez indiquer votre identifiant, afin de générer un nouveau mot de passe.",
+        "emailSent": "Un e-mail vous permettant de ré-initialiser votre mot de passe vous a été envoyé.",
+        "resetPassword": "Ré-initialiser le mot de passe"
+      },
+      "forgottenPassword2": {
+        "introText": "Entrez votre mot de passe une première fois, puis une seconde fois par mesure de sécurité.",
+        "passwordTextInfo": "Le mot de passe doit contenir au moins 8 caractères.",
+        "confirmPassword": "Confirmation du mot de passe",
+        "modifyPassword": "Modifier le mot de passe",
+        "linkExpired": "Désolé, Le lien de renouvellement de mot de passe à expiré.",
+        "resetPasswordAgain": "Envoyer un autre lien",
+        "emailSent": "Un email vous a été envoyé, afin de modifier votre mot de passe.",
+        "passwordMustHaveNumber": "Le mot de passe doit contenir au moins un chiffre",
+        "passwordMustHaveLowercase": "Le mot de passe doit comporter au moins un caractère minuscule",
+        "passwordMustHaveUppercase": "Le mot de passe doit comporter au moins un caractère majuscule",
+        "passwordMustHaveSpecialChar": "Le mot de passe doit comporter au moins un caractère spécial",
+        "passwordsMustMatch": "Les mots de passe doivent correspondre",
+        "passwordHasBeenUpdated": "Votre mot de passe a été modifié avec succès."
+      },
+      "passwordCreation": {
+        "title": "Créez votre mot de passe",
+        "creationPassword": "Créer le mot de passe",
+        "passwordHasBeenCreated": "Votre mot de passe a été créé avec succès."
+      },
+      "40x": {
+        "oops": "Oups,",
+        "problem": "petit problème…",
+        "oopsProblem": "Oups, petit problème…",
+        "404Message": "Désolé, mais la page demandée n'existe pas, ou a été supprimée.",
+        "403Message": "Vous n'avez pas les droits suffisants pour accéder à cette page.",
+        "403AnonymousMessage": "Vous devez vous connecter pour accéder à cette page.",
+        "homepage": "Accueil du site",
+        "backToHomepage": "Retourner à l'accueil"
+      }
+    }
+  }
+}

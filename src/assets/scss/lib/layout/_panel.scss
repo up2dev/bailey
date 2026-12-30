@@ -1,0 +1,37 @@
+@use "/src/assets/scss/variables" as *;
+@use "/src/assets/scss/lib/layout/breakpoints" as *;
+@use "/src/assets/scss/lib/base/shadows";
+
+/*******************************************************************************
+ * PANEL
+ * Path: lib/layout/_panel.scss
+ ******************************************************************************/
+
+// PANEL
+
+.page-panel {
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  width: 90rem;
+  max-width: 100%;
+  height: calc(100dvh - #{$header-height-mobile});
+  background-color: var(--color-body-base-bg);
+  @include shadows.shadow(3);
+  overflow: hidden;
+  z-index: $z-index-panel-aichat;
+  transform: translateX(100%);
+  transition: all 0.25s;
+
+  @include bp($bp-tablet) {
+    height: calc(100dvh - #{$header-height-tablet});
+  }
+
+  @include bp($bp-desktop) {
+    height: calc(100dvh - #{$header-height-desktop});
+  }
+
+  .is-panel-ai-open & {
+    transform: translateX(0);
+  }
+}

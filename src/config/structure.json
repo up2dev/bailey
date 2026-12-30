@@ -1,0 +1,205 @@
+[
+  {
+    "route": "app",
+    "methods": ["read"],
+    "menulabel": "global.misc.sharedData",
+    "api": {
+      "read": ["role:XGET"],
+      "linked": { "read": ["role:XGET"] }
+    }
+  },
+  {
+    "route": "administration",
+    "methods": ["read"],
+    "menulabel": "administration.router.menu",
+    "api": {
+      "read": ["DUMMY_ADMINISTRATION:PERMISSION"],
+      "linked": ["DUMMY_ADMINISTRATION:PERMISSION"]
+    },
+    "children": [
+      {
+        "route": "user",
+        "methods": ["*"],
+        "menulabel": "user.router.list.menu",
+        "api": {
+          "crud": "user",
+          "read": ["role:XGET"],
+          "linked": ["user"]
+        },
+        "children": [
+          {
+            "route": "user_2fa_reset",
+            "methods": ["read"],
+            "menulabel": "permissions.canResetTwoFactor",
+            "api": {
+              "read": [
+                "user/{uid}/2fa:DELETE"
+              ],
+              "linked": {
+                "read": [
+                  "user/{uid}/2fa:DELETE"
+                ]
+              }
+            }
+          },
+          {
+            "route": "RIVET_BYPASS_2FA",
+            "methods": ["read"],
+            "menulabel": "permissions.canBypassTwoFactor",
+            "api": {
+              "read": ["RIVET_BYPASS_2FA:PERMISSION"],
+              "linked": ["RIVET_BYPASS_2FA:PERMISSION"]
+            }
+          }
+        ]
+      },
+      {
+        "route": "role",
+        "methods": ["*"],
+        "menulabel": "role.router.list.menu",
+        "api": {
+          "crud": "role",
+          "linked": ["role"]
+        },
+        "children": [
+          {
+            "route": "permission",
+            "methods": ["read", "update"],
+            "menulabel": "permission.router.show.menu",
+            "api": {
+              "read": ["permission:XGET", "role:XGET"],
+              "update": [
+                "role/{uid}:PUT"
+              ],
+              "linked": ["permission:XGET"]
+            }
+          }
+        ]
+      },
+      {
+        "route": "tools",
+        "methods": ["read"],
+        "menulabel": "tools.router.list.menu",
+        "api": {
+          "read": ["DUMMY_TOOLS:PERMISSION"],
+          "linked": ["DUMMY_TOOLS:PERMISSION"]
+        },
+        "children": [
+          {
+            "route": "api_permissions",
+            "methods": ["read"],
+            "api": {
+              "read": ["permission:XGET"],
+              "linked": ["permission:XGET"]
+            },
+            "menulabel": "tools.router.api_permissions.menu"
+          },
+          {
+            "route": "structure",
+            "methods": ["read"],
+            "api": {
+              "read": ["route:GET", "permission:XGET"],
+              "linked": ["route:GET"]
+            },
+            "menulabel": "tools.router.structure.menu"
+          }
+        ]
+      },
+      {
+        "route": "styleguide-home",
+        "methods": ["read"],
+        "menulabel": "styleguide.router.home.menu",
+        "api": {
+          "read": ["DUMMY_STYLEGUIDE:PERMISSION"],
+          "linked": ["DUMMY_STYLEGUIDE:PERMISSION"]
+        },
+        "children": [
+          {
+            "route": "colors",
+            "methods": ["read"],
+            "menulabel": "styleguide.router.colors.menu"
+          },
+          {
+            "route": "typography",
+            "methods": ["read"],
+            "menulabel": "styleguide.router.typography.menu"
+          },
+          {
+            "route": "icons",
+            "methods": ["read"],
+            "menulabel": "styleguide.router.icons.menu"
+          },
+          {
+            "route": "buttons",
+            "methods": ["read"],
+            "menulabel": "styleguide.router.buttons.menu"
+          },
+          {
+            "route": "lists",
+            "methods": ["read"],
+            "menulabel": "styleguide.router.lists.menu"
+          },
+          {
+            "route": "layout",
+            "methods": ["read"],
+            "menulabel": "styleguide.router.layout.menu"
+          },
+          {
+            "route": "tabs",
+            "methods": ["read"],
+            "menulabel": "styleguide.router.tabs.menu",
+            "children": [
+              {
+                "route": "tab-child-1",
+                "methods": ["read"],
+                "menulabel": "styleguide.views.items.tab-child-1"
+              },
+              {
+                "route": "tab-child-2",
+                "methods": ["read"],
+                "menulabel": "styleguide.views.items.tab-child-2"
+              },
+              {
+                "route": "tab-child-3",
+                "methods": ["read"],
+                "menulabel": "styleguide.views.items.tab-child-3",
+                "children": [
+                  {
+                    "route": "tab-child-3-1",
+                    "methods": ["read"],
+                    "menulabel": "styleguide.views.items.tab-child-3-1"
+                  },
+                  {
+                    "route": "tab-child-3-2",
+                    "methods": ["read"],
+                    "menulabel": "styleguide.views.items.tab-child-3-2"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "route": "forms",
+            "methods": ["read"],
+            "menulabel": "styleguide.router.forms.menu"
+          },
+          {
+            "route": "dataimport",
+            "methods": ["read"],
+            "menulabel": "styleguide.router.dataimport.menu"
+          },
+          {
+            "route": "tables",
+            "methods": ["read"],
+            "menulabel": "styleguide.router.tables.menu"
+          },
+          {
+            "route": "misc",
+            "methods": ["read"],
+            "menulabel": "styleguide.router.misc.menu"
+          }
+        ]
+      }
+    ]
+  }
+]

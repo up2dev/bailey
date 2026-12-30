@@ -1,0 +1,53 @@
+/*******************************************************************************
+ *******************************************************************************
+ *
+ * STRONGHOLD
+ *
+ *******************************************************************************
+ ******************************************************************************/
+
+/*******************************************************************************
+ * MAIN
+ * Path: main.scss
+ ******************************************************************************/
+
+@use "../../../node_modules/normalize.css/normalize.css";
+
+////////////////////////////////////////////////////////////////////////////////
+// MAIN LIBRARY
+
+@use "themes";
+
+// BASE GLOBAL CLASSES
+
+@use "lib/base/colors-classes";
+@use "lib/base/tools-classes";
+@use "lib/base/shadows-classes";
+
+// LAYOUT
+
+@use "lib/layout/breakpoints-classes";
+@use "lib/layout/grid-auto";
+// @use "lib/layout/grid"; // Old, legacy grid (ala Bootstrap)
+@use "lib/layout/layout";
+@use "lib/layout/capped-width";
+@use "lib/layout/fixed-ratio";
+@use "lib/layout/scrollbars";
+@use "../../../node_modules/floating-vue/dist/style.css";
+@use "lib/layout/popper";
+@use "lib/layout/page";
+
+// COMPONENTS
+
+@use "lib/components/type";
+@use "lib/components/headings";
+@use "lib/components/forms";
+@use "lib/components/menu";
+@use "lib/components/dashboard";
+
+// SITE LAYOUT
+
+@use "lib/layout/site";
+@use "lib/layout/header";
+@use "lib/layout/aside";
+@use "lib/layout/panel";

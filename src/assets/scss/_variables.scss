@@ -1,0 +1,492 @@
+/*******************************************************************************
+ * variables.scss
+ * Path: _variables.scss
+ ******************************************************************************/
+
+@use "sass:math";
+
+////////////////////////////////////////////////////////////////////////////////
+// LAYOUT
+
+// UNIT TOOLS
+
+$browser-fontsize-base: 16 !default; // Default browser font-size in px (unitless)
+$pixels-per-rem: 10 !default; // Root font-size in px (unitless)
+
+// GUTTER
+
+$gutter: 3.2rem !default; // Gutter base size
+
+// Computed gutter variables
+$gutter-half: math.div($gutter, 2); // 16px by default
+$gutter-third: math.div($gutter, 3); // 10.667px by default
+$gutter-quarter: math.div($gutter, 4); // 8px by default
+$gutter-eighth: math.div($gutter, 8); // 4px by default
+
+$gutter-double: $gutter * 2; // 64px by default
+$gutter-triple: $gutter * 3; // 96px by default
+$gutter-quad: $gutter * 4; // 128px by default
+$gutter-sextuple: $gutter * 6; // 192px by default
+$gutter-octo: $gutter * 8; // 256px by default
+
+$gutter-and-half: $gutter * 1.5; // 48px by default
+$gutter-three-quarters: $gutter * math.div(3, 4); // 24px by default
+
+// BREAKPOINTS
+
+// List of breakpoint names and sizes
+// Common screen sizes, in em unit (1em = 16px, browser default font-size)
+
+$breakpoints: (
+  "xxs": 20em,   // 320 px
+  "xs": 36em,    // 576 px
+  "sm": 48em,    // 768 px
+  "md": 62em,    // 992 px
+  "lg": 75em,    // 1200 px
+  "xl": 87.5em,  // 1400 px
+  "infinite": 1000000em,
+) !default;
+
+// The breakpoint at which starts the desktop layout
+$bp-desktop: "lg" !default;
+// The breakpoint at which starts the tablet layout
+$bp-tablet: "sm" !default;
+// The breakpoint at which the desktop menu is shown
+$bp-desktop-menu: "lg" !default;
+// The breakpoint at which the containers are not fluid anymore
+$bp-container-fixed-width: "infinite" !default;
+// The breakpoint at which the containers have double gutter on the sides
+$bp-container-double-gutter: "sm" !default;
+
+// GRID
+
+$n-children-max: 12 !default; // Max number of columns
+
+// AUTO-GRID
+
+$grid-column-min-width: 35rem !default;
+$grid-column-min-width-compact: 16rem !default;
+
+////////////////////////////////////////////////////////////////////////////////
+// COLORS
+
+// See _themes.scss for colors
+
+// PALETTES
+
+// Material 2 palette
+$colors-palettes: (
+  "global": // NEW "GLOBAL" PALETTE
+    #FF0000 //  1 - Rouge vif
+    #FF4000 //  2 - Rouge orangé
+    #FF8000 //  3 - Orange vif
+    #FFBF00 //  4 - Jaune d'or
+    #FFFF00 //  5 - Jaune vif
+    #BFFF00 //  6 - Vert citron
+    #80FF00 //  7 - Vert chartreuse
+    #00FF00 //  8 - Vert vif
+    #00FF80 //  9 - Vert printemps
+    #00FFFF // 10 - Cyan vif
+    #0080FF // 11 - Bleu azur vif
+    #0000FF // 12 - Bleu vif
+    #4000FF // 13 - Bleu violet
+    #8000FF // 14 - Violet vif
+    #FF00FF // 15 - Magenta vif
+    #FF0080 // 16 - Rose vif
+    #7F0000 // 17 - Bordeaux
+    #B71C1C // 18 - Rouge carmin
+    #E63946 // 19 - Rouge cerise
+    #FF6B6B // 20 - Rouge corail
+    #FFADAD // 21 - Rose saumon
+    #880E4F // 22 - Prune
+    #D81B60 // 23 - Framboise
+    #F72585 // 24 - Rose fuchsia
+    #FF8FAB // 25 - Rose poudré
+    #FFD6E0 // 26 - Rose pâle
+    #E76F51 // 27 - Terracotta
+    #FF5400 // 28 - Orange brûlé
+    #FB8500 // 29 - Orange mandarine
+    #F4A261 // 30 - Orange pêche
+    #FFD8B1 // 31 - Abricot clair
+    #B8860B // 32 - Ocre
+    #FFB703 // 33 - Jaune ambré
+    #E9C46A // 34 - Jaune moutarde
+    #FFD60A // 35 - Jaune citron
+    #FFF3B0 // 36 - Jaune vanille
+    #606C38 // 37 - Vert kaki
+    #6A994E // 38 - Vert olive
+    #80B918 // 39 - Vert lime
+    #A7C957 // 40 - Vert pomme
+    #D8F3DC // 41 - Vert d'eau
+    #1B4332 // 42 - Vert sapin
+    #2D6A4F // 43 - Vert forêt
+    #40916C // 44 - Vert jade
+    #52B788 // 45 - Vert menthe
+    #95D5B2 // 46 - Vert amande
+    #005F73 // 47 - Bleu canard
+    #2A9D8F // 48 - Vert émeraude
+    #2EC4B6 // 49 - Turquoise
+    #48CAE4 // 50 - Cyan clair
+    #CAF0F8 // 51 - Bleu glacier
+    #03045E // 52 - Bleu nuit
+    #023E8A // 53 - Bleu marine
+    #0077B6 // 54 - Bleu océan
+    #00B4D8 // 55 - Bleu ciel
+    #90E0EF // 56 - Bleu lagon
+    #264653 // 57 - Bleu pétrole
+    #1D3557 // 58 - Bleu ardoise
+    #3A86FF // 59 - Bleu azur
+    #4361EE // 60 - Bleu roi
+    #A8DADC // 61 - Bleu poudre
+    #3C096C // 62 - Indigo
+    #5A189A // 63 - Violet profond
+    #7209B7 // 64 - Violet améthyste
+    #9D4EDD // 65 - Lavande
+    #C77DFF // 66 - Lilas
+    #B5179E // 67 - Magenta prune
+    #9C27B0 // 68 - Pourpre
+    #CE93D8 // 69 - Mauve
+    #E0AAFF // 70 - Parme
+    #F3E8FF // 71 - Lavande pâle
+    #3E2723 // 72 - Brun café
+    #6F4518 // 73 - Brun noisette
+    #8D5524 // 74 - Brun chocolat
+    #A0522D // 75 - Terre de Sienne
+    #BC8A5F // 76 - Caramel
+    #D4A373 // 77 - Beige sable
+    #E6CCB2 // 78 - Beige lin
+    #EDE0D4 // 79 - Crème
+    #FAEDCD // 80 - Ivoire
+    #FEFAE0 // 81 - Blanc cassé
+    #FFFFFF // 82 - Blanc
+    #F8F9FA // 83 - Gris neige
+    #E9ECEF // 84 - Gris perle
+    #CED4DA // 85 - Gris clair
+    #ADB5BD // 86 - Gris moyen
+    #6C757D // 87 - Gris ardoise
+    #495057 // 88 - Gris acier
+    #343A40 // 89 - Gris anthracite
+    #212529 // 90 - Gris charbon
+    #000000 // 91 - Noir
+  ,
+  "material": // MATERIAL PALETTE
+    rgb(244, 67, 54) // 1
+    rgb(233, 30, 99) // 2
+    rgb(156, 39, 176) // 3
+    rgb(103, 58, 183) // 4
+    rgb(63, 81, 181) // 5
+    rgb(33, 150, 243) // 6
+    rgb(3, 169, 244) // 7
+    rgb(0, 188, 212) // 8
+    rgb(0, 150, 136) // 9
+    rgb(76, 175, 80) // 10
+    rgb(139, 195, 74) // 11
+    rgb(205, 220, 57) // 12
+    rgb(255, 235, 59) // 13
+    rgb(255, 193, 7) // 14
+    rgb(255, 152, 0) // 15
+    rgb(255, 87, 34) // 16
+    rgb(121, 85, 72) // 17
+    rgb(158, 158, 158) // 18
+    rgb(96, 125, 13), // 19
+
+  "metro": ( // METRO NAMED PALETTE
+    "lime": #A4C400,
+    "green": #60A917,
+    "emerald": #008A00,
+    "teal": #00ABA9,
+    "cyan": #1BA1E2,
+    "cobalt": #0050EF,
+    "indigo": #6A00FF,
+    "violet": #AA00FF,
+    "pink": #F472D0,
+    "magenta": #D80073,
+    "crimson": #A20025,
+    "red": #E51400,
+    "orange": #FA6800,
+    "amber": #F0A30A,
+    "yellow": #E3C800,
+    "brown": #825A2C,
+    "olive": #6D8764,
+    "steel": #647687,
+    "mauve": #76608A,
+    "sienna": #A0522D,
+  ),
+);
+
+
+////////////////////////////////////////////////////////////////////////////////
+// SHADOWS
+
+$shadow-light: 0px 0px 4px 0px rgba(0, 0, 0, 0.10);
+$shadow-filter-light: drop-shadow(0 0 4px rgba(0, 0, 0, 0.10));
+
+////////////////////////////////////////////////////////////////////////////////
+// TYPOGRAPHY
+
+// BASE
+
+// Google Fonts CDN
+@import url('https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,200..1000;1,200..1000&family=Roboto+Slab:wght@100..900&display=swap');
+
+// Font family
+$font-family-main: "Mulish", "Helvetica Neue", Helvetica, Arial, sans-serif !default;
+$font-family-alt: "Roboto Slab", Georgia, "Times New Roman", Times, serif !default;
+$font-family-monospace: Menlo, Monaco, Consolas, "Courier New", monospace !default;
+
+$font-family-base: $font-family-main !default;
+
+// Font size
+$font-size-base: 1.4rem !default;
+
+$font-size-smallest: 0.8rem !default;
+$font-size-smaller: 1rem !default;
+$font-size-small: 1.2rem !default;
+$font-size-big: 1.6rem !default;
+$font-size-bigger: 1.8rem !default;
+$font-size-biggest: 2.1rem !default;
+$font-size-large: 2.4rem !default;
+$font-size-larger: 2.8rem !default;
+$font-size-largest: 3.4rem !default;
+$font-size-display: 5.8rem !default;
+
+// Line height
+$line-height-base: 1.5 !default;
+$line-height-small: 1.25 !default;
+$line-height-smaller: 1.125 !default;
+$line-height-smallest: 1 !default;
+
+// Font weight
+$font-weight-slim: 300 !default;
+$font-weight-base: normal !default;
+$font-weight-fatty: 500 !default;
+$font-weight-fat: 600 !default;
+$font-weight-fatter: 700 !default;
+$font-weight-fattest: 900 !default;
+
+// GLOBAL ZOOM
+
+// Pixel per rem, for each breakpoints
+// Aka "global zoom"
+$breakpoints-pixels-per-rem: (
+  "xxs": 9,
+  "xs": 10,
+  "sm": 10,
+  "md": 10,
+  "lg": 11,
+  "xl": 12,
+  "infinite": 12,
+) !default;
+
+$use-global-zoom: false !default;
+
+// HEADINGS
+
+$headings: (
+  "default": (
+    "font-size": $font-size-base,
+    "font-weight": $font-weight-fatter,
+    "font-family": $font-family-main,
+    "text-transform": none,
+    "line-height": $line-height-base,
+    "margin-bottom": $gutter-half,
+    "color": var(--color-heading-default),
+  ),
+  "h1": (
+    "font-size": $font-size-larger,
+    "font-weight": $font-weight-fat,
+    // "line-height": $line-height-smallest,
+    // "margin-bottom": $gutter-and-half,
+    "color": var(--color-heading-h1),
+  ),
+  "h2": (
+    "font-size": $font-size-bigger,
+    "font-weight": $font-weight-fat,
+    // "line-height": $line-height-smaller,
+    // "margin-bottom": $gutter,
+    // "text-transform": uppercase,
+    "color": var(--color-heading-h2),
+  ),
+  "h3": (
+    "font-size": $font-size-biggest,
+    "font-weight": $font-weight-fatty,
+    // "line-height": $line-height-smaller,
+    "color": var(--color-heading-h3),
+  ),
+  "h4": (
+    "font-size": $font-size-big,
+    "font-weight": $font-weight-base,
+    "margin-bottom": $gutter-half,
+    "color": var(--color-heading-h4),
+  ),
+  "h5": (
+    "font-size": $font-size-base,
+    "font-weight": $font-weight-base,
+    "color": var(--color-heading-h5),
+  ),
+  "h6": (
+    "font-size": $font-size-small,
+    "font-weight": $font-weight-base,
+    "color": var(--color-heading-h6),
+  )
+) !default;
+
+// Border radius
+$border-radius-base: 4px !default;
+$border-radius-sm: $border-radius-base * 0.5 !default;
+$border-radius-lg: $border-radius-base * 1.5 !default;
+$border-radius-xl: $border-radius-base * 2 !default;
+
+// FORMS
+
+$input-border-radius: $border-radius-base !default;
+$input-height-base: 4.0rem !default;
+
+$input-size-radiobox: 2.4rem !default;
+$input-size-radiobox-sm: 2.0rem !default;
+$input-size-radiobox-xs: 1.6rem !default;
+$input-size-radiobox-inner: 1.6rem !default;
+$input-size-radiobox-inner-sm: 1.2rem !default;
+$input-size-radiobox-inner-xs: 1.0rem !default;
+
+$input-width-radiobox-toggle: 4rem;
+$input-width-radiobox-toggle-sm: 3.2rem;
+$input-width-radiobox-toggle-xs: 2.8rem;
+$input-size-radiobox-toggle-inner: 1.8rem !default;
+$input-size-radiobox-toggle-inner-sm: 1.4rem !default;
+$input-size-radiobox-toggle-inner-xs: 1.0rem !default;
+
+$input-border-width-radiobox: 0.2rem !default;
+
+$input-width-gutter-label-inline: $gutter-half !default;
+$input-width-gutter-label-radiobox: $gutter-quarter !default; // Between checkbox/radio and their labels
+$input-width-gutter-block-inline: $gutter !default;
+$input-width-gutter-btn-inline: $gutter-quarter !default;
+
+$input-focus-outline-width: 2px !default;
+$input-focus-outline-offset: -1px !default;
+
+$input-size-range-slider-track: 0.4rem;
+$input-size-range-slider-thumb: 2rem;
+$input-size-shadow-range-slider-thumb: 1rem !default;
+
+$input-width-capped-lg: 27rem;
+$input-width-capped-md: 18rem;
+$input-width-capped-sm: 12rem;
+$input-width-capped-xs: 8rem;
+
+
+// ICONS
+
+$icon-size-base: 2.4rem;
+
+$icon-size-xxs: 1.2rem;
+$icon-size-xs: 1.6rem;
+$icon-size-sm: 2rem;
+$icon-size-md: $icon-size-base;
+$icon-size-lg: 2.8rem;
+$icon-size-xl: 3.2rem;
+$icon-size-xxl: 4rem;
+
+// BUTTONS
+
+$btn-xs-height: 2.8rem;
+$btn-sm-height: 3.2rem;
+$btn-md-height: 4.0rem;
+$btn-lg-height: 4.4rem;
+$btn-xl-height: 5.6rem;
+
+$btn-xs-v-padding: 0.8rem;
+$btn-sm-v-padding: 0.8rem;
+$btn-md-v-padding: 1rem;
+$btn-lg-v-padding: 1rem;
+$btn-xl-v-padding: 1.4rem;
+
+$btn-xs-h-padding: 0.8rem * 2;
+$btn-sm-h-padding: 0.8rem * 2;
+$btn-md-h-padding: 1rem * 2;
+$btn-lg-h-padding: 1rem * 2;
+$btn-xl-h-padding: 1.4rem * 2;
+
+$btn-font-weight: $font-weight-fatty !default;
+$btn-text-transform: uppercase !default;
+$btn-border-radius: $border-radius-base !default;
+$btn-border-size-hollow: 0.1rem !default;
+$btn-shadow: $shadow-light !default;
+$btn-shadow-active: $shadow-light !default;
+$btn-focus-outline-offset: 2px;
+
+// TAGS
+
+$tag-min-height: 2.2rem;
+$tag-min-height-btn: 3.2rem;
+$tag-horizontal-padding: $gutter-quarter;
+$tag-horizontal-padding-btn: $gutter-quarter * 1.5;
+$tag-vertical-padding: $gutter-eighth * 0.5;
+$tag-vertical-padding-btn: $gutter-eighth;
+
+// CODE
+
+$code-border-radius: $border-radius-base !default;
+
+// Z-INDEX
+
+$z-index-panel-aichat: 5000;
+$z-index-sticky: 10000;
+$z-index-overlay: 20000;
+$z-index-panel-mobile-menu: 30000;
+$z-index-modal: 40000;
+$z-index-alert: 50000;
+$z-index-debug: 100000;
+
+// TRANSITION SPEED
+
+$transition-time-fastest: 0.03333s;
+$transition-time-faster: 0.0625s;
+$transition-time-fast: 0.125s;
+$transition-time-base: 0.25s;
+$transition-time-slow: 0.5s;
+$transition-time-slower: 1s;
+$transition-time-slowest: 2.5s;
+
+// HEADER, FOOTER AND ASIDE
+
+// Header
+$header-height-mobile: 7.2rem;
+$header-height-tablet: 7.2rem;
+$header-height-desktop: 7.2rem;
+$header-v-padding: $gutter-quarter !default;
+
+// Footer
+$footer-v-padding: $gutter !default;
+
+// Aside
+$aside-width-mobile: 32rem;
+$aside-width-desktop: 32rem;
+$aside-width-desktop-collapsed: 7.6rem;
+$aside-h-padding: $gutter-half !default;
+
+// AVTARS
+
+$user-avatar-size: 8rem;
+$user-avatar-size-small: 2.4rem;
+$user-avatar-size-large: 18rem;
+
+// MENUS
+
+$topbar-menus-width-min: 0;
+$topbar-menus-width-max: 36rem;
+
+// OVERLAY
+
+$bg-overlay: linear-gradient(180deg, rgba(0, 0, 0, 0.60) 0%, rgba(0, 0, 0, 0.90) 100%);
+
+// CUSTOM SCROLLBARS
+
+$custom-scrollbar-size: 0.6rem !default;
+$custom-scrollbar-border-radius: math.div($custom-scrollbar-size, 2) !default;
+
+// DEBUG
+
+$debug-zone-background: rgba(0, 0, 0, 0.75);
+$debug-zone-text-color: chartreuse;

@@ -1,0 +1,38 @@
+{
+  "name": "@up2dev/parley",
+  "version": "0.1.0",
+  "description": "AI chat logic for Vue 3, without interface: streamed answers, tool activity, confirmations, sources and attachments, with a connector for Lumi agents",
+  "keywords": [
+    "vue",
+    "vue3",
+    "headless",
+    "chat",
+    "ai",
+    "assistant",
+    "llm",
+    "streaming",
+    "lumi"
+  ],
+  "license": "MIT",
+  "author": "up2dev",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "jsdom": "^29.0.0",
+    "vitest": "^5.0.0",
+    "vue": "^3.5.42"
+  }
+}

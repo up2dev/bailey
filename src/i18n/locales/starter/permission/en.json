@@ -1,0 +1,22 @@
+{
+  "permission": {
+    "router": {
+      "show": {
+        "path": "permissions",
+        "title": "Permission list",
+        "menu": "Permissions"
+      },
+      "edit": {
+        "path": "permissions/editer",
+        "title": "Edit permissions",
+      }
+    },
+    "views": {
+      "see":"See permissions"
+    }
+  },
+  "permissions": {
+    "canBypassTwoFactor": "Can log in without two-factor authentication",
+    "canResetTwoFactor": "Can reset a user's two-factor authentication"
+  }
+}

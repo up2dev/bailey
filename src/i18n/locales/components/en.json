@@ -1,0 +1,102 @@
+{
+  "form": {
+    "errors": {
+      "nb": "There is an error | There are {n} errors",
+      "default": "There is an error:<br/>{error}"
+    }
+  },
+  "select": {
+    "placeholder": "Choose an option",
+    "placeholderMultiple": "Choose options",
+    "placeholderSearch": "Search for an option",
+    "textSelected": "One option selected | {n} options selected",
+    "noResults": "No search results",
+    "textMultipleChoices": "Multiple choices available"
+  },
+  "input": {
+    "hidePassword": "Hide the password",
+    "displayPassword": "See the password",
+    "selectFile": "Select a file | Select multiple files",
+    "fileSelected": "One file selected | {n} files selected"
+  },
+  "list": {
+    "title": "Items",
+    "search": "Search in items",
+    "selected": "item selected | items selected",
+    "totalNumber": "no items | {n} item | {n} items",
+    "create": "Create an item",
+    "total": "Total",
+    "empty": "The list is empty.",
+    "sortDesc": "Sort in descending order",
+    "sortAsc": "Sort in ascending order",
+    "sortNone": "Do not sort",
+    "next": "Next",
+    "nextPage": "Next page",
+    "previous": "Previous",
+    "previousPage": "Previous page",
+    "lastPage": "Last page",
+    "firstPage": "First page",
+    "seeAll": "See all",
+    "itemsPerPage": "items per page",
+    "filters": "Filters",
+    "filter": "Filter",
+    "filtersClear": "Clear all filters",
+    "result": "result",
+    "filterThe": "Filter the",
+    "moreTabs": "{n} more",
+    "selectRow": "Select row"
+  },
+  "breadcrumbs": {
+    "home":"Home"
+  },
+  "deleteModal": {
+    "deleteElements": "Delete an item | Delete {n} items",
+    "deleteElementsConfirm": "Do you really want to delete the item? | Do you really want to delete {n} items?",
+    "elementsDeleted": "The item has been deleted. | {n} items have been deleted."
+  },
+  "refreshToken": {
+    "text": "You will be logged out shortly.<br /> Would you like to extend your session?"
+  },
+  "reloadPrompt": {
+    "text": "<p>A new version is available.</p><p>It is recommended to update as soon as possible.</p>",
+    "updateNow": "Update now"
+  },
+  "userMenu":{
+    "userMenu": "User menu",
+    "hello": "Hello {name}"
+  },
+  "languageMenu": {
+    "language": "Language",
+    "languageChange": "Change language",
+  },
+  "notificationsMenu":{
+    "notifications": "No notification | <span>One</span> notification | <span>{n}</span> notifications",
+    "unread": "No unread notification | <span>One</span> unread notification | <span>{n}</span> unread notifications",
+    "enablePush": "Receive on this device",
+    "deleteAll": "Delete all",
+  },
+  "themeMenu": {
+    "theme": "Theme",
+    "themeChange": "Change the color theme",
+    "dark": "Dark theme",
+    "light": "Light theme",
+    "system": "System theme",
+  },
+  "aiChat": {
+    "title": "AI assistant",
+    "disclaimer": "This assistant can make mistakes: check important information.",
+    "placeholder": "How can I help you?",
+    "newConversation": "New conversation",
+    "attachFiles": "Attach files",
+    "attachInfo": "Uploaded files stay attached to this conversation, even once removed from this list.",
+    "usage": "Usage this month: {percent}%",
+    "copied": "Answer copied.",
+    "thinking": "Thinking",
+    "sources": "Sources",
+    "pages": "p. {list}",
+    "refused": "Action cancelled.",
+    "interrupted": "The connection was lost before the end of the answer.",
+    "expired": "The session has expired. Start a new conversation.",
+    "unavailable": "The assistant is unavailable."
+  },
+}

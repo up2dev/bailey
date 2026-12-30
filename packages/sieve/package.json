@@ -1,0 +1,43 @@
+{
+  "name": "@up2dev/sieve",
+  "version": "0.1.0",
+  "description": "CSV, XLSX and pasted cells import wizard for Vue 3: column mapping, validation, inline fixes and batch submit",
+  "keywords": [
+    "vue",
+    "vue3",
+    "vue-component",
+    "csv",
+    "xlsx",
+    "excel",
+    "spreadsheet",
+    "import",
+    "importer",
+    "csv-import",
+    "column-mapping",
+    "validation"
+  ],
+  "license": "MIT",
+  "author": "up2dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/up2dev/sieve.git"
+  },
+  "homepage": "https://up2dev.github.io/sieve/",
+  "bugs": {
+    "url": "https://github.com/up2dev/sieve/issues"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./src/index.js",
+    "./style.scss": "./src/styles/sieve.scss",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "GUIDE.md",
+    "CHANGELOG.md"
+  ],
+  "peerDependencies": {
+    "vue": "^3.5.0"
+  }
+}

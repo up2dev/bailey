@@ -1,0 +1,102 @@
+{
+  "form": {
+    "errors": {
+      "nb": "Il y a une erreur | Il y a {n} erreurs",
+      "default": "Il y a une erreur :<br/>{error}"
+    }
+  },
+  "select": {
+    "placeholder": "Choisir une option",
+    "placeholderMultiple": "Choisir des options",
+    "placeholderSearch": "Rechercher une option",
+    "textSelected": "Une option sélectionnée | {n} options sélectionnées",
+    "noResults": "Aucun résultat de recherche",
+    "textMultipleChoices": "Plusieurs choix possibles"
+  },
+  "input": {
+    "hidePassword": "Masquer le mot de passe",
+    "displayPassword": "Voir le mot de passe",
+    "selectFile": "Selectionner un fichier | Selectionner des fichiers",
+    "fileSelected": "Un fichier sélectionné | {n} fichiers sélectionnés"
+  },
+  "list": {
+    "title": "élements",
+    "search": "Rechercher dans les éléments",
+    "selected": "élément sélectionné | éléments sélectionnés",
+    "totalNumber": "aucun élément | un élément | {n} éléments",
+    "create": "Créer un élément",
+    "total": "Total",
+    "empty": "La liste est vide.",
+    "sortDesc": "Trier par ordre descendant",
+    "sortAsc": "Trier par ordre ascendant",
+    "sortNone": "Ne pas trier",
+    "next": "Suivant",
+    "nextPage": "Page suivante",
+    "previous": "Précédent",
+    "previousPage": "Page précédente",
+    "lastPage": "Dernière page",
+    "firstPage": "Première page",
+    "seeAll": "Voir tout",
+    "itemsPerPage": "éléments par page",
+    "filters": "Filtres",
+    "filter": "Filtrer",
+    "filtersClear": "Supprimer tous les filtres",
+    "result": "résultat",
+    "filterThe": "Filtrer les",
+    "moreTabs": "{n} de plus",
+    "selectRow": "Sélectionner la ligne"
+  },
+  "breadcrumbs": {
+    "home":"Accueil"
+  },
+  "deleteModal": {
+    "deleteElements": "Supprimer un élément | Supprimer {n} éléments",
+    "deleteElementsConfirm": "Voulez-vous vraiment supprimer cet élément ? | Voulez-vous vraiment supprimer ces {n} éléments ?",
+    "elementsDeleted": "L'élément a été supprimé. | Les {n} éléments ont été supprimés.",
+  },
+  "refreshToken": {
+    "text": "Vous allez être déconnecté.<br /> Voulez-vous prolonger la session ?"
+  },
+  "reloadPrompt": {
+    "text": "<p>Une nouvelle version de l'application est disponible. Veuillez mettre à jour dès que possible.</p>",
+    "updateNow": "Mettre à jour maintenant"
+  },
+  "userMenu":{
+    "userMenu": "Menu utilisateur",
+    "hello": "Bonjour {name}",
+  },
+  "languageMenu": {
+    "language": "Langue",
+    "languageChange": "Changer la langue",
+  },
+  "notificationsMenu":{
+    "notifications": "Aucune notification | <span>Une</span> notification | <span>{n}</span> notifications",
+    "unread": "Aucune notification non lue | <span>Une</span> notification non lue | <span>{n}</span> notifications non lues",
+    "enablePush": "Recevoir sur cet appareil",
+    "deleteAll": "Tout supprimer",
+  },
+  "themeMenu": {
+    "theme": "Thème",
+    "themeChange": "Changer le thème de couleur",
+    "dark": "Thème sombre",
+    "light": "Thème clair",
+    "system": "Thème système",
+  },
+  "aiChat": {
+    "title": "Assistant IA",
+    "disclaimer": "Cet assistant peut se tromper : vérifiez les informations importantes.",
+    "placeholder": "En quoi puis-je vous aider ?",
+    "newConversation": "Nouvelle conversation",
+    "attachFiles": "Joindre des fichiers",
+    "attachInfo": "Les fichiers envoyés restent joints à cette conversation, même retirés de cette liste.",
+    "usage": "Consommation du mois : {percent} %",
+    "copied": "Réponse copiée.",
+    "thinking": "Réflexion en cours",
+    "sources": "Sources",
+    "pages": "p. {list}",
+    "refused": "Action annulée.",
+    "interrupted": "La connexion a été coupée avant la fin de la réponse.",
+    "expired": "La session a expiré. Démarrez une nouvelle conversation.",
+    "unavailable": "L'assistant est indisponible."
+  },
+}

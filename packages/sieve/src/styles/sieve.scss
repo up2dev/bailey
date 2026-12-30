@@ -1,0 +1,356 @@
+// Styles de base de Sieve.
+// Surcharge : variables SCSS (@use "@up2dev/sieve/style.scss" with (...)),
+// variables CSS (--sieve-*), ou sélecteurs de classe (spécificité volontairement faible).
+
+$accent: #1d4ed8 !default;
+$accent-text: #fff !default;
+$background: #fff !default;
+$surface: #f3f4f6 !default;
+$border: #8b929e !default;
+$muted: #4b5563 !default;
+$error: #b91c1c !default;
+$error-background: #fee2e2 !default;
+$radius: 4px !default;
+$rows-height: 28em !default;
+
+$dark-accent: #93c5fd !default;
+$dark-accent-text: #111827 !default;
+$dark-background: #111827 !default;
+$dark-surface: #1f2937 !default;
+$dark-border: #7b8494 !default;
+$dark-muted: #b6bdc9 !default;
+$dark-error: #fca5a5 !default;
+$dark-error-background: #521b1b !default;
+
+:root {
+  --sieve-accent: #{$accent};
+  --sieve-accent-text: #{$accent-text};
+  --sieve-background: #{$background};
+  --sieve-surface: #{$surface};
+  --sieve-border: #{$border};
+  --sieve-muted: #{$muted};
+  --sieve-error: #{$error};
+  --sieve-error-background: #{$error-background};
+  --sieve-radius: #{$radius};
+  --sieve-rows-height: #{$rows-height};
+}
+
+// Thème sombre : classe sieve-dark sur le composant ou un ancêtre (html, body...)
+.sieve-dark {
+  color-scheme: dark;
+  --sieve-accent: #{$dark-accent};
+  --sieve-accent-text: #{$dark-accent-text};
+  --sieve-background: #{$dark-background};
+  --sieve-surface: #{$dark-surface};
+  --sieve-border: #{$dark-border};
+  --sieve-muted: #{$dark-muted};
+  --sieve-error: #{$dark-error};
+  --sieve-error-background: #{$dark-error-background};
+}
+
+.sieve {
+  button,
+  input,
+  select {
+    font: inherit;
+    color: inherit;
+  }
+
+  :where(p) {
+    margin: 0;
+  }
+
+  select,
+  input:not([type="checkbox"]) {
+    max-width: 100%;
+    padding: 0.35em 0.5em;
+    border: 1px solid var(--sieve-border);
+    border-radius: var(--sieve-radius);
+    background-color: var(--sieve-background);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--sieve-accent);
+    outline-offset: 1px;
+  }
+}
+
+.sieve__steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25em 1.5em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: sieve-step;
+}
+
+.sieve__step {
+  counter-increment: sieve-step;
+  color: var(--sieve-muted);
+
+  &::before {
+    content: counter(sieve-step) ". ";
+  }
+
+  button {
+    padding: 0;
+    border: 0;
+    background: none;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+}
+
+.sieve__step--current {
+  color: var(--sieve-accent);
+  font-weight: 600;
+}
+
+.sieve__title {
+  margin: 1em 0;
+  font-size: 1.25em;
+
+  .sieve &:focus {
+    outline: none;
+  }
+}
+
+.sieve__drop {
+  display: grid;
+  gap: 1em;
+  justify-items: center;
+  padding: 3em 1em;
+  border: 2px dashed var(--sieve-border);
+  border-radius: var(--sieve-radius);
+  text-align: center;
+}
+
+.sieve__drop--over {
+  border-color: var(--sieve-accent);
+  background-color: var(--sieve-surface);
+}
+
+.sieve__bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em 1.5em;
+  align-items: center;
+  margin-bottom: 0.75em;
+
+  label {
+    display: inline-flex;
+    gap: 0.5em;
+    align-items: center;
+    min-width: 0;
+    white-space: nowrap;
+  }
+}
+
+.sieve__counts {
+  display: flex;
+  gap: 1em;
+}
+
+.sieve__hint {
+  color: var(--sieve-muted);
+  font-size: 0.875em;
+}
+
+.sieve__status {
+  min-height: 1.5em;
+  margin-top: 0.75em;
+}
+
+.sieve__status--error,
+.sieve__count--error {
+  color: var(--sieve-error);
+}
+
+.sieve__alert {
+  margin-top: 0.75em;
+  padding: 0.75em 1em;
+  border-left: 4px solid var(--sieve-error);
+  background-color: var(--sieve-error-background);
+}
+
+.sieve__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75em;
+  justify-content: flex-end;
+  margin-top: 1em;
+}
+
+.sieve__button {
+  padding: 0.5em 1em;
+  border: 1px solid var(--sieve-border);
+  border-radius: var(--sieve-radius);
+  background-color: var(--sieve-background);
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}
+
+.sieve .sieve__button--main {
+  border-color: var(--sieve-accent);
+  background-color: var(--sieve-accent);
+  color: var(--sieve-accent-text);
+}
+
+.sieve__scroll {
+  overflow: auto;
+  border: 1px solid var(--sieve-border);
+  border-radius: var(--sieve-radius);
+}
+
+.sieve__scroll--rows {
+  max-height: var(--sieve-rows-height);
+  margin-top: 0.5em;
+  // Sans ancrage : le navigateur ne doit pas compenser le remplacement des lignes
+  overflow-anchor: none;
+}
+
+.sieve__scroll--report {
+  max-height: 20em;
+  margin-top: 1em;
+}
+
+.sieve__table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+
+  th,
+  td {
+    padding: 0.5em 0.75em;
+    border-bottom: 1px solid var(--sieve-surface);
+    text-align: left;
+    vertical-align: middle;
+  }
+
+  thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background-color: var(--sieve-surface);
+  }
+
+  tbody th {
+    font-weight: inherit;
+  }
+
+  caption {
+    padding: 0.5em 0.75em;
+    font-weight: 600;
+    text-align: left;
+  }
+}
+
+.sieve__samples,
+.sieve__ignored th {
+  color: var(--sieve-muted);
+}
+
+.sieve__table--rows {
+  table-layout: fixed;
+
+  thead th {
+    width: 12em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  tbody tr {
+    height: var(--sieve-row-height);
+  }
+
+  tbody th,
+  tbody td {
+    height: var(--sieve-row-height);
+    box-sizing: border-box;
+    padding: 0 0.25em;
+  }
+
+  td > input,
+  td > select {
+    box-sizing: border-box;
+    width: 100%;
+    height: calc(var(--sieve-row-height) - 6px);
+  }
+
+  .sieve & td > [aria-invalid="true"] {
+    border-color: var(--sieve-error);
+    background-color: var(--sieve-error-background);
+  }
+
+  .sieve & td > :not([aria-invalid="true"]):not(:hover, :focus) {
+    border-color: transparent;
+  }
+
+  .sieve__remove button {
+    width: 2em;
+    height: 2em;
+    border: 0;
+    border-radius: var(--sieve-radius);
+    background: none;
+    cursor: pointer;
+
+    &:hover {
+      background-color: var(--sieve-surface);
+    }
+  }
+}
+
+.sieve__table .sieve__line {
+  width: 5em;
+  padding-left: 0.75em;
+  color: var(--sieve-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.sieve__table .sieve__remove {
+  width: 3em;
+  text-align: center;
+}
+
+.sieve__progress {
+  width: 100%;
+  accent-color: var(--sieve-accent);
+}
+
+.sieve__result {
+  font-size: 1.1em;
+  font-weight: 600;
+}
+
+.sieve__summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1em 2.5em;
+  margin: 1em 0 0;
+
+  dt {
+    color: var(--sieve-muted);
+  }
+
+  dd {
+    margin: 0;
+    font-size: 1.5em;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+// Réservé aux lecteurs d'écran
+.sieve__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

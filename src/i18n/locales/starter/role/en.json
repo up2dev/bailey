@@ -1,0 +1,39 @@
+{
+  "role": {
+    "router": {
+      "list": {
+        "path": "roles",
+        "title": "Roles list",
+        "menu": "Roles"
+      },
+      "show": {
+        "path": "roles/:role_id",
+        "title": "Role details"
+      },
+      "edit": {
+        "path": "roles/:role_id/editer",
+        "title": "Edit a role"
+      },
+      "create": {
+        "path": "roles/ajouter",
+        "title": "Add a role"
+      }
+    },
+    "views": {
+      "create": "Create role",
+      "edit": "Edit role",
+      "save": "Save role",
+      "delete": "Delete this role | Delete these {n} roles",
+      "deleteAll": "Delete all the {n} roles",
+      "created": "The role has been successfully created.",
+      "updated": "The role has been successfully updated.",
+      "deleted": "The role has been successfully deleted | The roles have been successfully deleted"
+    },
+    "modal": {
+      "delete": {
+        "title": "Delete a role | Delete multiple roles",
+        "confirm": "Are you sure you want to delete the role <strong>{name}</strong>? | Are you sure you want to delete these <strong>{n} roles</strong>?"
+      }
+    }
+  }
+}

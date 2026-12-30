@@ -1,0 +1,59 @@
+@use "type";
+
+@use "/src/assets/scss/variables" as *;
+@use "/src/assets/scss/lib/layout/breakpoints" as *;
+@use "/src/assets/scss/lib/base/tools";
+@use "/src/assets/scss/lib/components/headings";
+
+/*******************************************************************************
+ * MENU
+ * Path: lib/components/_menu.scss
+ ******************************************************************************/
+
+.menu {
+  @include type.reset-list();
+  display: flex;
+  flex-direction: column;
+  gap: $gutter-eighth;
+}
+
+.menu-nav {
+  .v-popper__inner & {
+    // Cancel the v-popper default padding
+    margin: (- $gutter-half) (- $gutter-half);
+  }
+}
+
+.menu-title {
+  margin-top: $gutter-half;
+  margin-bottom: 0;
+  @include tools.h-padding($gutter-half);
+  padding-top: $gutter-three-quarters;
+  padding-bottom: $gutter-half;
+  color: var(--color-menu-title);
+  text-transform: uppercase;
+  font-size: $font-size-base;
+  font-weight: $font-weight-fatty;
+  border-top: 1px solid var(--color-outline);
+}
+
+.menu-subtitle {
+  @include headings.h(3);
+  color: var(--color-body-base);
+  margin-bottom: 0;
+  padding: $gutter-half;
+
+  @include bp($bp-desktop-menu) {
+    display: none;
+  }
+}
+
+// .menu-nav {}
+
+.menu-separator {
+  border-top: 1px solid var(--color-outline-light);
+
+  .menu-nav--main-menu & {
+    border-color: var(--color-outline-light);
+  }
+}

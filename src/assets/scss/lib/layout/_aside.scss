@@ -1,0 +1,121 @@
+@use "/src/assets/scss/variables" as *;
+@use "/src/assets/scss/lib/layout/breakpoints" as *;
+@use "/src/assets/scss/lib/base/tools";
+
+/*******************************************************************************
+ * ASIDE
+ * Path: lib/layout/_aside.scss
+ ******************************************************************************/
+
+// ASIDE
+
+@mixin sticky-aside() {
+  position: fixed;
+  height: 100%;
+  top: 0;
+  bottom: 0;
+  right: auto;
+  left: 0;
+}
+
+@mixin mobile-menu-panel() {
+  width: $aside-width-mobile;
+  max-width: 100%;
+  left: -$aside-width-mobile; // Transform can't work here, because of nested fixed positionned dropdowns
+  right: auto;
+  z-index: $z-index-panel-mobile-menu;
+}
+
+.page-aside {
+  grid-area: aside;
+  width: $aside-width-desktop;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-aside-bg);
+  color: var(--color-aside);
+  transition: all 0.25s;
+
+  .has-sticky-aside & {
+    @include bp($bp-desktop-menu, false) {
+      @include sticky-aside();
+    }
+  }
+
+  // Mobile menu
+
+  @include bp($bp-desktop-menu, true) {
+    // Main menu panel
+    @include sticky-aside();
+    @include mobile-menu-panel();
+
+    .is-panel-menu-open & {
+      left: 0;
+    }
+
+    // Sub-menus dropdown panels
+    .menu-item--dropdown-toggle,
+    .menu-item--has-dropdown-toggle {
+      > .menu {
+        @include sticky-aside();
+        @include mobile-menu-panel();
+        height: calc(100% - #{$header-height-mobile});
+        top: auto;
+        transition: all 0.25s;
+
+        @include bp($bp-tablet) {
+          padding-top: $header-height-tablet;
+        }
+
+        background-color: var(--color-aside-bg);
+      }
+
+      &.menu-item--dropdown-open {
+        > .menu {
+          left: 0;
+        }
+      }
+    }
+  }
+
+  > * {
+    padding: $aside-h-padding;
+  }
+}
+
+.page-aside-header {
+  flex-shrink: 0;
+  height: $header-height-mobile;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  @include bp($bp-tablet) {
+    height: $header-height-tablet;
+  }
+
+  @include bp($bp-desktop) {
+    height: $header-height-desktop;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+.page-aside-body {
+  flex-grow: 1;
+  overflow-y: auto;
+  @include tools.h-padding(0);
+
+  @include bp($bp-desktop) {
+    @include tools.h-padding($gutter-half);
+    padding-top: 4.8rem;
+  }
+}
+
+// ASIDE CONTENT
+
+.logo-container {
+  display: flex;
+  min-height: 4rem; // Sidebar collapse button height
+  align-items: center;
+}

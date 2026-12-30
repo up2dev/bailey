@@ -1,0 +1,24 @@
+export default {
+  'fr': {
+    currency: {
+      style: 'currency', currency: 'EUR', notation: 'standard'
+    },
+    decimal: {
+      style: 'decimal', minimumFractionDigits: 2, maximumFractionDigits: 2
+    },
+    percent: {
+      style: 'percent', useGrouping: false
+    }
+  },
+  'en': {
+    currency: {
+      style: 'currency', currency: 'EUR', notation: 'standard'
+    },
+    decimal: {
+      style: 'decimal', minimumFractionDigits: 2, maximumFractionDigits: 2
+    },
+    percent: {
+      style: 'percent', useGrouping: false
+    }
+  },
+}

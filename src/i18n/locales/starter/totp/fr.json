@@ -1,0 +1,63 @@
+{
+  "totp": {
+    "methods": {
+      "totp": {
+        "label": "Application d'authentification",
+        "choose": "Utiliser une application d'authentification",
+        "setup": "Scannez ce code avec votre application, puis saisissez le code qu'elle affiche.",
+        "intro": "Saisissez le code affiché dans votre application d'authentification."
+      },
+      "email": {
+        "label": "Code par e-mail",
+        "choose": "Recevoir un code par e-mail",
+        "setup": "Un code vient de vous être envoyé par e-mail. Saisissez-le pour confirmer.",
+        "intro": "Un code vient de vous être envoyé par e-mail."
+      },
+      "recovery": {
+        "intro": "Saisissez l'un de vos codes de secours. Chaque code ne sert qu'une fois."
+      }
+    },
+    "views": {
+      "verify": {
+        "title": "Vérification en deux étapes",
+        "chooseMethod": "Comment souhaitez-vous confirmer votre identité ?",
+        "codeLabel": "Code de vérification",
+        "recoveryLabel": "Code de secours",
+        "validate": "Valider",
+        "invalidCode": "Code invalide ou expiré",
+        "resendCode": "Renvoyer le code",
+        "resendIn": "Renvoyer le code dans {seconds} s",
+        "changeMethod": "Choisir une autre méthode",
+        "useRecovery": "Utiliser un code de secours"
+      },
+      "enroll": {
+        "title": "Double authentification",
+        "introText": "Votre compte demande un second moyen de vérification. Choisissez-en un pour continuer.",
+        "manualSecret": "Ou saisissez cette clé à la main :"
+      },
+      "recovery": {
+        "title": "Codes de secours",
+        "intro": "Conservez ces codes en lieu sûr. Ils vous permettront de vous connecter si vous n'avez plus accès à votre second facteur.",
+        "once": "Ces codes ne seront plus jamais affichés.",
+        "copied": "Codes copiés",
+        "kept": "J'ai conservé mes codes",
+        "continue": "Continuer",
+        "remaining": "Codes restants",
+        "renew": "Générer de nouveaux codes",
+        "renewInfo": "Les anciens codes ne fonctionneront plus. Confirmez avec votre mot de passe."
+      },
+      "settings": {
+        "title": "Sécurité",
+        "status": "État",
+        "enabled": "Activée",
+        "disabled": "Non activée",
+        "activate": "Activer",
+        "deactivate": "Désactiver",
+        "methodActivated": "Méthode activée",
+        "methodDeactivated": "Méthode désactivée",
+        "confirmDeactivateTitle": "Désactiver cette méthode ?",
+        "confirmDeactivateText": "Vous ne pourrez plus l'utiliser pour confirmer votre identité à la connexion."
+      }
+    }
+  }
+}

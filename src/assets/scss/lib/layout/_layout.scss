@@ -1,0 +1,166 @@
+@use "/src/assets/scss/variables" as *;
+@use "/src/assets/scss/lib/layout/breakpoints" as *;
+@use "/src/assets/scss/lib/base/shadows";
+@use "/src/assets/scss/lib/base/tools";
+
+/*******************************************************************************
+ * LAYOUT
+ * Path: lib/layout/_layout.scss
+ ******************************************************************************/
+
+// BASE
+
+// Box model
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+// Full-height content
+
+html,
+body {
+  min-height: 100dvh;
+}
+
+// Prevent horizontal scrollbar
+
+body {
+  overflow-x: hidden;
+  // Prevents scrollbar reflowing
+  // (Note: not working if overflow hidden, ie. mobile menu or modals)
+  // See: https://css-tricks.com/scrollbar-reflowing/
+  scrollbar-gutter: stable both-edges;
+}
+
+// Responsive images
+
+img {
+  display: block;
+  // @include tools.h-margin(auto);
+  max-width: 100%;
+}
+
+// Hide inline SVG sprites
+
+#svg-sprites {
+  display: none;
+}
+
+
+// PAGE CONTENT
+
+.page-content-container {}
+
+
+// FORMS LAYOUT
+
+.form-section {
+  border-bottom: 1px solid var(--color-outline);
+  @include tools.v-padding($gutter);
+
+  &.form-section--no-separator {
+    border-bottom: none;
+  }
+}
+
+.form-section-title {
+  font-size: $font-size-biggest;
+  font-weight: $font-weight-fatty;
+  margin-top: - $gutter-eighth; // Hack: visually v-align title
+}
+
+.form-section-text {
+  margin-bottom: $gutter-half;
+  font-style: italic;
+  color: var(--color-form-section);
+}
+
+
+// TAGS
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $gutter-eighth;
+  align-items: flex-start;
+
+  &.tags--one-by-line {
+    flex-direction: column;
+    flex-wrap: nowrap;
+  }
+
+  &.filters-tags {
+    gap: $gutter-quarter;
+    align-items: center;
+  }
+}
+
+
+// BUTTON WITH MULTIPLE ACTIONS
+
+.btn-multiple-actions {
+  > .v-popper>.btn {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+
+  > .btn {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    position: relative;
+
+    &::after {
+      content: "";
+      display: block;
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 1px;
+      height: calc(100% - 2 * 0.4rem);
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+  }
+}
+
+// STYLEGUIDE STYLING
+
+.section.section--styleguide {
+  @include tools.v-padding($gutter-double);
+  // overflow: hidden;
+
+  h2:not(.heading-in-styleguide, .etch-content h2) {
+    color: var(--color-styleguide-h2);
+    border-bottom: 0.2rem solid var(--color-styleguide-h2);
+    margin-bottom: $gutter-double;
+    scroll-margin-top: calc(#{$header-height-desktop} + #{$gutter}); // Ancre visible sous l'en-tête fixe
+    font-size: $font-size-large;
+    font-weight: $font-weight-slim;
+    text-transform: uppercase;
+
+    > a {
+      // display: inline-block;
+      float: right;
+      color: var(--color-styleguide-h2-link);
+      font-size: $font-size-big;
+      font-weight: $font-weight-fatty;
+      opacity: 0.5;
+
+      &::before {
+        content: "[";
+      }
+
+      &::after {
+        content: "]";
+      }
+
+      @include tools.hocus() {
+        opacity: 1;
+      }
+    }
+  }
+}
+
