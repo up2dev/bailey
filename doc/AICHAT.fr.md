@@ -108,7 +108,11 @@ LiteLLM, laisser `api_base` vide. Pour une API compatible avec celle d'OpenAI :
 "LiteLLM": { "model": "openai/<modèle>", "api_base": "https://fournisseur.exemple.fr/v1", "api_key": "<clé>" }
 ```
 
-**4. Bailey.** Dans `.env`, `VITE_AGENT_ENABLED=true` et `VITE_AGENT_URL='http://localhost:8001/'`, puis relancer `make dev`.
+**4. Les consignes.** `profiles.default.llm.system_prompt` fixe le ton des réponses : phrases simples, dates en toutes lettres,
+pas de JSON ni de nom technique. Y ajouter le contexte du projet, en gardant `%language%`, remplacé par la langue de
+l'utilisateur.
+
+**5. Bailey.** Dans `.env`, `VITE_AGENT_ENABLED=true` et `VITE_AGENT_URL='http://localhost:8001/'`, puis relancer `make dev`.
 
 En production, remplacer les trois adresses par celles du projet, en HTTPS.
 

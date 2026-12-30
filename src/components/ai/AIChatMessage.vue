@@ -140,6 +140,10 @@ async function copy() {
   gap: $gutter-quarter;
 }
 
+.ai-chat-list .tag {
+  max-width: 100%;
+}
+
 .etch-content {
   max-width: 100%;
   overflow-x: auto;

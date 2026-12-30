@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 0.2.2
+
+### New features
+
+* [Doc] Consignes de l'agent Lumi (`system_prompt`) dans le guide du chat IA
+
+### Bug fixes
+
+* [AIChatMessage] Libellés des outils et des sources affichés en entier
+
 ## 0.2.1
 
 ### New features
