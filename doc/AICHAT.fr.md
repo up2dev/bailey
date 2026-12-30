@@ -55,20 +55,8 @@ VITE_AGENT_PROFILE='default'
 Lumi 1.6 ou plus récent. Chaque instance a sa configuration : le nom du service, son handler et ses adresses s'adaptent au
 projet. Voici celle d'une API Stronghold et de Bailey en local.
 
-**1. Le service.** Si `lib/services/strongholdapi.py` n'existe pas dans Lumi, créer `config/services/strongholdapi.py`. Le client
-HTTP fourni, `LumePackAPI`, convient à Stronghold, dont les réponses ont le même format :
-
-```python
-from lib.services.lumepackapi import LumePackAPI
-
-
-class StrongholdAPI(LumePackAPI):
-    pass
-```
-
-**2. La configuration.** Le Lumi d'origine ne démarre pas sans le dossier `config/pipelines`, même vide, ni le fichier de
-consignes `config/systemprompt.md` : les créer. Puis copier `config/config.default.json` vers
-`config/config.json`, et y remplacer ces clés :
+**1. La configuration.** Dans le dossier de Lumi, `make install` crée `config/config.json`, déjà réglé pour Stronghold et Bailey
+en local, avec un `jwt_secret` et un mot de passe administrateur aléatoires. Les clés à adapter au projet :
 
 ```json
 {
@@ -100,7 +88,7 @@ consignes `config/systemprompt.md` : les créer. Puis copier `config/config.defa
 | `services.stronghold.timeout` | En secondes, obligatoire |
 | `usage` | Limites du serveur. `-1` : illimité |
 
-**3. Le modèle.** Dans `profiles.default.llm.LiteLLM`, au format de [LiteLLM](https://docs.litellm.ai/docs/providers),
+**2. Le modèle.** Dans `profiles.default.llm.LiteLLM`, au format de [LiteLLM](https://docs.litellm.ai/docs/providers),
 `<fournisseur>/<modèle>`. Pour un fournisseur connu de
 LiteLLM, laisser `api_base` vide. Pour une API compatible avec celle d'OpenAI :
 
@@ -108,11 +96,11 @@ LiteLLM, laisser `api_base` vide. Pour une API compatible avec celle d'OpenAI :
 "LiteLLM": { "model": "openai/<modèle>", "api_base": "https://fournisseur.exemple.fr/v1", "api_key": "<clé>" }
 ```
 
-**4. Les consignes.** `profiles.default.llm.system_prompt` fixe le ton des réponses : phrases simples, dates en toutes lettres,
+**3. Les consignes.** `profiles.default.llm.system_prompt` fixe le ton des réponses : phrases simples, dates en toutes lettres,
 pas de JSON ni de nom technique. Y ajouter le contexte du projet, en gardant `%language%`, remplacé par la langue de
 l'utilisateur.
 
-**5. Bailey.** Dans `.env`, `VITE_AGENT_ENABLED=true` et `VITE_AGENT_URL='http://localhost:8001/'`, puis relancer `make dev`.
+**4. Bailey.** Dans `.env`, `VITE_AGENT_ENABLED=true` et `VITE_AGENT_URL='http://localhost:8001/'`, puis relancer `make dev`.
 
 En production, remplacer les trois adresses par celles du projet, en HTTPS.
 
@@ -121,6 +109,15 @@ En production, remplacer les trois adresses par celles du projet, en HTTPS.
 - Lumi vérifie le jeton de l'utilisateur avec `GET {url}/api/auth`. Les outils de l'agent utilisent ce même jeton : l'API
   applique les droits de l'utilisateur.
 - `config/config.json` contient des secrets : ne jamais le mettre dans git.
+
+### Avec le Lumi d'origine
+
+Le [Lumi d'origine](https://github.com/gerard-loic/lumi) n'a ni `make install` ni le handler `StrongholdAPI` :
+
+- Créer le dossier `config/pipelines`, même vide, et le fichier de consignes `config/systemprompt.md`, sans lesquels il ne
+  démarre pas.
+- Copier `config/config.default.json` vers `config/config.json`, et y remplacer les clés ci-dessus.
+- Dans `services.stronghold`, mettre `"handler": "LumePackAPI"` : les réponses de Stronghold ont le même format.
 - Avec Lumi 1.5, l'autorisation attendue est `{ token }`, sans nom de service : adapter `authorization` dans `AIChat.vue`.
 
 ## 4. Ce que voit l'utilisateur
