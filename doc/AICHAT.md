@@ -52,28 +52,72 @@ VITE_AGENT_PROFILE='default'
 
 ## 3. Configuring Lumi
 
-Lumi 1.6 or later. In its `config/config.json`, the main service checks the token of the user with the API:
+Lumi 1.6 or later. Each instance has its own configuration: the name of the service, its handler and its addresses are adapted
+to the project. Here is the one for a Stronghold API and Bailey, running locally.
+
+**1. The service.** If `lib/services/strongholdapi.py` does not exist in Lumi, create `config/services/strongholdapi.py`. The HTTP
+client provided, `LumePackAPI`, suits Stronghold, whose responses have the same format:
+
+```python
+from lib.services.lumepackapi import LumePackAPI
+
+
+class StrongholdAPI(LumePackAPI):
+    pass
+```
+
+**2. The configuration.** The original Lumi does not start without the `config/pipelines` folder, even empty, nor the
+instructions file `config/systemprompt.md`: create them. Then copy `config/config.default.json` to `config/config.json`, and
+replace these keys:
 
 ```json
 {
-  "app": { "url": "https://agent.example.com", "allowed_cors_ips": ["https://app.example.com"] },
-  "authentication": { "service": "stronghold", "session_duration": 28800 },
-  "services": {
-    "stronghold": { "handler": "LumePackAPI", "url": "https://api.example.com" }
+  "app": {
+    "url": "http://localhost:8001",
+    "allowed_cors_ips": ["http://localhost:5173"],
+    "admin_users": [{ "username": "admin", "password": "<password>" }]
   },
-  "usage": { "max_tokens_month": 5000000, "max_requests_month": -1 }
+  "authentication": {
+    "service": "stronghold",
+    "jwt_secret": "<32 characters or more>",
+    "session_duration": 28800
+  },
+  "services": {
+    "stronghold": { "handler": "StrongholdAPI", "url": "http://host.docker.internal:8000", "timeout": 10 }
+  },
+  "usage": { "max_tokens_month": 5000000, "max_requests_month": -1, "max_requests_minute": 10 }
 }
 ```
 
-Only the keys useful to the chat are shown, the rest is described in the README of Lumi.
+| Key | Content |
+|---|---|
+| `app.url` | Public address of Lumi. Without it, the files and the sources of the answers do not open |
+| `app.allowed_cors_ips` | Address of Bailey, without a final `/` |
+| `app.admin_users` | Accounts that administer Lumi (state, tools, documents, pipelines), unrelated to the users of the application. Password mandatory |
+| `authentication.jwt_secret` | Signs the sessions of the chat. Create it with `openssl rand -hex 32`, one value per instance. Changing it closes the open conversations |
+| `authentication.session_duration` | Duration of a conversation, in seconds |
+| `services.stronghold.url` | Address of the API, without `/api`. `host.docker.internal` is the host machine when Lumi runs in Docker. Without Docker: `http://localhost:8000` |
+| `services.stronghold.timeout` | In seconds, mandatory |
+| `usage` | Limits of the server. `-1`: unlimited |
 
-- The name `stronghold` must be the same in `authentication.service`, `services` and `VITE_AGENT_SERVICE`. It designates
-  the API that checks the token, not the front.
-- The `LumePackAPI` handler calls `GET {url}/api/auth` with the token of the user and accepts the session if the response is
-  a success. If the API does not have this route, write a service in `config/services` of Lumi.
-- `app.url` is the public address of Lumi: without it, the sources of the answers are not clickable.
+**3. The model.** In `profiles.default.llm.LiteLLM`, in the [LiteLLM](https://docs.litellm.ai/docs/providers) format,
+`<provider>/<model>`. For a provider known by LiteLLM, leave `api_base` empty. For an
+OpenAI-compatible API:
+
+```json
+"LiteLLM": { "model": "openai/<model>", "api_base": "https://provider.example.com/v1", "api_key": "<key>" }
+```
+
+**4. Bailey.** In `.env`, `VITE_AGENT_ENABLED=true` and `VITE_AGENT_URL='http://localhost:8001/'`, then restart `make dev`.
+
+In production, replace the three addresses with those of the project, over HTTPS.
+
+- The name of the service, here `stronghold`, is free, but must be the same in `authentication.service`, `services` and
+  `VITE_AGENT_SERVICE`. It designates the API that checks the token, not the front.
+- Lumi checks the token of the user with `GET {url}/api/auth`. The tools of the agent use this same token: the API applies the
+  access rights of the user.
+- `config/config.json` contains secrets: never put it in git.
 - With Lumi 1.5, the expected authorization is `{ token }`, without a service name: adapt `authorization` in `AIChat.vue`.
-- The tools of the agent use this same token: the API applies the access rights of the user.
 
 ## 4. What the user sees
 
