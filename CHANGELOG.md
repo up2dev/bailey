@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## 0.2.4
+
+### New features
+
+* [Doc] README de Hoist, Sieve et Parley en français, guide de Sieve en français, changelog de Hoist
+* [Doc] Logos de Hoist, Sieve et Parley
+
+### Bug fixes
+
+* [Doc] README et guides relus face au code : exemples complets, étapes manquantes, liens et valeurs par défaut corrigés
+* [Config] `VITE_AGENT_URL` sur le port 8001 de Lumi, titre et domaine au nom de Bailey
+
 ## 0.2.3
 
 ### New features

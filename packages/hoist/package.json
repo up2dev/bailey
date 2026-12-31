@@ -19,11 +19,12 @@
   "author": "up2dev",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/up2dev/hoist.git"
+    "url": "git+https://github.com/up2dev/bailey.git",
+    "directory": "packages/hoist"
   },
-  "homepage": "https://up2dev.github.io/hoist/",
+  "homepage": "https://github.com/up2dev/bailey/tree/main/packages/hoist#readme",
   "bugs": {
-    "url": "https://github.com/up2dev/hoist/issues"
+    "url": "https://github.com/up2dev/bailey/issues"
   },
   "type": "module",
   "exports": {
@@ -33,7 +34,7 @@
   },
   "files": [
     "src",
-    "GUIDE.md",
+    "assets",
     "CHANGELOG.md"
   ],
   "peerDependencies": {

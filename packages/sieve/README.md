@@ -1,35 +1,42 @@
-<img src="https://raw.githubusercontent.com/up2dev/sieve/main/demo/logo.svg" alt="Sieve logo" width="64">
+<img src="assets/logo.svg" alt="Sieve" width="64">
 
 # Sieve
 
-Data import wizard for Vue 3: the "Import your customers from Excel" screen. CSV, XLSX or pasted cells, column matching, validation, inline fixes, then batch submit through your own function.
+English | [Français](README.fr.md)
 
-[Try the online demo](https://up2dev.github.io/sieve/)
+Data import wizard for Vue 3: the "Import your customers from Excel" screen. CSV, XLSX or pasted cells, column
+matching, validation, inline fixes, then batch submit through your own function.
 
 This README summarizes the API. The [user guide](GUIDE.md) covers each use case with code examples.
 
 ## Features
 
-- CSV: separator and encoding detected (UTF-8, UTF-16, Windows-1252), quotes and line breaks in cells.
-- XLSX: sheet choice, dates, numbers, booleans and leading zeros (`00000` format) read as displayed.
+- CSV: separator (`;`, tab, `,` or `|`) and encoding (UTF-8, UTF-16 with BOM, otherwise Windows-1252) detected, quotes
+  and line breaks in cells.
+- XLSX: choice among the visible sheets; dates, times, numbers, booleans and leading zeros (`00000` format) are read.
 - Cells pasted from a spreadsheet with Ctrl+V.
-- Header row detected, and changeable.
+- Header row detected among the first 20 rows, and changeable.
 - One or several destination tables; their fields can be requested from your API once the table is chosen.
-- Columns matched to fields automatically (name, synonyms, accents ignored).
+- Columns matched to fields automatically (label, key or synonyms; case, accents and punctuation ignored).
 - Types: text, number, date, email, boolean, list; custom validation with a function.
-- Review table: errors per cell, inline fixes, error filter, row removal. Only visible rows are rendered.
+- Review table: errors per cell, inline fixes, error filter, row removal. Only the rows around the visible area are
+  rendered.
 - Batch submit through your function, with progress, cancellation, retry and final report.
-- Everything runs in the browser: Sieve sends nothing anywhere.
+- Files are read in the browser: Sieve sends nothing anywhere, only your `submit` function does.
 - Keyboard navigation, screen reader labels, French and English texts, dark theme.
-- No dependency other than Vue.
+- No runtime dependency other than Vue.
 
 ## Installation
 
+The package is not on npm yet. It is already installed in Bailey. For another project, copy the `packages/sieve`
+folder into it, then run:
+
 ```bash
-npm install @up2dev/sieve
+npm install ./packages/sieve
 ```
 
-The package ships as source (`.vue` components, `.scss` styles): the project must compile them, for example with Vite, `@vitejs/plugin-vue` and `sass`. Vue 3.5 or later is required.
+The package ships as source (`.vue` components, `.scss` styles): the project must compile them, for example with Vite,
+`@vitejs/plugin-vue` and `sass`. Vue 3.5 or later is required.
 
 Browsers: Chrome and Edge 103, Firefox 114, Safari 16.4 or later (`DecompressionStream`, module workers).
 
@@ -46,9 +53,14 @@ const fields = [
   { key: "since", label: "Customer since", type: "date" },
 ]
 
-// Sends a batch, returns the rejected rows
+// Sends a batch and returns the rejected rows
 async function submit(rows, { signal }) {
-  const response = await fetch("/api/customers/import", { method: "POST", body: JSON.stringify(rows), signal })
+  const response = await fetch("/api/customers/import", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify(rows),
+    signal,
+  })
   if (!response.ok) throw new Error(response.statusText)
   return (await response.json()).rejected // [{ index: 3, message: "Already exists" }]
 }
@@ -66,9 +78,9 @@ async function submit(rows, { signal }) {
 | `fields` | `Array` or `Function` | required | Expected fields, or `(target, { signal }) => fields`, which may return a promise |
 | `submit` | `Function` | required | `(rows, { signal, target }) => Promise<[{ index, message }]>`: sends a batch, returns its rejected rows (or nothing) |
 | `targets` | `Array` | `null` | Destination tables `[{ key, label }]`; `null` for a single destination, `[]` while they are unknown |
-| `v-model:target` | `String`, `Number` | | Key of the chosen table (optional) |
-| `batch-size` | `Number` | `500` | Rows per call to `submit` |
-| `locale` | `String` | `"fr"` | `fr` or `en`; also sets how ambiguous numbers are read |
+| `v-model:target` | `String`, `Number` | `undefined` | Key of the chosen table (optional) |
+| `batch-size` | `Number` | `500` | Rows per call to `submit`, greater than 0 |
+| `locale` | `String` | `"fr"` | Exactly `"fr"` or `"en"`: texts, and decimal separator of numbers |
 | `messages` | `Object` | `{}` | Text overrides, e.g. `{ source: { browse: "Pick a file" } }` (see `src/messages.js`) |
 
 ### Fields
@@ -81,27 +93,30 @@ async function submit(rows, { signal }) {
 | `type` | `text` (default), `number`, `date`, `email`, `boolean`, `list` |
 | `options` | Values of a `list`: `["A", "B"]` or `[{ value, label }]` |
 | `synonyms` | Other column names to recognize |
-| `decimal` | Decimal separator of a `number`, `","` or `"."` (default: depends on the locale) |
+| `decimal` | Decimal separator of a `number`, `","` or `"."` (default: `","` with `locale="fr"`, `"."` otherwise) |
 | `order` | `"dmy"` (default) or `"mdy"`, for dates such as 03/04/2025 |
-| `validate` | `(value, row) => true` or an error message |
+| `validate` | `(value, row) => true` or an error message; synchronous |
 
-### Event
+### Events
 
-`@done` receives `{ target, imported, rejected, ignored, unsent }`: `imported` and `unsent` are counts, `rejected` is `[{ number, message, values }]`, `ignored` (rows left with errors) is `[{ number, message }]`. `number` is the row number in the spreadsheet.
+| Event | Payload |
+| --- | --- |
+| `update:target` | Key of the table chosen by the user (`v-model:target`) |
+| `done` | `{ target, imported, rejected, ignored, unsent }`, when the import ends, is cancelled or is stopped |
+
+`imported` and `unsent` are counts. `rejected` is `[{ number, message, values }]`, `ignored` (rows left with errors) is
+`[{ number, message }]`. `number` is the row number in the spreadsheet. `target` is `undefined` if none was given.
+
+The package exports `Sieve`, `messages` (all the texts) and the stylesheet `@up2dev/sieve/style.scss`.
 
 ## Limits
 
-- `.xls` and password-protected files are not supported.
-- XLSX custom formats are not applied to numbers, except dates, times and leading zeros. A phone number stored as a number loses its first zero.
-- For formulas, the last value calculated by the spreadsheet is read.
-
-## Development
-
-```bash
-npm install
-npm test
-npm run demo
-```
+- `.xls`, `.xlsb`, `.ods` and password-protected files are not supported.
+- XLSX number formats are not applied, except dates, times, durations and leading zeros: `12%` is read as `0.12`,
+  and currency symbols are not kept. A phone number stored as a number has already lost its first zero.
+- For formulas, the value saved in the file by the spreadsheet is read. Without a saved value, the cell is empty.
+- The whole file is loaded in memory; Sieve sets no limit on its size or number of rows.
+- In lists and column names, punctuation is ignored: two options such as `A+` and `A-` cannot be told apart.
 
 ## License
 

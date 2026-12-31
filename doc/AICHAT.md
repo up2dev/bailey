@@ -53,7 +53,8 @@ VITE_AGENT_PROFILE='default'
 ## 3. Configuring Lumi
 
 Lumi 1.6 or later. Each instance has its own configuration: the name of the service, its handler and its addresses are adapted
-to the project. Here is the one for a Stronghold API and Bailey, running locally.
+to the project. The steps below are those of the Stronghold version of Lumi (2.0, based on Lumi 1.6.6), for a Stronghold API
+and Bailey running locally. Without access to this version, follow [With the original Lumi](#with-the-original-lumi).
 
 **1. The configuration.** In the folder of Lumi, `make install` creates `config/config.json`, already set for Stronghold and
 Bailey running locally, with a random `jwt_secret` and administrator password. The keys to adapt to the project:
@@ -88,9 +89,9 @@ Bailey running locally, with a random `jwt_secret` and administrator password. T
 | `services.stronghold.timeout` | In seconds, mandatory |
 | `usage` | Limits of the server. `-1`: unlimited |
 
-**2. The model.** In `profiles.default.llm.LiteLLM`, in the [LiteLLM](https://docs.litellm.ai/docs/providers) format,
-`<provider>/<model>`. For a provider known by LiteLLM, leave `api_base` empty. For an
-OpenAI-compatible API:
+**2. The model.** In `profiles.default.llm.LiteLLM`, `model` follows the [LiteLLM](https://docs.litellm.ai/docs/providers)
+format, `<provider>/<model>`, with the key of the provider in `api_key`. For a provider known by LiteLLM, leave `api_base`
+empty. For an OpenAI-compatible API:
 
 ```json
 "LiteLLM": { "model": "openai/<model>", "api_base": "https://provider.example.com/v1", "api_key": "<key>" }
@@ -100,7 +101,10 @@ OpenAI-compatible API:
 out, no JSON or technical names. Add the context of the project to it, keeping `%language%`, replaced by the language of the
 user.
 
-**4. Bailey.** In `.env`, `VITE_AGENT_ENABLED=true` and `VITE_AGENT_URL='http://localhost:8001/'`, then restart `make dev`.
+**4. Starting Lumi.** In its folder, `make up`, then `make logs` until `Application startup complete`. After a later change
+of `config/config.json`: `docker restart lumi`.
+
+**5. Bailey.** In `.env`, `VITE_AGENT_ENABLED=true` and `VITE_AGENT_URL='http://localhost:8001/'`, then restart `make dev`.
 
 In production, replace the three addresses with those of the project, over HTTPS.
 
@@ -108,6 +112,8 @@ In production, replace the three addresses with those of the project, over HTTPS
   `VITE_AGENT_SERVICE`. It designates the API that checks the token, not the front.
 - Lumi checks the token of the user with `GET {url}/api/auth`. The tools of the agent use this same token: the API applies the
   access rights of the user.
+- The default tools (dates, Excel and PDF files) do not read the API. Tools that query it are to be added to Lumi, in
+  `config/tools`.
 - `config/config.json` contains secrets: never put it in git.
 
 ### With the original Lumi
@@ -115,8 +121,11 @@ In production, replace the three addresses with those of the project, over HTTPS
 The [original Lumi](https://github.com/gerard-loic/lumi) has neither `make install` nor the `StrongholdAPI` handler:
 
 - Create the `config/pipelines` folder, even empty, and the instructions file `config/systemprompt.md`, without which it does
-  not start.
-- Copy `config/config.default.json` to `config/config.json`, and replace the keys above.
+  not start. The instructions are written in this file: it takes precedence over `system_prompt`.
+- Copy `config/config.default.json` to `config/config.json`, and replace the keys above. Remove its example services, and the
+  RAG collection `demo` with the `rag` key of the profile, unless a document base is wanted.
+- Start it as its README describes (`uvicorn`, port 8001), with `services.stronghold.url` set to `http://localhost:8000`. Its
+  `docker-compose.yml` requires a `docker/.env` file and a Traefik network, which it does not provide.
 - In `services.stronghold`, set `"handler": "LumePackAPI"`: the responses of Stronghold have the same format.
 - With Lumi 1.5, the expected authorization is `{ token }`, without a service name: adapt `authorization` in `AIChat.vue`.
 
@@ -126,16 +135,18 @@ The [original Lumi](https://github.com/gerard-loic/lumi) has neither `make insta
 |---|---|
 | `token` | Answer as it is written, in Markdown cleaned by Etch |
 | `thinking`, `tool_call` | "Thinking", then a tag per tool: running, done or failed |
-| `confirmation` | Question and buttons: the agent waits for the answer |
+| `confirmation` | Question and buttons: the agent waits for the answer, 120 seconds at most |
+| `confirmation_refused` | "Action cancelled" |
 | `file` | Download button |
 | `url` | Button to the page, if the address is in `http(s)` |
 | `rag` | Sources of the answer, with the pages |
 | `followup` | Questions suggested under the answer |
 | `error` | Alert and message of the agent |
 
-Enter sends the message, Shift+Enter adds a line.
+Enter sends the message, Shift+Enter adds a line. A finished answer can be copied.
 
-An attachment is sent when added and applies to the whole conversation: Lumi does not allow removing it. The formats, the
+An attachment is sent when added and applies to the whole conversation: Lumi does not allow removing it, even if it is removed
+from the list. "New conversation" starts again without it. The formats, the
 size and the number come from the profile (`attachments`). The paperclip is hidden if the profile refuses them.
 
 ## 5. Session and conversation
@@ -143,11 +154,14 @@ size and the number come from the profile (`attachments`). The paperclip is hidd
 1. When the panel is first opened, the token of the application is refreshed then sent to Lumi, which opens a session.
 2. Without activity, Lumi closes the connection (5 minutes by default). The next message restores it, and the agent
    remembers the last messages (`memory_messages` of the profile).
-3. When the page is reloaded, the conversation is displayed again and the session resumed.
+3. When the page is reloaded, the conversation is displayed again and the session resumed. An answer then being written is
+   marked as interrupted, and its text is lost.
 4. When the session has expired (`session_duration`), the conversation stays readable and a new one is offered.
 
 The conversation is kept in the `sessionStorage`, so per tab and until it is closed: on a shared computer, nothing remains
 on the machine. The `auth` store clears it at login and logout. There is no history of the previous conversations.
+
+The session keeps the language of the interface at the time it was opened: after a change, start a new conversation.
 
 ## 6. Usage gauge
 
@@ -158,7 +172,7 @@ The quota is that of the Lumi server, all users and profiles together. For a gau
 
 ## 7. Changing the interface
 
-All the state comes from `useParley` and is used like any `ref`:
+All the state comes from `useParley`. In `AIChat.vue`, `chat` is the object it returns, and its values are `ref`s:
 
 ```js
 const { messages, status, usage, isBusy } = chat
@@ -228,8 +242,23 @@ export function createApiAgent({ url, getToken }) {
 }
 ```
 
-In `AIChat.vue`, replace `createLumi({ ... })` with `createApiAgent({ ... })`. `confirm`, `upload` and `download` are only
-needed if the agent asks for confirmations, accepts attachments or produces files.
+The route of the API is to be written. In `AIChat.vue`, replace the call of `useParley`, and remove the import of
+`createLumi`:
+
+```js
+import { createApiAgent } from "@/helpers/agent.helper"
+
+const chat = useParley(
+  createApiAgent({
+    url: `${import.meta.env.VITE_APP_ROOT_API}chat`, // route of the API, to be written
+    getToken: () => JSON.parse(Cookies.get(import.meta.env.VITE_COOKIES_NAME)).token,
+  }),
+  { storageKey: "ai-chat" },
+)
+```
+
+`confirm`, `upload` and `download` are only needed if the agent asks for confirmations, accepts attachments or produces
+files.
 
 ## 9. Troubleshooting
 
@@ -239,5 +268,6 @@ needed if the agent asks for confirmations, accepts attachments or produces file
 | "The assistant is unavailable", `Failed to fetch` | Lumi stopped, wrong `VITE_AGENT_URL`, or origin missing from `allowed_cors_ips` |
 | "The assistant is unavailable" after a `403` | `VITE_AGENT_SERVICE` different from `authentication.service`, token refused by the API, or Lumi before 1.6 |
 | `WebSocket connection refused` | Proxy that blocks WebSockets, or same conversation open in a duplicated tab |
+| "The assistant is unavailable" with a message about the language | Language of the interface missing from `languages` of the profile |
 | "The session has expired" too early | `session_duration` too short, or Lumi restarted |
 | No gauge | No monthly quota in `usage` |

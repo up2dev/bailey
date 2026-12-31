@@ -20,11 +20,12 @@
   "author": "up2dev",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/up2dev/sieve.git"
+    "url": "git+https://github.com/up2dev/bailey.git",
+    "directory": "packages/sieve"
   },
-  "homepage": "https://up2dev.github.io/sieve/",
+  "homepage": "https://github.com/up2dev/bailey/tree/main/packages/sieve#readme",
   "bugs": {
-    "url": "https://github.com/up2dev/sieve/issues"
+    "url": "https://github.com/up2dev/bailey/issues"
   },
   "type": "module",
   "exports": {
@@ -34,7 +35,9 @@
   },
   "files": [
     "src",
+    "assets",
     "GUIDE.md",
+    "GUIDE.fr.md",
     "CHANGELOG.md"
   ],
   "peerDependencies": {

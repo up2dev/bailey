@@ -31,7 +31,7 @@ Un panneau de discussion avec un agent IA, ouvert depuis l'en-tête. Il est dés
   navigateur.
 - **Le lien avec Lumi tient dans un connecteur.** Changer d'agent ne touche ni l'interface, ni l'état.
 
-`package.json` déclare Parley avec `file:packages/parley`, comme Hoist et Sieve. Une fois le package publié :
+`package.json` déclare Parley avec `file:packages/parley`, comme Hoist et Sieve. Une fois le paquet publié :
 `npm install @up2dev/parley@latest`, puis supprimer `packages/parley`.
 
 ## 2. Activer le chat
@@ -53,7 +53,8 @@ VITE_AGENT_PROFILE='default'
 ## 3. Configurer Lumi
 
 Lumi 1.6 ou plus récent. Chaque instance a sa configuration : le nom du service, son handler et ses adresses s'adaptent au
-projet. Voici celle d'une API Stronghold et de Bailey en local.
+projet. Les étapes ci-dessous sont celles de la version Stronghold de Lumi (2.0, basée sur Lumi 1.6.6), pour une API
+Stronghold et Bailey en local. Sans accès à cette version, suivre [Avec le Lumi d'origine](#avec-le-lumi-dorigine).
 
 **1. La configuration.** Dans le dossier de Lumi, `make install` crée `config/config.json`, déjà réglé pour Stronghold et Bailey
 en local, avec un `jwt_secret` et un mot de passe administrateur aléatoires. Les clés à adapter au projet :
@@ -88,9 +89,9 @@ en local, avec un `jwt_secret` et un mot de passe administrateur aléatoires. Le
 | `services.stronghold.timeout` | En secondes, obligatoire |
 | `usage` | Limites du serveur. `-1` : illimité |
 
-**2. Le modèle.** Dans `profiles.default.llm.LiteLLM`, au format de [LiteLLM](https://docs.litellm.ai/docs/providers),
-`<fournisseur>/<modèle>`. Pour un fournisseur connu de
-LiteLLM, laisser `api_base` vide. Pour une API compatible avec celle d'OpenAI :
+**2. Le modèle.** Dans `profiles.default.llm.LiteLLM`, `model` suit le format de [LiteLLM](https://docs.litellm.ai/docs/providers),
+`<fournisseur>/<modèle>`, avec la clé du fournisseur dans `api_key`. Pour un fournisseur connu de LiteLLM, laisser `api_base`
+vide. Pour une API compatible avec celle d'OpenAI :
 
 ```json
 "LiteLLM": { "model": "openai/<modèle>", "api_base": "https://fournisseur.exemple.fr/v1", "api_key": "<clé>" }
@@ -100,7 +101,10 @@ LiteLLM, laisser `api_base` vide. Pour une API compatible avec celle d'OpenAI :
 pas de JSON ni de nom technique. Y ajouter le contexte du projet, en gardant `%language%`, remplacé par la langue de
 l'utilisateur.
 
-**4. Bailey.** Dans `.env`, `VITE_AGENT_ENABLED=true` et `VITE_AGENT_URL='http://localhost:8001/'`, puis relancer `make dev`.
+**4. Démarrer Lumi.** Dans son dossier, `make up`, puis `make logs` jusqu'à `Application startup complete`. Après une
+modification ultérieure de `config/config.json` : `docker restart lumi`.
+
+**5. Bailey.** Dans `.env`, `VITE_AGENT_ENABLED=true` et `VITE_AGENT_URL='http://localhost:8001/'`, puis relancer `make dev`.
 
 En production, remplacer les trois adresses par celles du projet, en HTTPS.
 
@@ -108,6 +112,8 @@ En production, remplacer les trois adresses par celles du projet, en HTTPS.
   `VITE_AGENT_SERVICE`. Il désigne l'API qui vérifie le jeton, pas le front.
 - Lumi vérifie le jeton de l'utilisateur avec `GET {url}/api/auth`. Les outils de l'agent utilisent ce même jeton : l'API
   applique les droits de l'utilisateur.
+- Les outils par défaut (dates, fichiers Excel et PDF) ne lisent pas l'API. Les outils qui l'interrogent sont à ajouter à
+  Lumi, dans `config/tools`.
 - `config/config.json` contient des secrets : ne jamais le mettre dans git.
 
 ### Avec le Lumi d'origine
@@ -115,8 +121,11 @@ En production, remplacer les trois adresses par celles du projet, en HTTPS.
 Le [Lumi d'origine](https://github.com/gerard-loic/lumi) n'a ni `make install` ni le handler `StrongholdAPI` :
 
 - Créer le dossier `config/pipelines`, même vide, et le fichier de consignes `config/systemprompt.md`, sans lesquels il ne
-  démarre pas.
-- Copier `config/config.default.json` vers `config/config.json`, et y remplacer les clés ci-dessus.
+  démarre pas. Les consignes s'écrivent dans ce fichier : il l'emporte sur `system_prompt`.
+- Copier `config/config.default.json` vers `config/config.json`, et y remplacer les clés ci-dessus. Retirer ses services
+  d'exemple, ainsi que la collection RAG `demo` et la clé `rag` du profil, sauf si une base documentaire est voulue.
+- Le démarrer comme l'indique son README (`uvicorn`, port 8001), avec `services.stronghold.url` à `http://localhost:8000`. Son
+  `docker-compose.yml` demande un fichier `docker/.env` et un réseau Traefik, qu'il ne fournit pas.
 - Dans `services.stronghold`, mettre `"handler": "LumePackAPI"` : les réponses de Stronghold ont le même format.
 - Avec Lumi 1.5, l'autorisation attendue est `{ token }`, sans nom de service : adapter `authorization` dans `AIChat.vue`.
 
@@ -126,16 +135,18 @@ Le [Lumi d'origine](https://github.com/gerard-loic/lumi) n'a ni `make install` n
 |---|---|
 | `token` | Réponse au fil de l'eau, en Markdown nettoyé par Etch |
 | `thinking`, `tool_call` | « Réflexion en cours », puis un tag par outil : en cours, terminé ou en erreur |
-| `confirmation` | Question et boutons : l'agent attend la réponse |
+| `confirmation` | Question et boutons : l'agent attend la réponse, 120 secondes au plus |
+| `confirmation_refused` | « Action annulée » |
 | `file` | Bouton de téléchargement |
 | `url` | Bouton vers la page, si l'adresse est en `http(s)` |
 | `rag` | Sources de la réponse, avec les pages |
 | `followup` | Questions proposées sous la réponse |
 | `error` | Alerte et message de l'agent |
 
-Entrée envoie le message, Maj+Entrée passe à la ligne.
+Entrée envoie le message, Maj+Entrée passe à la ligne. Une réponse terminée peut être copiée.
 
-Une pièce jointe est envoyée à l'ajout et vaut pour toute la conversation : Lumi ne permet pas de la retirer. Les formats,
+Une pièce jointe est envoyée à l'ajout et vaut pour toute la conversation : Lumi ne permet pas de la retirer, même si elle est
+retirée de la liste. « Nouvelle conversation » repart sans elle. Les formats,
 la taille et le nombre viennent du profil (`attachments`). Le trombone est masqué si le profil les refuse.
 
 ## 5. Session et conversation
@@ -143,12 +154,15 @@ la taille et le nombre viennent du profil (`attachments`). Le trombone est masqu
 1. À la première ouverture du panneau, le jeton de l'application est rafraîchi puis envoyé à Lumi, qui ouvre une session.
 2. Sans activité, Lumi coupe la connexion (5 minutes par défaut). Le message suivant la rétablit, l'agent se souvient des
    derniers messages (`memory_messages` du profil).
-3. Au rechargement de la page, la conversation est réaffichée et la session reprise.
+3. Au rechargement de la page, la conversation est réaffichée et la session reprise. Une réponse alors en cours d'écriture est
+   signalée comme interrompue, et son texte est perdu.
 4. Quand la session a expiré (`session_duration`), la conversation reste lisible et une nouvelle est proposée.
 
 La conversation est gardée dans le `sessionStorage`, donc par onglet et jusqu'à sa fermeture : sur un poste partagé, rien ne
 reste sur la machine. Le store `auth` l'efface à la connexion et à la déconnexion. Il n'y a pas d'historique des anciennes
 conversations.
+
+La session garde la langue qu'avait l'interface à son ouverture : après un changement, démarrer une nouvelle conversation.
 
 ## 6. Jauge de consommation
 
@@ -160,7 +174,7 @@ société.
 
 ## 7. Modifier l'interface
 
-Tout l'état vient de `useParley` et s'utilise comme n'importe quel `ref` :
+Tout l'état vient de `useParley`. Dans `AIChat.vue`, `chat` est l'objet qu'il renvoie, et ses valeurs sont des `ref` :
 
 ```js
 const { messages, status, usage, isBusy } = chat
@@ -169,7 +183,7 @@ await chat.send("Bonjour") // false si le message n'est pas parti
 await chat.reset() // nouvelle conversation
 ```
 
-La liste complète est dans le [README de Parley](../packages/parley/README.md). Les textes sont dans la clé `aiChat` de
+La liste complète est dans le [README de Parley](../packages/parley/README.fr.md). Les textes sont dans la clé `aiChat` de
 `i18n/locales/components`.
 
 Le contenu d'une réponse n'est pas sûr, il peut reprendre un document. Garder `renderMarkdown` (Etch) pour le texte et
@@ -230,8 +244,22 @@ export function createApiAgent({ url, getToken }) {
 }
 ```
 
-Dans `AIChat.vue`, remplacer `createLumi({ ... })` par `createApiAgent({ ... })`. `confirm`, `upload` et `download` ne sont
-à écrire que si l'agent demande des confirmations, accepte des pièces jointes ou produit des fichiers.
+La route de l'API est à écrire. Dans `AIChat.vue`, remplacer l'appel de `useParley`, et retirer l'import de `createLumi` :
+
+```js
+import { createApiAgent } from "@/helpers/agent.helper"
+
+const chat = useParley(
+  createApiAgent({
+    url: `${import.meta.env.VITE_APP_ROOT_API}chat`, // route de l'API, à écrire
+    getToken: () => JSON.parse(Cookies.get(import.meta.env.VITE_COOKIES_NAME)).token,
+  }),
+  { storageKey: "ai-chat" },
+)
+```
+
+`confirm`, `upload` et `download` ne sont à écrire que si l'agent demande des confirmations, accepte des pièces jointes ou
+produit des fichiers.
 
 ## 9. En cas de problème
 
@@ -241,5 +269,6 @@ Dans `AIChat.vue`, remplacer `createLumi({ ... })` par `createApiAgent({ ... })`
 | « L'assistant est indisponible », `Failed to fetch` | Lumi arrêté, mauvaise `VITE_AGENT_URL`, ou origine absente de `allowed_cors_ips` |
 | « L'assistant est indisponible » après un refus `403` | `VITE_AGENT_SERVICE` différent de `authentication.service`, jeton refusé par l'API, ou Lumi antérieur à 1.6 |
 | `WebSocket connection refused` | Proxy qui ne laisse pas passer les WebSockets, ou même conversation ouverte dans un onglet dupliqué |
+| « L'assistant est indisponible » avec un message sur la langue | Langue de l'interface absente de `languages` du profil |
 | « La session a expiré » trop tôt | `session_duration` trop court, ou Lumi redémarré |
 | Pas de jauge | Aucun quota mensuel dans `usage` |

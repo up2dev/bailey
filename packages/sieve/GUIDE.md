@@ -1,5 +1,7 @@
 # User guide
 
+English | [Français](GUIDE.fr.md)
+
 - [Several tables, fields from an API](#several-tables-fields-from-an-api)
 - [Submitting rows](#submitting-rows)
 - [Values and validation](#values-and-validation)
@@ -10,12 +12,15 @@
 
 ## Several tables, fields from an API
 
-Sieve knows nothing about your tables. Give it the ones the signed-in user may import into, and a function that returns the fields of the chosen one:
+Sieve knows nothing about your tables. Give it the ones the signed-in user may import into, and a function that returns
+the fields of the chosen one:
 
 ```vue
 <script setup>
 import { ref } from "vue"
 import { Sieve } from "@up2dev/sieve"
+import "@up2dev/sieve/style.scss"
+// Your HTTP helper: returns the response data, rejects on network and HTTP errors
 import { api } from "./api.js"
 
 // Empty until the user is signed in: nothing can be imported
@@ -31,7 +36,8 @@ const submit = (rows, { signal, target }) => api.post(`/tables/${target}/import`
 </template>
 ```
 
-`fields` is called once a file is read and a table is chosen, never before. If it fails, for example because the session has expired, the error is displayed with a "Try again" button.
+`fields` is called once a file is read and a table is chosen, never before. The result is kept until another table is
+chosen. If the call fails, for example because the session has expired, the error is displayed with a "Try again" button.
 
 The table can be set in advance with `target="customers"`, or followed with `v-model:target`.
 
@@ -65,10 +71,16 @@ async function loadFields(target) {
 
 - Empty cells are `null`. Fields without a matching column are absent.
 - Rows with errors are never sent. The button tells how many are ignored, and they are listed in the report.
-- Return `[{ index, message }]` for the rows your server rejects, `index` being the position in the batch. Return nothing if all are accepted.
-- If `submit` throws, the import is paused: the user can retry the same batch or stop. As a batch may have been received before the failure, make your endpoint safe to call twice, for example with a unique key.
-- The promise must always settle, network failures included: Sieve waits for it. Check that your HTTP helper rejects on network and HTTP errors, otherwise a lost batch would block the import or count as imported.
-- On cancellation, `signal` is aborted and no other batch is sent. Pass it to `fetch` to interrupt the current one. An interrupted batch is counted as not confirmed.
+- Return `[{ index, message }]` for the rows your server rejects, `index` being the position in the batch. Return nothing
+  if all are accepted. Any other non-empty value, such as an object, pauses the import.
+- If `submit` throws, the import is paused: the user can retry the same batch or stop. As a batch may have been received
+  before the failure, make your endpoint safe to call twice, for example with a unique key.
+- The promise must always settle, network failures included: Sieve waits for it. Check that your HTTP helper rejects on
+  network and HTTP errors, otherwise a lost batch would block the import or count as imported.
+- On cancellation, `signal` is aborted and no other batch is sent. Pass it to `fetch` to interrupt the current one: if
+  `submit` then throws, the batch is counted as not confirmed. If `submit` still returns, the batch is counted as sent.
+  Batches already sent are not undone.
+- Removing the component from the page also aborts `signal`, and `done` is not emitted.
 
 Always validate the data on the server too.
 
@@ -77,15 +89,23 @@ Always validate the data on the server too.
 | Type | Accepted | Submitted |
 | --- | --- | --- |
 | `text` | anything | trimmed text |
-| `number` | `1234.56`, `1 234,56 €`, `1.234,56`, `1,234.56`, `1.2E+05` | number |
-| `date` | `03/04/2025`, `3.4.25`, `2025-04-03`, spreadsheet dates, time ignored | `"2025-04-03"` |
+| `number` | `1234.56`, `1 234,56 €`, `1.234,56`, `$1,234.56`, `1'234.50`, `1.2E+05` | number |
+| `date` | `03/04/2025`, `3.4.25`, `3-4-2025`, `3 4 2025`, `2025-04-03`, spreadsheet dates | `"2025-04-03"` |
 | `email` | `name@domain.tld` | text |
-| `boolean` | yes / no, oui / non, true / false, vrai / faux, 1 / 0, x | `true` or `false` |
-| `list` | a label or value, case and accents ignored | the option value |
+| `boolean` | yes, no, y, n, oui, non, o, true, false, vrai, faux, 1, 0, x (means yes) | `true` or `false` |
+| `list` | a label or value; case, accents and punctuation ignored | the option value |
 
-`1,234` is ambiguous: it is 1.234 in French and 1234 in English. Set `decimal` on the field if the locale does not match the files. In the same way, 03/04/2025 is read as April 3 unless the field has `order: "mdy"`.
+- Numbers: the accepted currency symbols are `€`, `$` and `£`. Percentages, negative numbers in parentheses and
+  currency codes such as `CHF` are rejected.
+- `1,234` is ambiguous: it is 1.234 with `locale="fr"` and 1234 with `locale="en"`. `1.234` is read as 1.234 in both.
+  Set `decimal` on the field if this does not match the files: with `decimal: ","`, `1.234` is 1234.
+- Dates: 03/04/2025 is read as April 3 unless the field has `order: "mdy"`. A time is ignored. Two-digit years from 00
+  to 29 give 2000 to 2029, the others 1930 to 1999. Month names are not accepted.
+- Formula errors such as `#N/A` or `#REF!` are invalid for every type.
+- In a `text` field, an XLSX number is submitted with a decimal point (`"12.5"`), whatever the locale.
 
-`validate` receives the converted value and the whole converted row. It must be synchronous, and is not called on empty cells:
+`validate` receives the converted value and the whole converted row. It returns `true`, or an error message (`false`
+shows "Invalid value"). It must be synchronous and must not throw. It is not called on empty or invalid cells:
 
 ```js
 { key: "end", label: "End", type: "date", validate: (value, row) => !row.start || value >= row.start || "Before the start" }
@@ -93,7 +113,8 @@ Always validate the data on the server too.
 
 ## Wrapping Sieve in your application
 
-A wrapper sets the locale and colors once. Other props and events go through:
+A wrapper sets the locale and colors once. Other props and events go through. This example assumes vue-i18n, which
+provides `$i18n`:
 
 ```vue
 <script setup>
@@ -112,11 +133,24 @@ import "@up2dev/sieve/style.scss"
 </style>
 ```
 
+In Bailey, this wrapper already exists: `src/components/form/DataImport.vue`.
+
 ## Styles and dark theme
 
-CSS variables: `--sieve-accent`, `--sieve-accent-text`, `--sieve-background`, `--sieve-surface`, `--sieve-border`, `--sieve-muted`, `--sieve-error`, `--sieve-error-background`, `--sieve-radius`, `--sieve-rows-height` (height of the review table).
+| CSS variable | SCSS variable | Light | Dark (`$dark-` variable) |
+| --- | --- | --- | --- |
+| `--sieve-accent` | `$accent` | `#1d4ed8` | `#93c5fd` |
+| `--sieve-accent-text` | `$accent-text` | `#fff` | `#111827` |
+| `--sieve-background` | `$background` | `#fff` | `#111827` |
+| `--sieve-surface` | `$surface` | `#f3f4f6` | `#1f2937` |
+| `--sieve-border` | `$border` | `#8b929e` | `#7b8494` |
+| `--sieve-muted` | `$muted` | `#4b5563` | `#b6bdc9` |
+| `--sieve-error` | `$error` | `#b91c1c` | `#fca5a5` |
+| `--sieve-error-background` | `$error-background` | `#fee2e2` | `#521b1b` |
+| `--sieve-radius` | `$radius` | `4px` | same |
+| `--sieve-rows-height` (maximum height of the review table) | `$rows-height` | `28em` | same |
 
-The same values exist as SCSS variables, with `$dark-` variants for the dark colors:
+To change the SCSS variables, load the stylesheet from a global SCSS file, instead of the JavaScript import:
 
 ```scss
 @use "@up2dev/sieve/style.scss" with (
@@ -125,19 +159,35 @@ The same values exist as SCSS variables, with `$dark-` variants for the dark col
 );
 ```
 
-The dark theme applies with the `sieve-dark` class on the component or any ancestor, such as `html`.
+The dark theme applies with the `sieve-dark` class on the component or any ancestor, such as `html`. A CSS variable set
+on the component itself, as in the wrapper above, applies in both themes. Bailey does not use `sieve-dark`:
+`DataImport` maps the variables to the colors of the application theme.
 
 ## Texts
 
-Override any text of `src/messages.js`, group by group. `{0}` and `{1}` are replaced by values:
+Override any text of `src/messages.js`, group by group (`title` is a single text). `{0}` and `{1}` are replaced by
+values:
 
 ```vue
 <Sieve :messages="{ mapping: { target: 'Table' }, review: { rows: '{0} rows' } }" />
 ```
 
+The `boolean` texts (`Yes`, `No`) are also read back when chosen in the review table: replace them only with words that
+the `boolean` type accepts.
+
 ## Help for end users
 
-1. **File**: drop or choose a file, or copy cells in the spreadsheet and press Ctrl+V.
-2. **Columns**: choose the table, check the header row, and the field of each column. Choose "Ignore" for the columns you do not need.
-3. **Review**: cells in red have an error, explained below the table. Type the right value in the cell. Enter and the up and down arrows move between rows.
-4. **Import**: keep the page open until the report is displayed. It lists the rows that were not imported, with their number in the file.
+The names between quotes are those of the English texts.
+
+1. **File**: drop a CSV or XLSX file, use "Choose a file", or copy cells in the spreadsheet and press Ctrl+V.
+2. **Columns**: if asked, choose the table ("Import into") and the sheet ("Sheet"). Check "Header row", or choose "None"
+   if the file has no headers. For each column, choose its "Field", or "Ignore". Fields marked `*` are required. Then
+   use "Review data". "Change file" goes back to the first step.
+3. **Review**: cells in red have an error; select a cell to read it below the table. Type or choose the right value.
+   Enter and the up and down arrows move between rows in typed cells. "Show only rows with errors" filters the table,
+   and the × button removes a row. "Change columns" goes back and keeps the fixes; changing the file or sheet loses
+   them. Then use "Import": the button shows how many rows are sent and how many are ignored.
+4. **Import**: keep the page open until "Import complete" or "Import interrupted" is displayed. "Cancel import" stops
+   the sending; rows already imported stay imported. If "Import paused" appears, use "Retry this batch" or
+   "Stop import". The report lists the rejected rows and the rows ignored because of errors, with their number in the
+   file (200 at most per list). Rows not sent or not confirmed are only counted. "New import" starts again.

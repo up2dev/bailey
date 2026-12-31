@@ -15,6 +15,7 @@ Full example: `src/views/user/UserListView.vue`.
 - [Selection and bulk actions](#selection-and-bulk-actions)
 - [Reordering by drag and drop](#reordering-by-drag-and-drop)
 - [Reloading the list](#reloading-the-list)
+- [Tabs](#tabs)
 - [Reference](#reference)
 
 ## Example
@@ -39,12 +40,12 @@ const headers = {
 }
 
 const list = useList(headers)
-await list.apiWrapper("article", { with: ["category"] })
+await list.apiWrapper("articles", { with: ["category"] })
 </script>
 
 <template>
   <teleport defer to="#teleport-content-header-title-text">
-    {{ $t("article.router.list.title") }} <span class="title-counter">{{ list.meta?.value.count_over }}</span>
+    {{ $t("article.router.list.title") }} <span class="title-counter">{{ list.meta.value?.count_over }}</span>
   </teleport>
 
   <List
@@ -63,12 +64,13 @@ await list.apiWrapper("article", { with: ["category"] })
     </template>
   </List>
 
-  <DeleteModal endpoint="article" :data="deleteModalData" :to="{ name: 'article_list' }" />
+  <DeleteModal endpoint="articles" :data="deleteModalData" :to="{ name: 'article_list' }" />
 </template>
 ```
 
-`DeleteModal` deletes, shows the alert and reloads the list. Its texts are changed with `textItem` (`title`, `body`,
-`alert`).
+`DeleteModal` deletes, shows the alert, reloads the list and goes to the `to` route. Its texts are changed with `textItem`,
+an object of translation keys that replaces the default one: give `title`, `body` and `alert` (`body` is not needed with the
+`slot-body` slot). Each row must have a unique `id`.
 
 ## Columns
 
@@ -77,11 +79,11 @@ Each key of `headers` is a field of the response of the API, or a free name for 
 | Property | Purpose |
 |---|---|
 | `label` | Title of the column |
-| `source` | Field of the API, if it differs from the key |
+| `source` | Field displayed, if it differs from the key. The slot is then `slot-row-<source>`. Sorting, search and filters still use the key |
 | `size` | `shrink`: minimal width. `grow`: all the remaining space |
 | `width` | Minimal width in rem: `16`, `24`, `32`, `48` or `64` |
 | `align` | `left`, `center` or `right` |
-| `hidden` | Hidden below this width: `xs` (576 px), `sm` (768), `md` (992), `lg` (1200), `xl` (1400) |
+| `hidden` | Hidden up to this width: `xs` (576 px), `sm` (768), `md` (992), `lg` (1200), `xl` (1400) |
 | `hidden: "always"` | Never displayed, but can be used to filter |
 | `sortable`, `sortableFields` | Sorting, and fields to sort if they differ from the key |
 | `searchable`, `searchableFields` | Search, and fields searched if they differ from the key |
@@ -111,7 +113,9 @@ const headers = {
 const list = useList(headers, { defaultSorting: "title.ASC" }) // null: no default sorting
 ```
 
-`:hasSearch="false"` removes the search bar.
+`:hasSearch="false"` removes the search bar. The search button acts from 4 characters; the Enter key has no minimum.
+
+The API must declare the searched and filtered fields in `$filters` of the repository.
 
 ## Filters
 
@@ -126,12 +130,19 @@ category: {
 ```
 
 ```vue
-<List hasFilters ...>
+<List
+  v-model="list.items.value"
+  :headers="headers"
+  :listHelper="list"
+  :meta="list.meta.value"
+  :isLoading="list.isLoading.value"
+  hasFilters
+>
   <template #slot-filters="{ localFilters }">
     <Select
       name="category"
       :label="$t('article.data.category')"
-      :options="dictionariesStore.get('category')"
+      :options="dictionariesStore.get('categories')"
       multiple
       v-model="localFilters.category"
     />
@@ -139,7 +150,9 @@ category: {
 </List>
 ```
 
-The name used in `localFilters` is the key of the column. Do not set `exitObject` on the `Select` of a filter.
+`Select` is imported from `@/components/form/Select.vue`, and `dictionariesStore` is `useDictionariesStore()`
+(see [Dictionaries](FORMS.md#dictionaries)). The name used in `localFilters` is the key of the column. Do not set
+`exitObject` on the `Select` of a filter. If `valueField` is not `id`, give the same `valueField` to the `Select`.
 
 | Operator | Filter | Field | `filterData` |
 |---|---|---|---|
@@ -150,13 +163,17 @@ The name used in `localFilters` is the key of the column. Do not set `exitObject
 | `YEAR` | A year | `Select` | `valueField` (the year), `displayField`, `fieldName` (field of the API) |
 | `GTE`, `LTE` | At least, at most | `Input type="number"` | |
 
+Every filtered column gives at least `filterData.operator`, and takes only one: `GTE` and `LTE` cannot be combined on the same
+column. A `Checkbox` for `ISBOOL` only filters on yes. The `Select` of a `YEAR` filter is not `multiple`; `fieldName` is the
+key of the column by default. `getStates` is imported from `@/helpers/dictionaries.helper`.
+
 The active filters are displayed under the search, each with its cross.
 
 **Forced filter**, invisible to the user, to set before loading:
 
 ```js
 list.setForcedFilters(["is_active:ist()"])
-await list.apiWrapper("article")
+await list.apiWrapper("articles")
 ```
 
 This is not a security: the API must apply the access rights itself.
@@ -199,39 +216,61 @@ function getActions(item) {
 | Property | Purpose |
 |---|---|
 | `type` | `view`, `edit` and `delete` fill `icon`, `label` and `method`. `custom`: to fill in |
-| `access`, `method` | Access needed: `read`, `create`, `update` or `delete`. Without `access`, always visible |
+| `access`, `method` | `access`: route name of `src/config/structure.json`. `method`: `read` (default for `custom`), `create`, `update` or `delete`. Without `access`, always visible |
 | `route` or `onClick` | Link, or function |
 | `hidden` | Removes the action |
 | `disabled`, `disabledTooltip` | Disables the action, and says why |
 | `tooltip` | Tooltip, `label` by default |
 
-Beyond three actions (`maxInline`), the last ones go into a menu.
+Beyond three actions (`maxInline`), only the first two stay as buttons, the others go into a menu.
 
 ## Selection and bulk actions
 
-```vue
-<List hasGroupedActions highlightSelection v-model:selection="selection" ...>
-  <template #slot-header-actions="{ items, clear }">
-    <Btn :text="$t('actions.delete')" icon="delete" @click="removeAll(items).then(clear)" />
-  </template>
-</List>
+```js
+const selection = ref([])
 ```
 
-The selection is kept from one page to another, and emptied when the search or the filters change.
+```vue
+<List
+  v-model="list.items.value"
+  v-model:selection="selection"
+  :headers="headers"
+  :listHelper="list"
+  :meta="list.meta.value"
+  :isLoading="list.isLoading.value"
+  hasGroupedActions
+  highlightSelection
+>
+  <template #slot-header-actions="{ items }">
+    <Btn :text="$t('actions.delete')" icon="delete" @click="tools.openModal(deleteModalData, { items })" />
+  </template>
+</List>
+
+<DeleteModal endpoint="articles" :data="deleteModalData" :to="{ name: 'article_list' }" @deleted="selection = []" />
+```
+
+The selection is kept from one page to another, and emptied when the search or the filters change. The slot also receives
+`clear`, which empties it.
 
 ## Reordering by drag and drop
 
 ```js
-const { fetch, emitter } = inject("helpers")
+import { inject, onBeforeUnmount } from "vue"
 
-const saveOrder = ({ element, newIndex }) => fetch.put(`article/${element.id}`, { order: newIndex })
+const { fetch, emitter, useList } = inject("helpers")
+
+// limit: 0 loads the whole list
+const list = useList(headers, { limit: 0, defaultSorting: "order.ASC" })
+await list.apiWrapper("articles")
+
+const saveOrder = ({ element, newIndex }) => fetch.put(`articles/${element.id}`, { order: newIndex })
 
 emitter.on("list-dragend", saveOrder)
 onBeforeUnmount(() => emitter.off("list-dragend", saveOrder))
 ```
 
-With `hasDrag` on `List`. `newIndex` is the position in the displayed page: load the whole list with
-`apiWrapper("article", { limit: 0 })` and `:hasPagination="false"`.
+With `hasDrag` and `:hasPagination="false"` on `List`. `newIndex` is the position in the displayed rows, hence the whole list
+loaded. `list-dragend` is shared by all the lists.
 
 ## Reloading the list
 
@@ -239,7 +278,32 @@ With `hasDrag` on `List`. `newIndex` is the position in the displayed page: load
 emitter.emit("list-refresh", route.query)
 ```
 
-Passing `route.query` keeps the page, the sorting and the filters.
+Passing `route.query` (from `useRoute()`) keeps the page, the sorting and the filters. Only the lists loaded with
+`apiWrapper` are reloaded.
+
+## Tabs
+
+`ListTabs` filters a list with tabs; on a small screen it becomes a `Select`. Props: `items` (`{ id, name }`), `allLabel` and
+`selectLabel` (required). `v-model` is the `id` of the chosen item, `null` for all.
+
+```js
+import ListTabs from "@/components/list/ListTabs.vue"
+import { inject, ref, watch } from "vue"
+
+const { tools, emitter } = inject("helpers")
+
+const statuses = [{ id: 1, name: "Draft" }, { id: 2, name: "Published" }]
+const status = ref(null)
+
+watch(status, async (id) => {
+  list.setForcedFilters(id ? [`status_id:eq(${id})`] : [])
+  emitter.emit("list-refresh", await tools.deleteFromQuery(["page"]))
+})
+```
+
+```vue
+<ListTabs v-model="status" :items="statuses" allLabel="All" selectLabel="Status" />
+```
 
 ## Reference
 
@@ -250,7 +314,8 @@ Passing `route.query` keeps the page, the sorting and the filters.
 | `listHelper` | | Object returned by `useList` |
 | `meta` | `{}` | Pagination returned by the API |
 | `isLoading` | `false` | Shows the loading |
-| `hasSearch`, `searchPlaceholder` | `true` | Search bar |
+| `hasSearch` | `true` | Search bar |
+| `searchPlaceholder` | `actions.search` | Translation key of the placeholder of the search |
 | `hasFilters` | `false` | Filters button |
 | `hasPagination` | `true` | Pagination |
 | `hasPerPage` | `false` | Choice of the number of rows per page |
@@ -263,7 +328,12 @@ Passing `route.query` keeps the page, the sorting and the filters.
 
 | Slot | Content |
 |---|---|
-| `slot-row-<key>` | Cell. Receives `item` and `index` |
+| `slot-row-<key>` | Cell (`<source>` if the column has one). Receives `item` and `index` |
 | `slot-filters` | Fields of the filters. Receives `localFilters` |
 | `slot-header-actions` | Bulk actions. Receives `items` and `clear` |
 | `slot-active-filters`, `slot-remove-filters` | Replace the active filters, and their clear button |
+
+| Event or method of `List` | Purpose |
+|---|---|
+| `@rowClick` | With `hasClickOnRow`, receives the row |
+| `clearSelection()` | Empties the selection, through a `ref` on `List` |

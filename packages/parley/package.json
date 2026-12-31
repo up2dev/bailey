@@ -15,6 +15,15 @@
   ],
   "license": "MIT",
   "author": "up2dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/up2dev/bailey.git",
+    "directory": "packages/parley"
+  },
+  "homepage": "https://github.com/up2dev/bailey/tree/main/packages/parley#readme",
+  "bugs": {
+    "url": "https://github.com/up2dev/bailey/issues"
+  },
   "type": "module",
   "exports": {
     ".": "./src/index.js",
@@ -22,6 +31,7 @@
   },
   "files": [
     "src",
+    "assets",
     "CHANGELOG.md"
   ],
   "scripts": {
