@@ -24,6 +24,9 @@ init: ## Initialisation du projet (à ne pas lancer seul)
 lint: ## Vérifie le code
 	@docker compose -f docker/docker-compose.yml exec -w "${DOCKER_PROJECT_PATH}" $(DOCKER_SERVICE_NAME) npm run lint
 
+test: ## Lance les tests
+	@docker compose -f docker/docker-compose.yml exec -w "${DOCKER_PROJECT_PATH}" $(DOCKER_SERVICE_NAME) npm test
+
 prod: ## Lance l'environnement de production (après make build)
 	@docker compose --env-file docker/.env -f docker/vendor/docker-compose.prod.yml up -d --build
 

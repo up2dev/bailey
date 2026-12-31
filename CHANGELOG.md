@@ -1,5 +1,19 @@
 # CHANGELOG
 
+## 0.2.3
+
+### New features
+
+* [Modales] Ouverture et fermeture avec `tools.openModal` et `tools.closeModal`
+* [Tests] Vitest pour l'application, avec `make test` et dans la CI
+
+### Bug fixes
+
+* [Utilisateur] Modifier sa propre fiche met à jour l'en-tête et le profil, sans se reconnecter
+* [Profil] Les permissions en mémoire ne sont plus perdues après une modification
+* [Dépendances] Vue 3.5.48, Pinia 4.1, vue-router 5.7, vue-datepicker 14.1, floating-vue 5.4, unplugin-vue-i18n 11.3 et js-yaml 4.3.3
+* [Dépendances] `fast-glob` déclaré : le plugin des icônes l'utilise sans le demander
+
 ## 0.2.2
 
 ### New features

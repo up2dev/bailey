@@ -9,6 +9,7 @@ English | [Français](FRONT.fr.md)
 - [Icons and logos](#icons-and-logos)
 - [Accessibility](#accessibility)
 - [Two-factor authentication](#two-factor-authentication)
+- [Tests](#tests)
 
 ## Organization
 
@@ -90,3 +91,11 @@ therefore displayed without a new component, once its texts are written.
 The API returns the recovery codes only once: `RecoveryCodes` asks to confirm that they are kept.
 
 `VITE_IS_2FA_ENABLED=false` hides the Security screen of the profile.
+
+## Tests
+
+`make test` runs the tests with Vitest, in jsdom (`npm test` without Docker). The tests of the application are in
+`tests/`, one `xxx.test.js` file per subject. The same command also runs those of `packages/`.
+
+The CI runs them on each push to `main` and on each pull request. A fixed bug receives a test that fails without the
+fix.

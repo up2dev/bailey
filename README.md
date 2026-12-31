@@ -55,6 +55,7 @@ The **styleguide** (Administration > Styleguide) shows all the components, with 
 | `make build` | Production build, in `dist/` |
 | `make preview` | Serve the build, on port 4173 |
 | `make lint` | Check the code |
+| `make test` | Run the tests |
 | `make bash` | Terminal in the container |
 | `make patch`, `make minor` | New version: commit, tag and push. Needs `jq` |
 

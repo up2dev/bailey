@@ -3,7 +3,7 @@ SHELL := /bin/bash
 -include ./docker/.env
 -include ./docker/vendor/basecmd.mk
 
-.PHONY: up dev build preview bash npm-install init lint prod prod-down down start stop help patch minor
+.PHONY: up dev build preview bash npm-install init lint test prod prod-down down start stop help patch minor
 
 patch: ## Nouvelle version corrective : commit, tag et push
 	@version=(`docker compose -f docker/docker-compose.yml exec -w "${DOCKER_PROJECT_PATH}" $(DOCKER_SERVICE_NAME) npm version patch | sed 's/v//'`) ; \

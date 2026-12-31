@@ -9,6 +9,7 @@
 - [Icônes et logos](#icônes-et-logos)
 - [Accessibilité](#accessibilité)
 - [Double authentification](#double-authentification)
+- [Tests](#tests)
 
 ## Organisation
 
@@ -90,3 +91,11 @@ ajoutée dans Rivet s'affiche donc sans nouveau composant, une fois ses textes �
 L'API ne renvoie les codes de secours qu'une fois : `RecoveryCodes` demande de confirmer qu'ils sont conservés.
 
 `VITE_IS_2FA_ENABLED=false` masque l'écran Sécurité du profil.
+
+## Tests
+
+`make test` lance les tests avec Vitest, dans jsdom (`npm test` sans Docker). Les tests de l'application sont dans
+`tests/`, un fichier `xxx.test.js` par sujet. La même commande lance aussi ceux de `packages/`.
+
+La CI les lance à chaque push sur `main` et à chaque pull request. Un bug corrigé reçoit un test qui échoue sans la
+correction.
