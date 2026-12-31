@@ -8,7 +8,7 @@ import { useAuthStore } from "@/stores/auth"
 import { useDictionariesStore } from "@/stores/dictionaries"
 
 // Ajout du helper yup pour la validation du formulaire
-const { fetch, useForm, emitter, yup } = inject("helpers")
+const { fetch, tools, useForm, emitter, yup } = inject("helpers")
 const route = useRoute()
 // Ajout du router pour la navigation
 const router = useRouter()
@@ -118,7 +118,7 @@ async function handleSubmit() {
         :text="$t('role.views.delete')"
         action="important"
         icon="delete"
-        @click="((deleteModalData.state = true), (deleteModalData.items = [data]))"
+        @click="tools.openModal(deleteModalData, { items: [data] })"
       />
     </teleport>
 

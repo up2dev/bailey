@@ -8,7 +8,7 @@ import { useI18n } from "vue-i18n"
 import { useRouter } from 'vue-router'
 import { useDictionariesStore } from "@/stores/dictionaries"
 
-const { useList, emitter } = inject("helpers")
+const { tools, useList, emitter } = inject("helpers")
 const dictionariesStore = useDictionariesStore()
 const { t } = useI18n()
 const router = useRouter()
@@ -73,10 +73,7 @@ function getActions(item) {
     {
       type: "delete",
       access: "role",
-      onClick: () => {
-        deleteModalData.value.state = true
-        deleteModalData.value.items = [item]
-      },
+      onClick: () => tools.openModal(deleteModalData, { items: [item] }),
     },
   ]
 }

@@ -5,7 +5,7 @@ import { useRouter, useRoute } from 'vue-router'
 import { inject } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-const { fetch, emitter } = inject('helpers')
+const { fetch, tools, emitter } = inject('helpers')
 
 const router = useRouter()
 const route = useRoute()
@@ -56,7 +56,7 @@ async function deleteItems() {
     })
   }).finally(() => {
     emitter.emit('loader-global', { status: 'loaded' })
-    modal.value.state = false
+    tools.closeModal(modal)
   })
 }
 </script>
@@ -66,7 +66,7 @@ async function deleteItems() {
     :title="$t(props.textItem.title, modal.items.length)"
     :active="modal.state" :data="modal.items"
     size="sm"
-    @modal-close="modal.state = false"
+    @modal-close="tools.closeModal(modal)"
   >
     <template v-slot:modal-body="{ data }">
       <slot name="slot-body" :data="data">
@@ -79,7 +79,7 @@ async function deleteItems() {
     </template>
 
     <template v-slot:modal-footer>
-      <Btn :text="$t('actions.cancel')" action="alt" @click="modal.state = false" />
+      <Btn :text="$t('actions.cancel')" action="alt" @click="tools.closeModal(modal)" />
       <Btn :text="$t('actions.delete')" action="important" @click="deleteItems()" icon="delete" />
     </template>
 

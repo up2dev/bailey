@@ -14,7 +14,7 @@ import { useAuthStore } from "@/stores/auth"
 import { useI18n } from "vue-i18n"
 import { useRouter } from 'vue-router'
 
-const { fetch, useList, emitter } = inject("helpers")
+const { fetch, tools, useList, emitter } = inject("helpers")
 
 const dictionariesStore = useDictionariesStore()
 const authStore = useAuthStore()
@@ -103,7 +103,7 @@ emitter.emit("loader-global", { status: "loaded" })
 
 async function pwdRenew(data) {
   list.isLoading.value = true
-  pwdRenewModal.value.state = false
+  tools.closeModal(pwdRenewModal)
   try {
     await fetch.put("user/" + data.id + "/pwd/renew")
     emitter.emit("alert", {
@@ -122,7 +122,7 @@ async function pwdRenew(data) {
 
 async function twoFactorReset(data) {
   list.isLoading.value = true
-  twoFactorResetModal.value.state = false
+  tools.closeModal(twoFactorResetModal)
   try {
     await fetch.remove("user/" + data.id + "/2fa")
     emitter.emit("alert", {
@@ -153,7 +153,7 @@ function getActions(item) {
     {
       type: 'delete',
       access: 'user',
-      onClick: () => { deleteModalData.value.state = true; deleteModalData.value.items = [item] },
+      onClick: () => tools.openModal(deleteModalData, { items: [item] }),
     },
     {
       type: 'custom',
@@ -161,14 +161,14 @@ function getActions(item) {
       label: t('auth.views.forgottenPassword.resetPassword'),
       access: 'user',
       method: 'update',
-      onClick: () => { pwdRenewModal.value.state = true; pwdRenewModal.value.data = item },
+      onClick: () => tools.openModal(pwdRenewModal, { data: item }),
     },
     {
       type: 'custom',
       icon: 'undo',
       label: t('user.views.twoFactorResetAction'),
       hidden: !canResetTwoFactor || item.id === authStore.user?.id,
-      onClick: () => { twoFactorResetModal.value.state = true; twoFactorResetModal.value.data = item },
+      onClick: () => tools.openModal(twoFactorResetModal, { data: item }),
     },
   ]
 }
@@ -244,24 +244,24 @@ function getActions(item) {
 
   <!---PASSWORD RENEW MODAL----->
   <Modal :title="$t('auth.views.forgottenPassword.resetPassword')" :active="pwdRenewModal.state"
-    :data="pwdRenewModal.data" @modal-close="pwdRenewModal.state = false">
+    :data="pwdRenewModal.data" @modal-close="tools.closeModal(pwdRenewModal)">
     <template v-slot:modal-body="{ data }">
       <p v-html="$t('user.modals.resetPassword.confirm', { email: data.email })" />
     </template>
     <template v-slot:modal-footer="{ data }">
-      <Btn :text="$t('actions.cancel')" action="alt" @click="pwdRenewModal.state = false" />
+      <Btn :text="$t('actions.cancel')" action="alt" @click="tools.closeModal(pwdRenewModal)" />
       <Btn :text="$t('actions.confirm')" action="main" @click="pwdRenew(data)" />
     </template>
   </Modal>
 
   <!-- TWO-FACTOR RESET MODAL -->
   <Modal :title="$t('user.views.twoFactorResetAction')" :active="twoFactorResetModal.state"
-    :data="twoFactorResetModal.data" @modal-close="twoFactorResetModal.state = false">
+    :data="twoFactorResetModal.data" @modal-close="tools.closeModal(twoFactorResetModal)">
     <template v-slot:modal-body="{ data }">
       <p v-html="$t('user.modals.twoFactorReset.confirm', { email: data.email })" />
     </template>
     <template v-slot:modal-footer="{ data }">
-      <Btn :text="$t('actions.cancel')" action="alt" @click="twoFactorResetModal.state = false" />
+      <Btn :text="$t('actions.cancel')" action="alt" @click="tools.closeModal(twoFactorResetModal)" />
       <Btn :text="$t('actions.confirm')" action="main" @click="twoFactorReset(data)" />
     </template>
   </Modal>

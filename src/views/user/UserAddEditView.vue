@@ -81,6 +81,12 @@ async function handleSubmit() {
     const authStoreResponse = await fetch.store("user", formValues)
 
     if (authStoreResponse?.meta?.success) {
+      if (isUpdate) {
+        data.value = authStoreResponse.data
+        if (data.value.id === authStore.user.id) {
+          authStore.refreshUserData(data.value)
+        }
+      }
       emitter.emit("alert", {
         type: "success",
         content: isUpdate ? t("user.views.updated") : t("user.views.created"),
@@ -122,7 +128,7 @@ async function handleSubmit() {
         :text="$t('user.views.delete')"
         action="important"
         icon="delete"
-        @click="((deleteModalData.state = true), (deleteModalData.items = [data]))"
+        @click="tools.openModal(deleteModalData, { items: [data] })"
       />
     </teleport>
 

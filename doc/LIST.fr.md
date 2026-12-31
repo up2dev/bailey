@@ -27,7 +27,7 @@ import DeleteModal from "@/components/layout/DeleteModal.vue"
 import { inject, ref } from "vue"
 import { useI18n } from "vue-i18n"
 
-const { useList } = inject("helpers")
+const { tools, useList } = inject("helpers")
 const { t } = useI18n()
 
 const deleteModalData = ref({ state: false, items: [] })
@@ -58,7 +58,7 @@ await list.apiWrapper("article", { with: ["category"] })
       <ListActions
         accessKey="article"
         :routeEdit="{ name: 'article_edit', params: { article_id: item.id } }"
-        :onDelete="() => { deleteModalData.state = true; deleteModalData.items = [item] }"
+        :onDelete="() => tools.openModal(deleteModalData, { items: [item] })"
       />
     </template>
   </List>
@@ -186,7 +186,7 @@ function getActions(item) {
       access: "article",
       disabled: item.is_published,
       disabledTooltip: t("article.views.deleteDisabled"),
-      onClick: () => { deleteModalData.value.state = true; deleteModalData.value.items = [item] },
+      onClick: () => tools.openModal(deleteModalData, { items: [item] }),
     },
   ]
 }

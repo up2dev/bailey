@@ -118,9 +118,9 @@ export const useAuthStore = defineStore(
       }
     }
 
-    // fait la mise à jour des données du state user
+    // Les rôles de la connexion sont gardés : ceux renvoyés après une modification n'ont pas leurs permissions.
     const refreshUserData = function (userData) {
-      user.value = userData
+      user.value = { ...user.value, ...userData, roles: user.value.roles ?? userData.roles }
     }
 
     //check de la durée de vie du token

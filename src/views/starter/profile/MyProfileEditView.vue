@@ -1,7 +1,7 @@
 <script setup>
 import Input from '@/components/form/Input.vue'
 import UserAvatar from '@/components/user/UserAvatar.vue'
-import { ref, inject } from 'vue'
+import { ref, inject, computed } from 'vue'
 import { useAuthStore } from '@/stores/auth'
 import { useI18n } from 'vue-i18n'
 
@@ -19,9 +19,8 @@ const schema = yup.object({
 })
 
 const form = useForm(schema, { resetValuesAfterSubmit: false })
-const userData = ref({})
+const userData = computed(() => authStore.user)
 
-userData.value = authStore.user
 form.populate(userData.value)
 isLoading.value = false
 
